@@ -260,8 +260,21 @@
     if (hint) el.setAttribute('placeholder', hint); else el.removeAttribute('placeholder');
     el.removeAttribute('data-was'); el.removeAttribute('data-hint');
   });
-  // lets iPhone and iPad show the pressed state on buttons
+  // pressed look on every button: shown on touch, kept at least 140 ms so quick taps are visible
   document.addEventListener('touchstart', function () {}, { passive: true });
+  document.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest && e.target.closest('button');
+    if (!b) return;
+    var t0 = Date.now();
+    b.classList.add('is-pressed');
+    function up() {
+      document.removeEventListener('pointerup', up, true);
+      document.removeEventListener('pointercancel', up, true);
+      setTimeout(function () { b.classList.remove('is-pressed'); }, Math.max(0, 140 - (Date.now() - t0)));
+    }
+    document.addEventListener('pointerup', up, true);
+    document.addEventListener('pointercancel', up, true);
+  }, true);
 
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
 

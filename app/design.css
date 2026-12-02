@@ -9,5 +9,5 @@ input,select{font:inherit;color:var(--text);background:var(--surface);border:1px
 select{appearance:none;-webkit-appearance:none;width:100%;padding-right:36px;text-overflow:ellipsis}
 input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
 button{font:inherit;cursor:pointer;transition:transform .08s ease,filter .08s ease}
-button:active{transform:scale(.97);filter:brightness(.88)}
-@media (prefers-color-scheme: light){button:active{filter:brightness(.94)}}
+button:active,button.is-pressed{transform:scale(.97);filter:brightness(.88);background-image:linear-gradient(rgba(127,140,155,.16),rgba(127,140,155,.16))}
+@media (prefers-color-scheme: light){button:active,button.is-pressed{filter:brightness(.94)}}

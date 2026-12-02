@@ -20,15 +20,15 @@ input,select{font:inherit;color:var(--text);background:var(--surface);border:1px
 select{appearance:none;-webkit-appearance:none;width:100%;padding-right:36px;text-overflow:ellipsis}
 input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
 button{font:inherit;cursor:pointer;transition:transform .08s ease,filter .08s ease}
-button:active{transform:scale(.97);filter:brightness(.88)}
-@media (prefers-color-scheme: light){button:active{filter:brightness(.94)}}
+button:active,button.is-pressed{transform:scale(.97);filter:brightness(.88);background-image:linear-gradient(rgba(127,140,155,.16),rgba(127,140,155,.16))}
+@media (prefers-color-scheme: light){button:active,button.is-pressed{filter:brightness(.94)}}
 </style>
 </helmet>
 <div class="thm {{themeClass}}" style="width:1180px;height:820px;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
 
 <sc-if value="{{isTail}}" hint-placeholder-val="{{true}}">
 <div style="padding:48px 40px 20px;display:flex;flex-direction:column;gap:20px;max-width:1100px;margin:0 auto;width:100%;box-sizing:border-box">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--text3)">SELECT AIRPLANE</div><div role="radiogroup" aria-label="Appearance" style="display:flex;gap:2px;padding:3px;border:1px solid var(--border);border-radius:10px;background:var(--surface)"><sc-for list="{{appearanceOptions}}" as="ap" hint-placeholder-count="3"><sc-if value="{{ap.sel}}" hint-placeholder-val="{{false}}"><button role="radio" aria-checked="true" style="height:36px;min-width:56px;padding:0 10px;border:0;border-radius:7px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:600">{{ap.label}}</button></sc-if><sc-if value="{{ap.unsel}}" hint-placeholder-val="{{true}}"><button role="radio" aria-checked="false" onClick="{{ap.pick}}" style="height:36px;min-width:56px;padding:0 10px;border:0;border-radius:7px;background:transparent;color:var(--text2);font-size:13px">{{ap.label}}</button></sc-if></sc-for></div></div>
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--text3);padding-top:14px">SELECT AIRPLANE</div><div style="display:flex;flex-direction:column;gap:8px;align-items:stretch"><div role="radiogroup" aria-label="Appearance" style="display:flex;gap:2px;padding:3px;border:1px solid var(--border);border-radius:10px;background:var(--surface)"><sc-for list="{{appearanceOptions}}" as="ap" hint-placeholder-count="3"><sc-if value="{{ap.sel}}" hint-placeholder-val="{{false}}"><button role="radio" aria-checked="true" style="height:36px;min-width:56px;padding:0 10px;border:0;border-radius:7px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:600">{{ap.label}}</button></sc-if><sc-if value="{{ap.unsel}}" hint-placeholder-val="{{true}}"><button role="radio" aria-checked="false" onClick="{{ap.pick}}" style="height:36px;min-width:56px;padding:0 10px;border:0;border-radius:7px;background:transparent;color:var(--text2);font-size:13px">{{ap.label}}</button></sc-if></sc-for></div><button onClick="{{goPeople}}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--accent);font-size:14px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true" style="stroke:var(--accent)"><path d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"></path><path d="M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"></path><path d="M21 19v-1a4 4 0 0 0-3-3.9"></path><path d="M16 3.1a3.5 3.5 0 0 1 0 6.8"></path></svg>People and Profiles</button></div></div>
 <div style="font-size:30px;font-weight:600;line-height:1.15">Which airplane are you flying?</div>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
 <sc-for list="{{tails}}" as="tl" hint-placeholder-count="3">
@@ -40,13 +40,14 @@ button:active{transform:scale(.97);filter:brightness(.88)}
 </button>
 </sc-for>
 </div>
-<button onClick="{{goPeople}}" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--accent);font-size:15px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true" style="stroke:var(--accent)"><path d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"></path><path d="M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"></path><path d="M21 19v-1a4 4 0 0 0-3-3.9"></path><path d="M16 3.1a3.5 3.5 0 0 1 0 6.8"></path></svg>People and Profiles</button>
+
 </div>
 </sc-if>
 
 <sc-if value="{{isPeople}}" hint-placeholder-val="{{false}}">
-<div style="padding:24px 40px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;max-width:640px;margin:0 auto;width:100%;box-sizing:border-box">
-<div style="display:flex;align-items:center;gap:8px"><button onClick="{{peopleBack}}" aria-label="Back" style="width:44px;height:44px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text)">‹</button><div style="font-size:20px;font-weight:600">People and Profiles</div></div>
+<div style="flex:1;min-height:0;display:flex;flex-direction:column">
+<div style="flex-shrink:0;border-bottom:1px solid var(--divider)"><div style="padding:14px 40px 12px;max-width:640px;margin:0 auto;width:100%;box-sizing:border-box"><div style="display:flex;align-items:center;gap:8px"><button onClick="{{peopleBack}}" aria-label="Back" style="width:44px;height:44px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text)">‹</button><div style="font-size:20px;font-weight:600">People and Profiles</div></div></div></div>
+<div style="flex:1;min-height:0;overflow-y:auto"><div style="padding:24px 40px;display:flex;flex-direction:column;gap:16px;max-width:640px;margin:0 auto;width:100%;box-sizing:border-box">
 <div style="display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-size:16px;font-weight:600">Shared list</span>
 <sc-if value="{{sync.on}}" hint-placeholder-val="{{false}}"><span style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--green)"><span aria-hidden="true" style="width:8px;height:8px;border-radius:4px;background:var(--green)"></span>Connected</span></sc-if></div>
@@ -90,12 +91,13 @@ button:active{transform:scale(.97);filter:brightness(.88)}
 <button onClick="{{p.del}}" style="height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--remove-border);background:transparent;color:var(--red)">Remove</button>
 </div>
 </sc-for>
-</div>
+</div></div></div>
 </sc-if>
 
 <sc-if value="{{isRef}}" hint-placeholder-val="{{false}}">
-<div style="padding:24px 40px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;max-width:720px;margin:0 auto;width:100%;box-sizing:border-box">
-<div style="display:flex;align-items:center;gap:8px"><button onClick="{{refBack}}" aria-label="Back" style="width:44px;height:44px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text)">‹</button><div style="display:flex;flex-direction:column"><span style="font-size:20px;font-weight:600">Reference Data</span><span style="font-size:12px;color:var(--text3)"><span style="font-family:'IBM Plex Mono',monospace">{{tail}}</span> · {{model}} · read only</span></div></div>
+<div style="flex:1;min-height:0;display:flex;flex-direction:column">
+<div style="flex-shrink:0;border-bottom:1px solid var(--divider)"><div style="padding:14px 40px 12px;max-width:720px;margin:0 auto;width:100%;box-sizing:border-box"><div style="display:flex;align-items:center;gap:8px"><button onClick="{{refBack}}" aria-label="Back" style="width:44px;height:44px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text)">‹</button><div style="display:flex;flex-direction:column"><span style="font-size:20px;font-weight:600">Reference Data</span><span style="font-size:12px;color:var(--text3)"><span style="font-family:'IBM Plex Mono',monospace">{{tail}}</span> · {{model}} · read only</span></div></div></div></div>
+<div style="flex:1;min-height:0;overflow-y:auto"><div style="padding:24px 40px;display:flex;flex-direction:column;gap:16px;max-width:720px;margin:0 auto;width:100%;box-sizing:border-box">
 <div style="font-size:13px;color:var(--text2);line-height:1.45">The fixed values and assumptions behind every calculation for this airplane, taken from the weight and balance spreadsheet's Notes and Data Source tab and the manuals listed at the bottom.</div>
 <sc-for list="{{ref}}" as="sec" hint-placeholder-count="3">
 <div style="display:flex;flex-direction:column;gap:6px">
@@ -109,7 +111,7 @@ button:active{transform:scale(.97);filter:brightness(.88)}
 <sc-if value="{{sec.hasNote}}" hint-placeholder-val="{{false}}"><div style="font-size:12px;color:var(--text3);line-height:1.45">{{sec.note}}</div></sc-if>
 </div>
 </sc-for>
-</div>
+</div></div></div>
 </sc-if>
 
 <sc-if value="{{isChart}}" hint-placeholder-val="{{false}}">
