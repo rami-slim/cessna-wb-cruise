@@ -285,7 +285,23 @@
     if (key !== layoutKey) start(key); else fit();
   });
 
+  // Updates: the app always opens from the copy on the device (so it works offline) and checks
+  // for a newer version in the background. When one has downloaded, a bar offers to reload.
+  function showUpdateBar() {
+    if (document.getElementById('update-bar')) return;
+    var bar = document.createElement('button');
+    bar.id = 'update-bar';
+    bar.type = 'button';
+    bar.textContent = 'Update ready — tap to reload';
+    bar.addEventListener('click', function () { location.reload(); });
+    document.body.appendChild(bar);
+  }
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {});
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') reg.update().catch(function () {}); });
+    }).catch(function () {});
+    // a new version took over: only offer the reload if an older version was running
+    navigator.serviceWorker.addEventListener('controllerchange', function () { if (hadController) showUpdateBar(); hadController = true; });
   }
 })();

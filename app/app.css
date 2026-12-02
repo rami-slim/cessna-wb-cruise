@@ -16,3 +16,8 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 #app.phone{box-sizing:border-box;padding-top:calc(env(safe-area-inset-top) + 12px)}
 /* iPhone: the tab bar runs down behind the home indicator; center its labels in the whole bar */
 #app.phone nav button{height:calc(68px + env(safe-area-inset-bottom)) !important}
+/* update bar: sits above the tab bar */
+#update-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:50;
+  height:44px;padding:0 18px;border:0;border-radius:22px;background:#1a5fd0;color:#fff;font:600 14px 'IBM Plex Sans',system-ui,sans-serif;
+  box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap}
+#update-bar:active{filter:brightness(.88);transform:translateX(-50%) scale(.97)}
