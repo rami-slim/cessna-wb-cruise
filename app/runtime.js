@@ -69,14 +69,14 @@
   function save(state) {
     try {
       var copy = {};
-      for (var k in state) if (k !== 'screen' && k !== 'refFrom') copy[k] = state[k];
+      for (var k in state) if (k !== 'screen' && k !== 'refFrom' && k !== 'syncPass') copy[k] = state[k];
       localStorage.setItem(STORE_KEY, JSON.stringify(copy));
     } catch (e) {}
   }
 
   var mount = document.getElementById('app'), comp = null, layoutKey = null, queued = false;
 
-  window.DCLogic.onChange = function (c) { if (c !== comp) return; save(c.state); schedule(); };
+  window.DCLogic.onChange = function (c) { if (c !== comp) return; save(c.state); schedule(); if (window.CessnaSync) window.CessnaSync.changed(); };
 
   function schedule() {
     if (queued) return;
@@ -139,7 +139,110 @@
     draw();
   }
 
+  // ---- shared list in the owner's Google Sheet (see sheet/Code.gs) ----
+  // The connection lives under its own storage key, which must never be renamed, so app
+  // updates and layout changes never disconnect a device.
+  var SYNC_KEY = 'cessna-wb-cruise.sync';
+  var sync = (function () {
+    var conf = null, baseline = null, timer = null, busy = false;
+    try { conf = JSON.parse(localStorage.getItem(SYNC_KEY) || 'null'); } catch (e) {}
+    function keep() { try { if (conf) localStorage.setItem(SYNC_KEY, JSON.stringify(conf)); else localStorage.removeItem(SYNC_KEY); } catch (e) {} }
+    function local() {
+      return { people: (comp.state.roster || []).map(function (r) { return { name: r.name, w: String(r.w), d: r.d || '' }; }),
+               profiles: comp.state.profiles || [] };
+    }
+    function sig(d) { return JSON.stringify(d); }
+    function clock() { return new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
+    function show(on, status, msg) {
+      comp.state.sync = { on: on, status: status || '', msg: msg || '' };
+      schedule();
+    }
+    var SYNCED = '. Changes here are saved to the sheet; edits made in the sheet appear when the app opens.';
+    function call(action, data) {
+      return fetch(conf.url, { method: 'POST', body: JSON.stringify({ key: conf.key, action: action, data: data }) })
+        .then(function (r) { return r.json(); });
+    }
+    function adopt(remote) {
+      comp.state.roster = (remote.people || []).map(function (p) { return { name: p.name, w: String(p.w), d: p.d || '' }; });
+      comp.state.profiles = remote.profiles || [];
+      baseline = sig(local());
+      save(comp.state);
+    }
+    function fail(err) {
+      busy = false;
+      show(true, 'Using the copy on this device.', navigator.onLine === false ? 'Offline — changes will be saved to the sheet when you are back online.' : 'Could not reach the sheet — will try again.');
+    }
+    function push() {
+      if (!conf || busy) return;
+      busy = true;
+      call('write', local()).then(function (res) {
+        busy = false;
+        if (!res.ok) return show(true, '', res.error);
+        conf.dirty = false; keep(); adopt(res.data); show(true, 'Synced at ' + clock() + SYNCED);
+      }).catch(fail);
+    }
+    function pull() {
+      if (!conf || busy) return;
+      if (conf.dirty) return push();
+      busy = true;
+      call('read').then(function (res) {
+        busy = false;
+        if (!res.ok) return show(true, '', res.error);
+        adopt(res.data); show(true, 'Synced at ' + clock() + SYNCED);
+      }).catch(fail);
+    }
+    function changed() {
+      if (!conf || baseline === null) return;
+      if (sig(local()) === baseline) return;
+      conf.dirty = true; keep();
+      clearTimeout(timer); timer = setTimeout(push, 1200);
+    }
+    window.CessnaSync = {
+      connect: function (url, key) {
+        if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) return show(false, '', 'Paste the full sheet script address, ending in /exec.');
+        if (!key || key.length < 8) return show(false, '', 'The passphrase needs at least 8 characters.');
+        conf = { url: url, key: key, dirty: false };
+        show(false, '', 'Connecting…');
+        busy = true;
+        call('read').then(function (res) {
+          busy = false;
+          if (!res.ok) { conf = null; return show(false, '', res.error); }
+          // keep anyone added on this device that the sheet does not have yet
+          var mine = local(), names = {};
+          (res.data.people || []).forEach(function (p) { names[p.name.toLowerCase()] = 1; });
+          var extraPeople = mine.people.filter(function (p) { return !names[p.name.toLowerCase()]; });
+          var pnames = {};
+          (res.data.profiles || []).forEach(function (p) { pnames[p.name.toLowerCase()] = 1; });
+          var extraProfiles = mine.profiles.filter(function (p) { return !pnames[p.name.toLowerCase()]; });
+          keep();
+          comp.state.syncPass = '';
+          adopt(res.data);
+          if (extraPeople.length || extraProfiles.length) {
+            comp.state.roster = comp.state.roster.concat(extraPeople);
+            comp.state.profiles = comp.state.profiles.concat(extraProfiles);
+            conf.dirty = true; keep(); push();
+          }
+          show(true, 'Synced at ' + clock() + SYNCED);
+        }).catch(function () { conf = null; busy = false; show(false, '', 'Could not reach that address. Check it and your connection.'); });
+      },
+      syncNow: function () { pull(); },
+      disconnect: function () { conf = null; baseline = null; keep(); show(false, '', ''); },
+      changed: changed,
+      start: function () {
+        if (!conf) { comp.state.sync = { on: false, status: '', msg: '' }; return; }
+        baseline = conf.dirty ? '' : sig(local());
+        show(true, 'Using the copy on this device.');
+        pull();
+      }
+    };
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') pull(); });
+    window.addEventListener('online', pull);
+    return window.CessnaSync;
+  })();
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+
   start(pickLayout());
+  sync.start();
   window.addEventListener('resize', function () {
     var key = pickLayout();
     if (key !== layoutKey) start(key); else fit();

@@ -44,11 +44,26 @@ button{font:inherit;cursor:pointer}
 <sc-if value="{{isPeople}}" hint-placeholder-val="{{false}}">
 <div style="padding:24px 40px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;max-width:640px;margin:0 auto;width:100%;box-sizing:border-box">
 <div style="display:flex;align-items:center;gap:8px"><button onClick="{{goWB}}" aria-label="Back" style="width:44px;height:44px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text)">‹</button><div style="font-size:20px;font-weight:600">People and Profiles</div></div>
-<div style="font-size:18px;font-weight:600">People</div>
-<div style="font-size:14px;color:var(--text2)">Saved weights fill in when a name is chosen on a seat.</div>
+<div style="display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-size:16px;font-weight:600">Shared list</span>
+<sc-if value="{{sync.on}}" hint-placeholder-val="{{false}}"><span style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--green)"><span aria-hidden="true" style="width:8px;height:8px;border-radius:4px;background:var(--green)"></span>Connected</span></sc-if></div>
+<sc-if value="{{sync.off}}" hint-placeholder-val="{{true}}">
+<div style="font-size:13px;color:var(--text2);line-height:1.45">Keep people and profiles the same on every device through your Google Sheet. Enter the sheet's script address and your passphrase once on each device.</div>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)">Sheet script address<input value="{{syncUrl}}" onChange="{{onSyncUrl}}" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)">Passphrase<input type="password" value="{{syncPass}}" onChange="{{onSyncPass}}" autocomplete="current-password"></label>
+<button onClick="{{syncConnect}}" style="height:44px;padding:0 14px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600">Connect</button>
+</sc-if>
+<sc-if value="{{sync.on}}" hint-placeholder-val="{{false}}">
+<div style="font-size:13px;color:var(--text2);line-height:1.45">{{sync.status}}</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><button onClick="{{syncNow}}" style="height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--accent)">Sync now</button><button onClick="{{syncDisconnect}}" style="height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--accent)">Disconnect</button></div>
+</sc-if>
+<sc-if value="{{sync.hasMsg}}" hint-placeholder-val="{{false}}"><div style="font-size:13px;color:var(--amber)">{{sync.msg}}</div></sc-if>
+</div>
+<div style="font-size:18px;font-weight:600;margin-top:6px">People</div>
+<div style="font-size:14px;color:var(--text2)">Saved weights fill in when a name is chosen on a seat. Weights older than 90 days are flagged.</div>
 <sc-for list="{{roster}}" as="p" hint-placeholder-count="2">
 <div style="display:flex;gap:8px;align-items:center;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px">
-<div style="flex:1;font-weight:600">{{p.name}}</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-weight:600">{{p.name}}</span><sc-if value="{{p.fresh}}" hint-placeholder-val="{{true}}"><span style="font-size:12px;color:var(--text3)">{{p.dated}}</span></sc-if><sc-if value="{{p.stale}}" hint-placeholder-val="{{false}}"><span style="font-size:12px;color:var(--amber)">{{p.dated}} · check weight</span></sc-if></div>
 <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2)">lb<input type="number" inputmode="decimal" value="{{p.w}}" onChange="{{p.onW}}" style="width:90px;font-family:'IBM Plex Mono',monospace"></label>
 <button onClick="{{p.del}}" style="height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--remove-border);background:transparent;color:var(--red)">Remove</button>
 </div>
@@ -729,7 +744,8 @@ class Component extends DCLogic {
       profile: '', newProfile: '',
       bagA: '20', bagB: '0', fuel: '74', flight: '30', appearance: 'auto',
       altMode: 'pa', ind: '6500', altim: '29.92',
-      pa: '6500', oat: '5', unit: 'C', power: '65', customPower: '70', bias: 'rpm', newName: '', newW: '' };
+      pa: '6500', oat: '5', unit: 'C', power: '65', customPower: '70', bias: 'rpm', newName: '', newW: '',
+      sync: { on: false, status: '', msg: '' }, syncUrl: '', syncPass: '' };
   }
   renderVals() {
     var self = this, st = this.state, t = TAILS[st.tail];
@@ -747,8 +763,14 @@ class Component extends DCLogic {
     });
     var tails = TAIL_ORDER.map(function (k) { var x = TAILS[k];
       return { key: k, model: x.model, note: x.note, sel: k === st.tail, isN1538V: k === 'N1538V', isN5996J: k === 'N5996J', isN80847: k === 'N80847', pick: function () { self.setState({ tail: k, screen: 'wb', fuel: String(x.fuelMax), flight: x.type === '182P' ? '30' : '15' }); } }; });
-    var roster = st.roster.map(function (r, i) { return { name: r.name, w: r.w,
-      onW: function (e) { var n = st.roster.slice(); n[i] = { name: r.name, w: e.target.value }; self.setState({ roster: n }); },
+    var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+    var roster = st.roster.map(function (r, i) {
+      var dd = r.d ? new Date(r.d + 'T12:00:00') : null, ok = dd && isFinite(dd.getTime());
+      var age = ok ? (Date.now() - dd.getTime()) / 864e5 : 0, stale = ok && age > 90;
+      var dated = ok ? 'updated ' + MONTHS[dd.getMonth()] + ' ' + dd.getDate() + (dd.getFullYear() !== new Date().getFullYear() ? ', ' + dd.getFullYear() : '') : '';
+      return { name: r.name, w: r.w, dated: dated, fresh: !!dated && !stale, stale: stale,
+      onW: function (e) { var n = st.roster.slice(); n[i] = { name: r.name, w: e.target.value, d: today() }; self.setState({ roster: n }); },
       del: function () { var n = st.roster.filter(function (_, j) { return j !== i; }); var seatsN = {}; Object.keys(st.seats).forEach(function (k) { seatsN[k] = st.seats[k].who === r.name ? { who: 'Custom', w: '0' } : st.seats[k]; }); self.setState({ roster: n, seats: seatsN }); } }; });
     var mode = st.chart, fullX = mode === 'cg' ? t.cgX : t.momX, fullY = t.wY;
     var zAll = st.zoom || {}, z = zAll[mode] || null;
@@ -851,7 +873,13 @@ class Component extends DCLogic {
       isCg: st.chart === 'cg', isMom: st.chart === 'moment', showCg: function () { self.setState({ chart: 'cg' }); }, showMom: function () { self.setState({ chart: 'moment' }); },
       chart: chartFor(t, R, st.chart, CW, CH, null, null), chartCg: chartFor(t, R, 'cg', CW, CH), chartMom: chartFor(t, R, 'moment', CW, CH),
       roster: roster, newName: st.newName, newW: st.newW, onNewName: set('newName'), onNewW: set('newW'),
-      addPerson: function () { if (!st.newName.trim()) return; self.setState({ roster: st.roster.concat([{ name: st.newName.trim(), w: st.newW || '0' }]), newName: '', newW: '' }); },
+      addPerson: function () { if (!st.newName.trim()) return; self.setState({ roster: st.roster.concat([{ name: st.newName.trim(), w: st.newW || '0', d: today() }]), newName: '', newW: '' }); },
+      // shared list: the hosted app supplies window.CessnaSync; on the design canvas the buttons only simulate it
+      sync: { on: !!(st.sync && st.sync.on), off: !(st.sync && st.sync.on), status: (st.sync && st.sync.status) || '', msg: (st.sync && st.sync.msg) || '', hasMsg: !!(st.sync && st.sync.msg) },
+      syncUrl: st.syncUrl, onSyncUrl: set('syncUrl'), syncPass: st.syncPass, onSyncPass: set('syncPass'),
+      syncConnect: function () { if (window.CessnaSync) window.CessnaSync.connect(st.syncUrl.trim(), st.syncPass); else self.setState({ sync: { on: true, status: 'Synced just now. Changes here are saved to the sheet; edits made in the sheet appear when the app opens.', msg: '' }, syncPass: '' }); },
+      syncNow: function () { if (window.CessnaSync) window.CessnaSync.syncNow(); else self.setState({ sync: Object.assign({}, st.sync, { status: 'Synced just now. Changes here are saved to the sheet; edits made in the sheet appear when the app opens.' }) }); },
+      syncDisconnect: function () { if (window.CessnaSync) window.CessnaSync.disconnect(); else self.setState({ sync: { on: false, status: '', msg: '' } }); },
       cr: cr, crOk: cr.available, crNo: !cr.available, cr182: !cr.is172, cr172: !!cr.is172, crMsg: cr.message, hasCrMsg: !!cr.message,
       pa: st.pa, oat: st.oat, onPa: altSet('pa'), onOat: set('oat'), unitLabel: st.unit === 'F' ? '°F' : '°C', unitC: st.unit === 'C', unitF: st.unit === 'F', setC: function () { if (st.unit === 'C') return; var v = parseFloat(st.oat); self.setState({ unit: 'C', oat: isFinite(v) ? String(Math.round((v - 32) * 5 / 9)) : st.oat }); },
       setF: function () { if (st.unit === 'F') return; var v = parseFloat(st.oat); self.setState({ unit: 'F', oat: isFinite(v) ? String(Math.round(v * 9 / 5 + 32)) : st.oat }); },
