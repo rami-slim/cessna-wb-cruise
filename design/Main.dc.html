@@ -59,7 +59,7 @@ button:active,button.is-pressed{transform:scale(.97);filter:brightness(.88);back
 </sc-if>
 <sc-if value="{{sync.on}}" hint-placeholder-val="{{false}}">
 <div style="font-size:13px;color:var(--text2);line-height:1.45">{{sync.status}}</div>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><button onClick="{{syncNow}}" style="height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--accent)">Sync now</button><button onClick="{{syncDisconnect}}" style="height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--accent)">Disconnect</button></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><button onClick="{{syncNow}}" style="height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--accent)">Sync now</button><button onClick="{{syncDisconnect}}" style="height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--accent)">Disconnect</button></div>
 </sc-if>
 <sc-if value="{{sync.hasMsg}}" hint-placeholder-val="{{false}}"><div style="font-size:13px;color:var(--amber)">{{sync.msg}}</div></sc-if>
 </div>
@@ -161,7 +161,7 @@ button:active,button.is-pressed{transform:scale(.97);filter:brightness(.88);back
 <button onClick="{{goTail}}" style="display:flex;align-items:center;gap:4px;height:44px;padding:0 10px 0 6px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--accent)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Airplanes</button>
 <div style="display:flex;flex-direction:column"><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:16px">{{tail}}</span><span style="font-size:11px;color:var(--text3)">{{model}}</span></div>
 </div>
-<button onClick="{{goPeople}}" style="height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--accent);font-size:14px;white-space:nowrap">People and Profiles</button>
+<button onClick="{{goPeople}}" style="height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--accent);font-size:14px;white-space:nowrap">People and Profiles</button>
 </div>
 <div style="flex:1;overflow-y:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:14px">
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
@@ -249,7 +249,7 @@ button:active,button.is-pressed{transform:scale(.97);filter:brightness(.88);back
 <div style="font-size:12px;line-height:16px;color:var(--text3)">Load profile — fills seats and baggage; edit anything after</div>
 <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center">
 <div style="position:relative;display:flex;min-width:0"><select value="{{profile}}" onChange="{{onProfile}}" aria-label="Load profile"><sc-for list="{{profileOptions}}" as="o" hint-placeholder-count="2"><option value="{{o.name}}">{{o.label}}</option></sc-for></select><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true" style="stroke:var(--accent);position:absolute;right:12px;top:15px;pointer-events:none"><path d="M6 9l6 6 6-6"></path></svg></div>
-<button onClick="{{goPeople}}" style="height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--accent)">Manage</button>
+<button onClick="{{goPeople}}" style="height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--accent)">Manage</button>
 </div>
 <sc-if value="{{profEdited}}" hint-placeholder-val="{{false}}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--amber)"><span>Edited from profile</span><button onClick="{{updateProfile}}" style="height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--amber-border);background:transparent;color:var(--amber)">Update profile</button></div></sc-if>
 </div>
