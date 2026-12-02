@@ -22,11 +22,11 @@ input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
 button{font:inherit;cursor:pointer}
 </style>
 </helmet>
-<div class="thm" style="width:1180px;height:820px;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+<div class="thm {{themeClass}}" style="width:1180px;height:820px;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
 
 <sc-if value="{{isTail}}" hint-placeholder-val="{{true}}">
 <div style="padding:48px 40px 20px;display:flex;flex-direction:column;gap:20px;max-width:1100px;margin:0 auto;width:100%;box-sizing:border-box">
-<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--text3)">SELECT AIRPLANE</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--text3)">SELECT AIRPLANE</div><div role="radiogroup" aria-label="Appearance" style="display:flex;gap:2px;padding:3px;border:1px solid var(--border);border-radius:10px;background:var(--surface)"><sc-for list="{{appearanceOptions}}" as="ap" hint-placeholder-count="3"><sc-if value="{{ap.sel}}" hint-placeholder-val="{{false}}"><button role="radio" aria-checked="true" style="height:36px;min-width:56px;padding:0 10px;border:0;border-radius:7px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:600">{{ap.label}}</button></sc-if><sc-if value="{{ap.unsel}}" hint-placeholder-val="{{true}}"><button role="radio" aria-checked="false" onClick="{{ap.pick}}" style="height:36px;min-width:56px;padding:0 10px;border:0;border-radius:7px;background:transparent;color:var(--text2);font-size:13px">{{ap.label}}</button></sc-if></sc-for></div></div>
 <div style="font-size:30px;font-weight:600;line-height:1.15">Which airplane are you flying?</div>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
 <sc-for list="{{tails}}" as="tl" hint-placeholder-count="3">
@@ -727,7 +727,7 @@ class Component extends DCLogic {
       seats: { pilot: { who: 'Rami', w: '' }, pax: { who: 'Custom', w: '110' }, rear1: { who: 'Custom', w: '140' }, rear2: { who: 'Custom', w: '155' } },
       profiles: [{ name: 'Rami + Evan + bag', seats: { pilot: { who: 'Rami', w: '' }, pax: { who: 'Evan', w: '' }, rear1: { who: 'Custom', w: '25' }, rear2: { who: 'Custom', w: '0' } }, bagA: '0', bagB: '0' }],
       profile: '', newProfile: '',
-      bagA: '20', bagB: '0', fuel: '74', flight: '30',
+      bagA: '20', bagB: '0', fuel: '74', flight: '30', appearance: 'auto',
       altMode: 'pa', ind: '6500', altim: '29.92',
       pa: '6500', oat: '5', unit: 'C', power: '65', customPower: '70', bias: 'rpm', newName: '', newW: '' };
   }
@@ -836,7 +836,10 @@ class Component extends DCLogic {
       updateProfile: function () { var n = st.profile; self.setState({ profiles: st.profiles.map(function (p) { return p.name === n ? { name: n, seats: clone(st.seats), bagA: st.bagA, bagB: st.bagB } : p; }) }); },
       altPa: st.altMode === 'pa', altInd: st.altMode === 'ind', setAltPa: function () { self.setState({ altMode: 'pa', pa: String(Math.round(paEff)) }); },
       setAltInd: function () { self.setState({ altMode: 'ind' }); }, ind: st.ind, onInd: altSet('ind'), altim: st.altim, onAltim: altSet('altim'), paDerived: fmtW(paEff),
-      isTail: st.screen === 'tail', isWB: st.screen === 'wb', isCruise: st.screen === 'cruise', isPeople: st.screen === 'people', isRef: st.screen === 'ref', ref: refData(t, st.tail),
+      isTail: st.screen === 'tail',
+      themeClass: st.appearance === 'light' ? 'thm-light' : st.appearance === 'dark' ? 'thm-dark' : '',
+      appearanceOptions: [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(function (o) { var on = (st.appearance || 'auto') === o[0];
+        return { label: o[1], sel: on, unsel: !on, pick: function () { self.setState({ appearance: o[0] }); } }; }), isWB: st.screen === 'wb', isCruise: st.screen === 'cruise', isPeople: st.screen === 'people', isRef: st.screen === 'ref', ref: refData(t, st.tail),
       goRef: function () { self.setState({ screen: 'ref', refFrom: st.screen }); }, refBack: go(st.refFrom || 'wb'),
       goTail: go('tail'), goWB: go('wb'), goCruise: go('cruise'), goPeople: go('people'),
       tails: tails, tail: st.tail, model: t.model, tailNote: t.note, is182: t.type === '182P', is172: t.type === '172M',

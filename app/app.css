@@ -8,6 +8,8 @@
 /* full-screen shell */
 html,body{height:100%;margin:0;background:#0b0f14;overscroll-behavior:none}
 @media (prefers-color-scheme: light){html,body{background:#f3f5f8}}
+html[data-appearance=light],html[data-appearance=light] body{background:#f3f5f8;color-scheme:light}
+html[data-appearance=dark],html[data-appearance=dark] body{background:#0b0f14;color-scheme:dark}
 body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 #app{height:100vh;height:100dvh;margin:0 auto}
 /* iPhone: keep the header clear of the status bar's blur edge */

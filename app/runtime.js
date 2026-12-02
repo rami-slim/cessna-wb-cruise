@@ -86,10 +86,24 @@
   function draw() {
     var L = window.DC_LAYOUTS[layoutKey], out = [];
     build(L.template, comp.renderVals(), out);
+    applyAppearance(comp.state.appearance || 'auto');
     render(out[0], mount);
   }
   // ?layout=phone or ?layout=wide forces a layout (handy for checking the phone layout on a desktop)
   var FORCED = (/[?&]layout=(phone|wide)/.exec(location.search) || [])[1];
+  // the page around the app (status bar, side margins) follows the in-app appearance choice
+  var lastAppearance = null;
+  function applyAppearance(mode) {
+    if (mode === lastAppearance) return;
+    lastAppearance = mode;
+    document.documentElement.setAttribute('data-appearance', mode);
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) {
+      var own = metas[i].getAttribute('data-color') || metas[i].getAttribute('content');
+      metas[i].setAttribute('data-color', own);
+      metas[i].setAttribute('content', mode === 'light' ? '#f3f5f8' : mode === 'dark' ? '#0b0f14' : own);
+    }
+  }
   function pickLayout() { return FORCED || (window.innerWidth >= WIDE_MIN ? 'wide' : 'phone'); }
   function fit() {
     var w = window.innerWidth;
