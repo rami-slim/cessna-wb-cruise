@@ -88,7 +88,9 @@
     build(L.template, comp.renderVals(), out);
     render(out[0], mount);
   }
-  function pickLayout() { return window.innerWidth >= WIDE_MIN ? 'wide' : 'phone'; }
+  // ?layout=phone or ?layout=wide forces a layout (handy for checking the phone layout on a desktop)
+  var FORCED = (/[?&]layout=(phone|wide)/.exec(location.search) || [])[1];
+  function pickLayout() { return FORCED || (window.innerWidth >= WIDE_MIN ? 'wide' : 'phone'); }
   function fit() {
     var w = window.innerWidth;
     mount.className = layoutKey;
