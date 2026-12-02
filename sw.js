@@ -24,7 +24,7 @@ const FILES = [
   "icons/icon-512.png"
 ];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
@@ -35,7 +35,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   // answer from the cache at once (works offline), and refresh the cache in the background
   e.respondWith(caches.open(CACHE).then(cache => cache.match(e.request, { ignoreSearch: true }).then(hit => {
-    const fresh = fetch(e.request).then(res => {
+    const fresh = fetch(e.request, { cache: 'no-cache' }).then(res => {
       if (res.ok && new URL(e.request.url).origin === location.origin) cache.put(e.request, res.clone());
       return res;
     }).catch(() => hit);
