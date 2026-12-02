@@ -10,27 +10,31 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
 <style>
+.thm{--bg:#0b0f14;--surface:#141a21;--tail-card:#141a21;--surface2:#10161c;--divider:#1c242d;--border:#2c3742;--grid:#1d2731;--text:#e8edf2;--text2:#a9b5c1;--text3:#8a97a5;--accent:#8fb8ff;--accent-hover:#b9d3ff;--on-accent:#0b0f14;--envelope:#c9d6e3;--mark:#ffffff;--green:#5ee39a;--green-bg:#0f2a1c;--green-border:#1f6b43;--green-sub:#9fd8b8;--amber:#ffc95c;--amber-bg:#33260a;--amber-border:#a87a16;--amber-sub:#f3dca8;--amber-strong:#ffe3a3;--amber-ink:#fff3d6;--red:#ff9b94;--red-sub:#ffc9c4;--red-bg:#3a1210;--red-border:#a5332b;--red-mark:#ff6b61;--remove-border:#5a2a2a;--rec-bg:#0f1f33;--label-bg:rgba(11,15,20,.75);color-scheme:dark}
+@media (prefers-color-scheme: light){.thm{--bg:#f3f5f8;--surface:#ffffff;--tail-card:#e4e9ef;--surface2:#ffffff;--divider:#dde3ea;--border:#c3cdd8;--grid:#e2e7ed;--text:#111820;--text2:#46525f;--text3:#5d6976;--accent:#1a5fd0;--accent-hover:#134aa8;--on-accent:#ffffff;--envelope:#34404c;--mark:#111820;--green:#0f7a40;--green-bg:#e3f5ea;--green-border:#86cba4;--green-sub:#2b6a47;--amber:#a86a00;--amber-bg:#fff3d9;--amber-border:#e2b04a;--amber-sub:#73500f;--amber-strong:#5e4108;--amber-ink:#3f2b04;--red:#b3261e;--red-sub:#8a2a22;--red-bg:#fdeceb;--red-border:#e49b95;--red-mark:#d93025;--remove-border:#e8b4b0;--rec-bg:#e8f0fe;--label-bg:rgba(243,245,248,.88);color-scheme:light}}
+.thm.thm-dark{--bg:#0b0f14;--surface:#141a21;--tail-card:#141a21;--surface2:#10161c;--divider:#1c242d;--border:#2c3742;--grid:#1d2731;--text:#e8edf2;--text2:#a9b5c1;--text3:#8a97a5;--accent:#8fb8ff;--accent-hover:#b9d3ff;--on-accent:#0b0f14;--envelope:#c9d6e3;--mark:#ffffff;--green:#5ee39a;--green-bg:#0f2a1c;--green-border:#1f6b43;--green-sub:#9fd8b8;--amber:#ffc95c;--amber-bg:#33260a;--amber-border:#a87a16;--amber-sub:#f3dca8;--amber-strong:#ffe3a3;--amber-ink:#fff3d6;--red:#ff9b94;--red-sub:#ffc9c4;--red-bg:#3a1210;--red-border:#a5332b;--red-mark:#ff6b61;--remove-border:#5a2a2a;--rec-bg:#0f1f33;--label-bg:rgba(11,15,20,.75);color-scheme:dark}
+.thm.thm-light{--bg:#f3f5f8;--surface:#ffffff;--tail-card:#e4e9ef;--surface2:#ffffff;--divider:#dde3ea;--border:#c3cdd8;--grid:#e2e7ed;--text:#111820;--text2:#46525f;--text3:#5d6976;--accent:#1a5fd0;--accent-hover:#134aa8;--on-accent:#ffffff;--envelope:#34404c;--mark:#111820;--green:#0f7a40;--green-bg:#e3f5ea;--green-border:#86cba4;--green-sub:#2b6a47;--amber:#a86a00;--amber-bg:#fff3d9;--amber-border:#e2b04a;--amber-sub:#73500f;--amber-strong:#5e4108;--amber-ink:#3f2b04;--red:#b3261e;--red-sub:#8a2a22;--red-bg:#fdeceb;--red-border:#e49b95;--red-mark:#d93025;--remove-border:#e8b4b0;--rec-bg:#e8f0fe;--label-bg:rgba(243,245,248,.88);color-scheme:light}
 body{margin:0}
-a{color:#8fb8ff}a:hover{color:#b9d3ff}
-input,select{font:inherit;color:#e8edf2;background:#141a21;border:1px solid #2c3742;border-radius:8px;height:44px;padding:0 10px;box-sizing:border-box;min-width:0}
+a{color:var(--accent)}a:hover{color:var(--accent-hover)}
+input,select{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;height:44px;padding:0 10px;box-sizing:border-box;min-width:0}
 select{appearance:none;-webkit-appearance:none;width:100%;padding-right:36px;text-overflow:ellipsis}
-input:focus,select:focus{outline:2px solid #8fb8ff;outline-offset:1px}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
 button{font:inherit;cursor:pointer}
 </style>
 </helmet>
-<div style="width:1180px;height:820px;background:#0b0f14;color:#e8edf2;font-family:'IBM Plex Sans',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+<div class="thm" style="width:1180px;height:820px;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
 
 <sc-if value="{{isTail}}" hint-placeholder-val="{{true}}">
 <div style="padding:48px 40px 20px;display:flex;flex-direction:column;gap:20px;max-width:1100px;margin:0 auto;width:100%;box-sizing:border-box">
-<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:#8a97a5">SELECT AIRPLANE</div>
+<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--text3)">SELECT AIRPLANE</div>
 <div style="font-size:30px;font-weight:600;line-height:1.15">Which airplane are you flying?</div>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
 <sc-for list="{{tails}}" as="tl" hint-placeholder-count="3">
-<button onClick="{{tl.pick}}" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 12px;text-align:left;padding:6px 16px 12px;background:#141a21;border:1px solid #2c3742;border-radius:12px;color:#e8edf2">
+<button onClick="{{tl.pick}}" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 12px;text-align:left;padding:6px 16px 12px;background:var(--tail-card);border:1px solid var(--border);border-radius:12px;color:var(--text)">
 <div style="flex:0 0 100%;display:flex;justify-content:center;align-items:flex-end;height:106px;padding-top:4px"><sc-if value="{{tl.isN1538V}}" hint-placeholder-val="{{false}}"><img src="/_blob/17138b63a7fd2945e4d4d3957bf0404f" alt="N1538V side view" width="286" height="105" style="display:block;object-fit:contain"></sc-if><sc-if value="{{tl.isN5996J}}" hint-placeholder-val="{{false}}"><img src="/_blob/7f2c881e84521427a4bd95052a82e3be" alt="N5996J side view" width="286" height="101" style="display:block;object-fit:contain"></sc-if><sc-if value="{{tl.isN80847}}" hint-placeholder-val="{{false}}"><img src="/_blob/9ab9148c105a6c7aed83c7fc5e55ee13" alt="N80847 side view" width="286" height="105" style="display:block;object-fit:contain"></sc-if></div>
 
-<span style="display:flex;flex-direction:column;gap:2px;flex:1;min-width:0"><span style="font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:600">{{tl.key}}</span><span style="font-size:14px;color:#a9b5c1">{{tl.model}} · {{tl.note}}</span></span>
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8fb8ff" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+<span style="display:flex;flex-direction:column;gap:2px;flex:1;min-width:0"><span style="font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:600">{{tl.key}}</span><span style="font-size:14px;color:var(--text2)">{{tl.model}} · {{tl.note}}</span></span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true" style="stroke:var(--accent)"><path d="M9 6l6 6-6 6"></path></svg>
 </button>
 </sc-for>
 </div>
@@ -39,33 +43,33 @@ button{font:inherit;cursor:pointer}
 
 <sc-if value="{{isPeople}}" hint-placeholder-val="{{false}}">
 <div style="padding:24px 40px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;max-width:640px;margin:0 auto;width:100%;box-sizing:border-box">
-<div style="display:flex;align-items:center;gap:8px"><button onClick="{{goWB}}" aria-label="Back" style="width:44px;height:44px;border-radius:10px;border:1px solid #2c3742;background:#141a21;color:#e8edf2">‹</button><div style="font-size:20px;font-weight:600">People and Profiles</div></div>
+<div style="display:flex;align-items:center;gap:8px"><button onClick="{{goWB}}" aria-label="Back" style="width:44px;height:44px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text)">‹</button><div style="font-size:20px;font-weight:600">People and Profiles</div></div>
 <div style="font-size:18px;font-weight:600">People</div>
-<div style="font-size:14px;color:#a9b5c1">Saved weights fill in when a name is chosen on a seat.</div>
+<div style="font-size:14px;color:var(--text2)">Saved weights fill in when a name is chosen on a seat.</div>
 <sc-for list="{{roster}}" as="p" hint-placeholder-count="2">
-<div style="display:flex;gap:8px;align-items:center;padding:12px;background:#141a21;border:1px solid #2c3742;border-radius:12px">
+<div style="display:flex;gap:8px;align-items:center;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px">
 <div style="flex:1;font-weight:600">{{p.name}}</div>
-<label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#a9b5c1">lb<input type="number" inputmode="decimal" value="{{p.w}}" onChange="{{p.onW}}" style="width:90px;font-family:'IBM Plex Mono',monospace"></label>
-<button onClick="{{p.del}}" style="height:44px;padding:0 12px;border-radius:8px;border:1px solid #5a2a2a;background:transparent;color:#ff9b94">Remove</button>
+<label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2)">lb<input type="number" inputmode="decimal" value="{{p.w}}" onChange="{{p.onW}}" style="width:90px;font-family:'IBM Plex Mono',monospace"></label>
+<button onClick="{{p.del}}" style="height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--remove-border);background:transparent;color:var(--red)">Remove</button>
 </div>
 </sc-for>
-<div style="display:flex;gap:8px;align-items:flex-end;padding:12px;border:1px dashed #2c3742;border-radius:12px">
-<label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;color:#8a97a5">Name<input value="{{newName}}" onChange="{{onNewName}}"></label>
-<label style="width:84px;display:flex;flex-direction:column;gap:4px;font-size:12px;color:#8a97a5">lb<input type="number" inputmode="decimal" value="{{newW}}" onChange="{{onNewW}}"></label>
-<button onClick="{{addPerson}}" style="height:44px;padding:0 14px;border-radius:8px;border:0;background:#8fb8ff;color:#0b0f14;font-weight:600">Add</button>
+<div style="display:flex;gap:8px;align-items:flex-end;padding:12px;border:1px dashed var(--border);border-radius:12px">
+<label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)">Name<input value="{{newName}}" onChange="{{onNewName}}"></label>
+<label style="width:84px;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)">lb<input type="number" inputmode="decimal" value="{{newW}}" onChange="{{onNewW}}"></label>
+<button onClick="{{addPerson}}" style="height:44px;padding:0 14px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600">Add</button>
 </div>
 <div style="font-size:18px;font-weight:600;margin-top:10px">Save profile</div>
-<div style="display:flex;gap:8px;align-items:flex-end;padding:12px;border:1px dashed #2c3742;border-radius:12px">
-<label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;color:#8a97a5"><span>Save current seats and baggage as</span><input value="{{newProfile}}" onChange="{{onNewProfile}}" placeholder="Profile name"></label>
-<button onClick="{{saveProfile}}" style="height:44px;padding:0 14px;border-radius:8px;border:0;background:#8fb8ff;color:#0b0f14;font-weight:600">Save</button>
+<div style="display:flex;gap:8px;align-items:flex-end;padding:12px;border:1px dashed var(--border);border-radius:12px">
+<label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)"><span>Save current seats and baggage as</span><input value="{{newProfile}}" onChange="{{onNewProfile}}" placeholder="Profile name"></label>
+<button onClick="{{saveProfile}}" style="height:44px;padding:0 14px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600">Save</button>
 </div>
 <div style="font-size:18px;font-weight:600;margin-top:10px">Manage profiles</div>
-<div style="font-size:14px;color:#a9b5c1">Regular loadings — choose one on the weight and balance screen to fill seats and baggage.</div>
+<div style="font-size:14px;color:var(--text2)">Regular loadings — choose one on the weight and balance screen to fill seats and baggage.</div>
 <sc-for list="{{profileList}}" as="p" hint-placeholder-count="1">
-<div style="display:flex;gap:12px;align-items:flex-start;padding:12px;background:#141a21;border:1px solid #2c3742;border-radius:12px">
+<div style="display:flex;gap:12px;align-items:flex-start;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px">
 <div style="flex:1;display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font-weight:600">{{p.name}}</span>
-<sc-for list="{{p.lines}}" as="l" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;gap:8px;font-size:12px"><span style="color:#8a97a5">{{l.seat}}</span><span style="font-family:'IBM Plex Mono',monospace;color:#e8edf2">{{l.who}}</span></div></sc-for></div>
-<button onClick="{{p.del}}" style="height:44px;padding:0 12px;border-radius:8px;border:1px solid #5a2a2a;background:transparent;color:#ff9b94">Remove</button>
+<sc-for list="{{p.lines}}" as="l" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;gap:8px;font-size:12px"><span style="color:var(--text3)">{{l.seat}}</span><span style="font-family:'IBM Plex Mono',monospace;color:var(--text)">{{l.who}}</span></div></sc-for></div>
+<button onClick="{{p.del}}" style="height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--remove-border);background:transparent;color:var(--red)">Remove</button>
 </div>
 </sc-for>
 </div>
@@ -73,271 +77,271 @@ button{font:inherit;cursor:pointer}
 
 <sc-if value="{{isRef}}" hint-placeholder-val="{{false}}">
 <div style="padding:24px 40px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;max-width:720px;margin:0 auto;width:100%;box-sizing:border-box">
-<div style="display:flex;align-items:center;gap:8px"><button onClick="{{refBack}}" aria-label="Back" style="width:44px;height:44px;border-radius:10px;border:1px solid #2c3742;background:#141a21;color:#e8edf2">‹</button><div style="display:flex;flex-direction:column"><span style="font-size:20px;font-weight:600">Reference Data</span><span style="font-size:12px;color:#8a97a5"><span style="font-family:'IBM Plex Mono',monospace">{{tail}}</span> · {{model}} · read only</span></div></div>
-<div style="font-size:13px;color:#a9b5c1;line-height:1.45">The fixed values and assumptions behind every calculation for this airplane, taken from the weight and balance spreadsheet's Notes and Data Source tab and the manuals listed at the bottom.</div>
+<div style="display:flex;align-items:center;gap:8px"><button onClick="{{refBack}}" aria-label="Back" style="width:44px;height:44px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text)">‹</button><div style="display:flex;flex-direction:column"><span style="font-size:20px;font-weight:600">Reference Data</span><span style="font-size:12px;color:var(--text3)"><span style="font-family:'IBM Plex Mono',monospace">{{tail}}</span> · {{model}} · read only</span></div></div>
+<div style="font-size:13px;color:var(--text2);line-height:1.45">The fixed values and assumptions behind every calculation for this airplane, taken from the weight and balance spreadsheet's Notes and Data Source tab and the manuals listed at the bottom.</div>
 <sc-for list="{{ref}}" as="sec" hint-placeholder-count="3">
 <div style="display:flex;flex-direction:column;gap:6px">
-<div style="font-size:11px;letter-spacing:.12em;color:#8a97a5;text-transform:uppercase">{{sec.title}}</div>
-<div style="display:flex;flex-direction:column;border:1px solid #2c3742;border-radius:12px;background:#10161c;overflow:hidden">
-<sc-if value="{{sec.hasHead}}" hint-placeholder-val="{{false}}"><div style="display:flex;justify-content:space-between;gap:12px;padding:8px 12px;font-size:11px;color:#8a97a5;border-bottom:1px solid #1c242d"><span>{{sec.headK}}</span><span>{{sec.headV}}</span></div></sc-if>
+<div style="font-size:11px;letter-spacing:.12em;color:var(--text3);text-transform:uppercase">{{sec.title}}</div>
+<div style="display:flex;flex-direction:column;border:1px solid var(--border);border-radius:12px;background:var(--surface2);overflow:hidden">
+<sc-if value="{{sec.hasHead}}" hint-placeholder-val="{{false}}"><div style="display:flex;justify-content:space-between;gap:12px;padding:8px 12px;font-size:11px;color:var(--text3);border-bottom:1px solid var(--divider)"><span>{{sec.headK}}</span><span>{{sec.headV}}</span></div></sc-if>
 <sc-for list="{{sec.rows}}" as="r" hint-placeholder-count="4">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 12px;border-top:1px solid #1c242d"><span style="font-size:13px;color:#a9b5c1">{{r.k}}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#e8edf2;text-align:right">{{r.v}}</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 12px;border-top:1px solid var(--divider)"><span style="font-size:13px;color:var(--text2)">{{r.k}}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text);text-align:right">{{r.v}}</span></div>
 </sc-for>
 </div>
-<sc-if value="{{sec.hasNote}}" hint-placeholder-val="{{false}}"><div style="font-size:12px;color:#8a97a5;line-height:1.45">{{sec.note}}</div></sc-if>
+<sc-if value="{{sec.hasNote}}" hint-placeholder-val="{{false}}"><div style="font-size:12px;color:var(--text3);line-height:1.45">{{sec.note}}</div></sc-if>
 </div>
 </sc-for>
 </div>
 </sc-if>
 
 <sc-if value="{{isChart}}" hint-placeholder-val="{{false}}">
-<div style="display:flex;align-items:center;gap:8px;padding:14px 16px 10px;border-bottom:1px solid #1c242d">
-<button onClick="{{goWB}}" aria-label="Back" style="width:44px;height:44px;border-radius:10px;border:1px solid #2c3742;background:#141a21;color:#e8edf2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<div style="display:flex;align-items:center;gap:8px;padding:14px 16px 10px;border-bottom:1px solid var(--divider)">
+<button onClick="{{goWB}}" aria-label="Back" style="width:44px;height:44px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
 <div style="display:flex;gap:6px;flex:1">
-<sc-if value="{{isCg}}" hint-placeholder-val="{{true}}"><button style="flex:1;height:44px;border-radius:8px;border:0;background:#8fb8ff;color:#0b0f14;font-weight:600;font-size:13px">Center of gravity</button><button onClick="{{showMom}}" style="flex:1;height:44px;border-radius:8px;border:1px solid #2c3742;background:transparent;color:#a9b5c1;font-size:13px">Moment</button></sc-if>
-<sc-if value="{{isMom}}" hint-placeholder-val="{{false}}"><button onClick="{{showCg}}" style="flex:1;height:44px;border-radius:8px;border:1px solid #2c3742;background:transparent;color:#a9b5c1;font-size:13px">Center of gravity</button><button style="flex:1;height:44px;border-radius:8px;border:0;background:#8fb8ff;color:#0b0f14;font-weight:600;font-size:13px">Moment</button></sc-if>
+<sc-if value="{{isCg}}" hint-placeholder-val="{{true}}"><button style="flex:1;height:44px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:13px">Center of gravity</button><button onClick="{{showMom}}" style="flex:1;height:44px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px">Moment</button></sc-if>
+<sc-if value="{{isMom}}" hint-placeholder-val="{{false}}"><button onClick="{{showCg}}" style="flex:1;height:44px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px">Center of gravity</button><button style="flex:1;height:44px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:13px">Moment</button></sc-if>
 </div>
 </div>
 <div style="flex:1;overflow-y:auto;padding:16px 40px 20px;display:flex;flex-direction:column;gap:10px;align-items:center">
 <sc-if value="{{chartWarn}}" hint-placeholder-val="{{false}}">
-<div role="alert" style="width:100%;max-width:{{bigChart.w}}px;box-sizing:border-box;padding:10px 12px;border-radius:12px;background:#3a1210;border:1px solid #a5332b;display:flex;flex-direction:column;gap:4px">
-<sc-if value="{{wBad}}" hint-placeholder-val="{{false}}"><div style="font-size:14px;font-weight:700;color:#ff9b94">{{wText}}</div><div style="font-size:12px;color:#ffc9c4">{{wDetail}}</div></sc-if>
-<sc-if value="{{bOut}}" hint-placeholder-val="{{false}}"><div style="font-size:14px;font-weight:700;color:#ff9b94">{{bText}}</div><div style="font-size:12px;color:#ffc9c4">{{bDetail}}</div></sc-if>
-<sc-if value="{{bSeat}}" hint-placeholder-val="{{false}}"><div style="font-size:14px;font-weight:700;color:#ffc95c">{{bText}}</div><div style="font-size:12px;color:#f3dca8">{{bDetail}}</div></sc-if>
+<div role="alert" style="width:100%;max-width:{{bigChart.w}}px;box-sizing:border-box;padding:10px 12px;border-radius:12px;background:var(--red-bg);border:1px solid var(--red-border);display:flex;flex-direction:column;gap:4px">
+<sc-if value="{{wBad}}" hint-placeholder-val="{{false}}"><div style="font-size:14px;font-weight:700;color:var(--red)">{{wText}}</div><div style="font-size:12px;color:var(--red-sub)">{{wDetail}}</div></sc-if>
+<sc-if value="{{bOut}}" hint-placeholder-val="{{false}}"><div style="font-size:14px;font-weight:700;color:var(--red)">{{bText}}</div><div style="font-size:12px;color:var(--red-sub)">{{bDetail}}</div></sc-if>
+<sc-if value="{{bSeat}}" hint-placeholder-val="{{false}}"><div style="font-size:14px;font-weight:700;color:var(--amber)">{{bText}}</div><div style="font-size:12px;color:var(--amber-sub)">{{bDetail}}</div></sc-if>
 </div>
 </sc-if>
-<div style="display:flex;align-items:center;gap:4px"><div aria-hidden="true" style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;color:#a9b5c1;text-align:center;flex-shrink:0">Weight (pounds)</div><div onPointerDown="{{gDown}}" onPointerMove="{{gMove}}" onPointerUp="{{gUp}}" onPointerCancel="{{gUp}}" onWheel="{{gWheel}}" onDoubleClick="{{zoomReset}}" style="position:relative;width:{{bigChart.w}}px;height:{{bigChart.h}}px;flex-shrink:0;background:#10161c;border-radius:12px;touch-action:none;cursor:grab;user-select:none">
+<div style="display:flex;align-items:center;gap:4px"><div aria-hidden="true" style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;color:var(--text2);text-align:center;flex-shrink:0">Weight (pounds)</div><div onPointerDown="{{gDown}}" onPointerMove="{{gMove}}" onPointerUp="{{gUp}}" onPointerCancel="{{gUp}}" onWheel="{{gWheel}}" onDoubleClick="{{zoomReset}}" style="position:relative;width:{{bigChart.w}}px;height:{{bigChart.h}}px;flex-shrink:0;background:var(--surface2);border-radius:12px;touch-action:none;cursor:grab;user-select:none">
 <svg width="{{bigChart.w}}" height="{{bigChart.h}}" viewBox="{{bigChart.viewBox}}" role="img" aria-label="Enlarged loading chart" style="position:absolute;left:0;top:0">
 <svg x="{{bigChart.px}}" y="{{bigChart.py}}" width="{{bigChart.pw}}" height="{{bigChart.ph}}" overflow="hidden"><g transform="{{bigChart.plotShift}}">
-<path d="{{bigChart.grid}}" stroke="#1d2731" stroke-width="1" fill="none"></path>
-<path d="{{bigChart.extra}}" fill="#8fb8ff" fill-opacity=".06" stroke="#8fb8ff" stroke-width="1.5" stroke-dasharray="5 4"></path>
-<path d="{{bigChart.normal}}" fill="#8fb8ff" fill-opacity=".08" stroke="#c9d6e3" stroke-width="2"></path>
-<path d="{{bigChart.band}}" fill="#ffc95c" fill-opacity=".18" stroke="none"></path>
-<path d="{{bigChart.fwd}}" stroke="#ffc95c" stroke-width="1.2" stroke-dasharray="3 3" fill="none"></path>
-<path d="{{bigChart.aft}}" stroke="#ffc95c" stroke-width="1.2" stroke-dasharray="3 3" fill="none"></path>
-<path d="{{bigChart.mid}}" stroke="#ffffff" stroke-width="2" fill="none"></path>
-<path d="{{bigChart.ok}}" fill="#5ee39a" stroke="#0b0f14" stroke-width="1"></path>
-<path d="{{bigChart.bad}}" fill="#ff6b61" stroke="#0b0f14" stroke-width="1"></path>
-<path d="{{bigChart.ring}}" fill="none" stroke="#ffffff" stroke-width="2"></path>
+<path d="{{bigChart.grid}}" stroke-width="1" fill="none" style="stroke:var(--grid)"></path>
+<path d="{{bigChart.extra}}" fill-opacity=".06" stroke-width="1.5" stroke-dasharray="5 4" style="fill:var(--accent);stroke:var(--accent)"></path>
+<path d="{{bigChart.normal}}" fill-opacity=".08" stroke-width="2" style="fill:var(--accent);stroke:var(--envelope)"></path>
+<path d="{{bigChart.band}}" fill-opacity=".18" stroke="none" style="fill:var(--amber)"></path>
+<path d="{{bigChart.fwd}}" stroke-width="1.2" stroke-dasharray="3 3" fill="none" style="stroke:var(--amber)"></path>
+<path d="{{bigChart.aft}}" stroke-width="1.2" stroke-dasharray="3 3" fill="none" style="stroke:var(--amber)"></path>
+<path d="{{bigChart.mid}}" stroke-width="2" fill="none" style="stroke:var(--mark)"></path>
+<path d="{{bigChart.ok}}" stroke-width="1" style="fill:var(--green);stroke:var(--bg)"></path>
+<path d="{{bigChart.bad}}" stroke-width="1" style="fill:var(--red-mark);stroke:var(--bg)"></path>
+<path d="{{bigChart.ring}}" fill="none" stroke-width="2" style="stroke:var(--mark)"></path>
 </g></svg>
 </svg>
-<sc-for list="{{bigChart.labels}}" as="pl" hint-placeholder-count="2"><div style="position:absolute;left:{{pl.x}}px;top:{{pl.y}}px;font-size:10px;font-weight:600;color:#e8edf2;background:rgba(11,15,20,.75);padding:0 3px;border-radius:3px;pointer-events:none">{{pl.text}}</div></sc-for>
-<sc-for list="{{bigChart.xl}}" as="l" hint-placeholder-count="6"><div style="position:absolute;left:{{l.x}}px;top:{{bigChart.plotBottom}}px;width:28px;text-align:center;font-size:10px;color:#8a97a5;font-family:'IBM Plex Mono',monospace">{{l.text}}</div></sc-for>
-<sc-for list="{{bigChart.yl}}" as="l" hint-placeholder-count="6"><div style="position:absolute;left:0;top:{{l.y}}px;width:40px;text-align:right;font-size:10px;color:#8a97a5;font-family:'IBM Plex Mono',monospace">{{l.text}}</div></sc-for>
+<sc-for list="{{bigChart.labels}}" as="pl" hint-placeholder-count="2"><div style="position:absolute;left:{{pl.x}}px;top:{{pl.y}}px;font-size:10px;font-weight:600;color:var(--text);background:var(--label-bg);padding:0 3px;border-radius:3px;pointer-events:none">{{pl.text}}</div></sc-for>
+<sc-for list="{{bigChart.xl}}" as="l" hint-placeholder-count="6"><div style="position:absolute;left:{{l.x}}px;top:{{bigChart.plotBottom}}px;width:28px;text-align:center;font-size:10px;color:var(--text3);font-family:'IBM Plex Mono',monospace">{{l.text}}</div></sc-for>
+<sc-for list="{{bigChart.yl}}" as="l" hint-placeholder-count="6"><div style="position:absolute;left:0;top:{{l.y}}px;width:40px;text-align:right;font-size:10px;color:var(--text3);font-family:'IBM Plex Mono',monospace">{{l.text}}</div></sc-for>
 </div></div>
-<div style="text-align:center;font-size:12px;color:#a9b5c1">{{bigChart.xTitle}}</div>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#8a97a5"><span>Pinch to zoom · drag to pan · double-tap to reset</span><span style="font-family:'IBM Plex Mono',monospace">{{zoomLabel}}</span></div>
-<div style="font-size:12px;color:#a9b5c1;line-height:1.5">Dots: upper = takeoff, lower = zero fuel. Large dot = front seats middle; small dots = front seats full forward and full aft. Green within limits, red outside. White line = fuel burn path; shaded band = seat travel.</div>
+<div style="text-align:center;font-size:12px;color:var(--text2)">{{bigChart.xTitle}}</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--text3)"><span>Pinch to zoom · drag to pan · double-tap to reset</span><span style="font-family:'IBM Plex Mono',monospace">{{zoomLabel}}</span></div>
+<div style="font-size:12px;color:var(--text2);line-height:1.5">Dots: upper = takeoff, lower = zero fuel. Large dot = front seats middle; small dots = front seats full forward and full aft. Green within limits, red outside. White line = fuel burn path; shaded band = seat travel.</div>
 </div>
 </sc-if>
 
 <sc-if value="{{isWB}}" hint-placeholder-val="{{false}}">
-<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid #1c242d">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid var(--divider)">
 <div style="display:flex;align-items:center;gap:10px">
-<button onClick="{{goTail}}" style="display:flex;align-items:center;gap:4px;height:44px;padding:0 10px 0 6px;border-radius:10px;border:1px solid #2c3742;background:#141a21;color:#8fb8ff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Airplanes</button>
-<div style="display:flex;flex-direction:column"><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:16px">{{tail}}</span><span style="font-size:11px;color:#8a97a5">{{model}}</span></div>
+<button onClick="{{goTail}}" style="display:flex;align-items:center;gap:4px;height:44px;padding:0 10px 0 6px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--accent)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Airplanes</button>
+<div style="display:flex;flex-direction:column"><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:16px">{{tail}}</span><span style="font-size:11px;color:var(--text3)">{{model}}</span></div>
 </div>
-<button onClick="{{goPeople}}" style="height:44px;padding:0 10px;border-radius:10px;border:1px solid #2c3742;background:transparent;color:#8fb8ff;font-size:14px;white-space:nowrap">People and Profiles</button>
+<button onClick="{{goPeople}}" style="height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--accent);font-size:14px;white-space:nowrap">People and Profiles</button>
 </div>
 <div style="flex:1;overflow-y:auto;padding:20px 28px;display:grid;grid-template-columns:440px minmax(0,1fr);gap:28px;align-items:start">
 <div style="display:flex;flex-direction:column;gap:14px">
 <div style="display:flex;flex-direction:column;gap:10px">
-<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:#8a97a5">FUEL</div>
+<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--text3)">FUEL</div>
 <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:8px">
 <div style="display:flex;flex-direction:column;gap:4px">
-<label for="fuel-gal" style="font-size:12px;line-height:16px;color:#8a97a5">Fuel gal (max {{fuelMax}})</label>
+<label for="fuel-gal" style="font-size:12px;line-height:16px;color:var(--text3)">Fuel gal (max {{fuelMax}})</label>
 <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px">
 <input id="fuel-gal" type="number" inputmode="decimal" value="{{fuel}}" onChange="{{onFuel}}" style="font-family:'IBM Plex Mono',monospace;font-size:18px">
-<button onClick="{{fuelToMax}}" style="height:44px;padding:0 16px;border-radius:8px;border:1px solid #8fb8ff;background:transparent;color:#8fb8ff;font-weight:600">Max {{fuelMax}}</button>
+<button onClick="{{fuelToMax}}" style="height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-weight:600">Max {{fuelMax}}</button>
 </div>
 </div>
 </div>
-<div style="font-size:12px;color:#8a97a5">{{fuelLbs}} lb · {{taxiNote}}</div>
+<div style="font-size:12px;color:var(--text3)">{{fuelLbs}} lb · {{taxiNote}}</div>
 <sc-if value="{{hasBurn}}" hint-placeholder-val="{{false}}">
-<div style="padding:12px;border-radius:12px;background:#33260a;border:1px solid #a87a16;display:flex;flex-direction:column;gap:6px">
-<div style="font-size:11px;letter-spacing:.12em;color:#ffc95c;font-family:'IBM Plex Mono',monospace">ABOVE MAXIMUM LANDING WEIGHT</div>
-<div style="display:flex;gap:18px;align-items:baseline;font-family:'IBM Plex Mono',monospace;color:#fff3d6"><span><span style="font-size:30px;font-weight:600">{{burnHm}}</span><span style="font-size:12px;color:#f3dca8"> h:min</span></span><span><span style="font-size:22px;font-weight:600">{{burnGal}}</span><span style="font-size:12px;color:#f3dca8"> gal to burn</span></span></div>
-<div style="font-size:12px;color:#f3dca8;line-height:1.4">{{burnText}}</div>
+<div style="padding:12px;border-radius:12px;background:var(--amber-bg);border:1px solid var(--amber-border);display:flex;flex-direction:column;gap:6px">
+<div style="font-size:11px;letter-spacing:.12em;color:var(--amber);font-family:'IBM Plex Mono',monospace">ABOVE MAXIMUM LANDING WEIGHT</div>
+<div style="display:flex;gap:18px;align-items:baseline;font-family:'IBM Plex Mono',monospace;color:var(--amber-ink)"><span><span style="font-size:30px;font-weight:600">{{burnHm}}</span><span style="font-size:12px;color:var(--amber-sub)"> h:min</span></span><span><span style="font-size:22px;font-weight:600">{{burnGal}}</span><span style="font-size:12px;color:var(--amber-sub)"> gal to burn</span></span></div>
+<div style="font-size:12px;color:var(--amber-sub);line-height:1.4">{{burnText}}</div>
 </div>
 </sc-if>
-<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:#8a97a5;margin-top:6px">OCCUPANTS</div>
+<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--text3);margin-top:6px">OCCUPANTS</div>
 <sc-for list="{{seats}}" as="s" hint-placeholder-count="4">
 <div style="display:flex;flex-direction:column;gap:4px">
-<div style="font-size:12px;line-height:16px;color:#8a97a5">{{s.label}} · {{s.arm}}</div>
+<div style="font-size:12px;line-height:16px;color:var(--text3)">{{s.label}} · {{s.arm}}</div>
 <div style="display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center">
-<div style="position:relative;display:flex;min-width:0"><select value="{{s.who}}" onChange="{{s.onWho}}" aria-label="{{s.label}}"><sc-for list="{{s.options}}" as="o" hint-placeholder-count="3"><option value="{{o.name}}">{{o.label}}</option></sc-for></select><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8fb8ff" stroke-width="2.5" aria-hidden="true" style="position:absolute;right:12px;top:15px;pointer-events:none"><path d="M6 9l6 6 6-6"></path></svg></div>
+<div style="position:relative;display:flex;min-width:0"><select value="{{s.who}}" onChange="{{s.onWho}}" aria-label="{{s.label}}"><sc-for list="{{s.options}}" as="o" hint-placeholder-count="3"><option value="{{o.name}}">{{o.label}}</option></sc-for></select><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true" style="stroke:var(--accent);position:absolute;right:12px;top:15px;pointer-events:none"><path d="M6 9l6 6 6-6"></path></svg></div>
 <sc-if value="{{s.custom}}" hint-placeholder-val="{{true}}"><input type="number" inputmode="decimal" value="{{s.w}}" onChange="{{s.onW}}" placeholder="lb" aria-label="Weight in pounds" style="font-family:'IBM Plex Mono',monospace;text-align:right"></sc-if>
-<sc-if value="{{s.saved}}" hint-placeholder-val="{{false}}"><div style="height:44px;display:flex;align-items:center;justify-content:flex-end;font-family:'IBM Plex Mono',monospace;color:#a9b5c1">{{s.shownWlb}}</div></sc-if>
+<sc-if value="{{s.saved}}" hint-placeholder-val="{{false}}"><div style="height:44px;display:flex;align-items:center;justify-content:flex-end;font-family:'IBM Plex Mono',monospace;color:var(--text2)">{{s.shownWlb}}</div></sc-if>
 </div>
 </div>
 </sc-for>
-<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:#8a97a5;margin-top:6px">BAGGAGE</div>
+<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--text3);margin-top:6px">BAGGAGE</div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#8a97a5"><span>{{bagALabel}}</span><input type="number" inputmode="decimal" value="{{bagA}}" onChange="{{onBagA}}"></label>
-<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#8a97a5"><span>{{bagBLabel}}</span><input type="number" inputmode="decimal" value="{{bagB}}" onChange="{{onBagB}}"></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)"><span>{{bagALabel}}</span><input type="number" inputmode="decimal" value="{{bagA}}" onChange="{{onBagA}}"></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)"><span>{{bagBLabel}}</span><input type="number" inputmode="decimal" value="{{bagB}}" onChange="{{onBagB}}"></label>
 </div>
 </div>
 
-<div style="display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:10px;border:1px solid #2c3742;background:#10161c">
-<div style="font-size:12px;line-height:16px;color:#8a97a5">Load profile — fills seats and baggage; edit anything after</div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--surface2)">
+<div style="font-size:12px;line-height:16px;color:var(--text3)">Load profile — fills seats and baggage; edit anything after</div>
 <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center">
-<div style="position:relative;display:flex;min-width:0"><select value="{{profile}}" onChange="{{onProfile}}" aria-label="Load profile"><sc-for list="{{profileOptions}}" as="o" hint-placeholder-count="2"><option value="{{o.name}}">{{o.label}}</option></sc-for></select><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8fb8ff" stroke-width="2.5" aria-hidden="true" style="position:absolute;right:12px;top:15px;pointer-events:none"><path d="M6 9l6 6 6-6"></path></svg></div>
-<button onClick="{{goPeople}}" style="height:44px;padding:0 12px;border-radius:8px;border:1px solid #2c3742;background:transparent;color:#8fb8ff">Manage</button>
+<div style="position:relative;display:flex;min-width:0"><select value="{{profile}}" onChange="{{onProfile}}" aria-label="Load profile"><sc-for list="{{profileOptions}}" as="o" hint-placeholder-count="2"><option value="{{o.name}}">{{o.label}}</option></sc-for></select><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true" style="stroke:var(--accent);position:absolute;right:12px;top:15px;pointer-events:none"><path d="M6 9l6 6 6-6"></path></svg></div>
+<button onClick="{{goPeople}}" style="height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--accent)">Manage</button>
 </div>
-<sc-if value="{{profEdited}}" hint-placeholder-val="{{false}}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#ffc95c"><span>Edited from profile</span><button onClick="{{updateProfile}}" style="height:36px;padding:0 10px;border-radius:8px;border:1px solid #a87a16;background:transparent;color:#ffc95c">Update profile</button></div></sc-if>
+<sc-if value="{{profEdited}}" hint-placeholder-val="{{false}}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--amber)"><span>Edited from profile</span><button onClick="{{updateProfile}}" style="height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--amber-border);background:transparent;color:var(--amber)">Update profile</button></div></sc-if>
 </div>
 
 
 </div>
 <div style="display:flex;flex-direction:column;gap:14px">
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
-<sc-if value="{{wOk}}" hint-placeholder-val="{{true}}"><div style="padding:12px;border-radius:12px;background:#0f2a1c;border:1px solid #1f6b43"><div style="font-size:18px;font-weight:700;color:#5ee39a">{{wText}}</div><div style="font-size:12px;color:#9fd8b8;margin-top:4px">{{wDetail}}</div></div></sc-if>
-<sc-if value="{{wBad}}" hint-placeholder-val="{{false}}"><div style="padding:12px;border-radius:12px;background:#3a1210;border:1px solid #a5332b"><div style="font-size:18px;font-weight:700;color:#ff9b94">{{wText}}</div><div style="font-size:12px;color:#ffc9c4;margin-top:4px">Tap the chart for details</div></div></sc-if>
-<sc-if value="{{bIn}}" hint-placeholder-val="{{true}}"><div style="padding:12px;border-radius:12px;background:#0f2a1c;border:1px solid #1f6b43"><div style="font-size:18px;font-weight:700;color:#5ee39a">{{bText}}</div></div></sc-if>
-<sc-if value="{{bSeat}}" hint-placeholder-val="{{false}}"><div style="padding:12px;border-radius:12px;background:#33260a;border:1px solid #a87a16"><div style="font-size:16px;font-weight:700;color:#ffc95c">{{bText}}</div><div style="font-size:13px;font-weight:600;color:#ffe3a3;margin-top:4px">{{seatShort}}</div><div style="font-size:12px;color:#f3dca8;margin-top:4px">Tap center of gravity chart for details</div></div></sc-if>
-<sc-if value="{{bOut}}" hint-placeholder-val="{{false}}"><div style="padding:12px;border-radius:12px;background:#3a1210;border:1px solid #a5332b"><div style="font-size:18px;font-weight:700;color:#ff9b94">{{bText}}</div><div style="font-size:12px;color:#ffc9c4;margin-top:4px">Tap the chart for details</div></div></sc-if>
+<sc-if value="{{wOk}}" hint-placeholder-val="{{true}}"><div style="padding:12px;border-radius:12px;background:var(--green-bg);border:1px solid var(--green-border)"><div style="font-size:18px;font-weight:700;color:var(--green)">{{wText}}</div><div style="font-size:12px;color:var(--green-sub);margin-top:4px">{{wDetail}}</div></div></sc-if>
+<sc-if value="{{wBad}}" hint-placeholder-val="{{false}}"><div style="padding:12px;border-radius:12px;background:var(--red-bg);border:1px solid var(--red-border)"><div style="font-size:18px;font-weight:700;color:var(--red)">{{wText}}</div><div style="font-size:12px;color:var(--red-sub);margin-top:4px">Tap the chart for details</div></div></sc-if>
+<sc-if value="{{bIn}}" hint-placeholder-val="{{true}}"><div style="padding:12px;border-radius:12px;background:var(--green-bg);border:1px solid var(--green-border)"><div style="font-size:18px;font-weight:700;color:var(--green)">{{bText}}</div></div></sc-if>
+<sc-if value="{{bSeat}}" hint-placeholder-val="{{false}}"><div style="padding:12px;border-radius:12px;background:var(--amber-bg);border:1px solid var(--amber-border)"><div style="font-size:16px;font-weight:700;color:var(--amber)">{{bText}}</div><div style="font-size:13px;font-weight:600;color:var(--amber-strong);margin-top:4px">{{seatShort}}</div><div style="font-size:12px;color:var(--amber-sub);margin-top:4px">Tap center of gravity chart for details</div></div></sc-if>
+<sc-if value="{{bOut}}" hint-placeholder-val="{{false}}"><div style="padding:12px;border-radius:12px;background:var(--red-bg);border:1px solid var(--red-border)"><div style="font-size:18px;font-weight:700;color:var(--red)">{{bText}}</div><div style="font-size:12px;color:var(--red-sub);margin-top:4px">Tap the chart for details</div></div></sc-if>
 </div>
-<sc-if value="{{hasUtil}}" hint-placeholder-val="{{false}}"><div style="font-size:13px;padding:8px 12px;border-radius:8px;border:1px solid #2c3742;color:#a9b5c1"><span style="font-weight:600;color:#e8edf2">{{utilText}}</span> · {{utilDetail}}</div></sc-if>
+<sc-if value="{{hasUtil}}" hint-placeholder-val="{{false}}"><div style="font-size:13px;padding:8px 12px;border-radius:8px;border:1px solid var(--border);color:var(--text2)"><span style="font-weight:600;color:var(--text)">{{utilText}}</span> · {{utilDetail}}</div></sc-if>
 
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-family:'IBM Plex Mono',monospace">
-<div style="padding:10px;background:#141a21;border-radius:10px"><div style="font-size:11px;color:#8a97a5">RAMP</div><div style="font-size:17px;font-weight:600">{{rampW}}</div><div style="font-size:12px;color:#a9b5c1">{{rampCg}} in</div></div>
-<div style="padding:10px;background:#141a21;border-radius:10px"><div style="font-size:11px;color:#8a97a5">TAKEOFF</div><div style="font-size:17px;font-weight:600">{{toW}}</div><div style="font-size:12px;color:#a9b5c1">{{toCg}} in</div></div>
-<div style="padding:10px;background:#141a21;border-radius:10px"><div style="font-size:11px;color:#8a97a5">ZERO FUEL</div><div style="font-size:17px;font-weight:600">{{zfW}}</div><div style="font-size:12px;color:#a9b5c1">{{zfCg}} in</div></div>
+<div style="padding:10px;background:var(--surface);border-radius:10px"><div style="font-size:11px;color:var(--text3)">RAMP</div><div style="font-size:17px;font-weight:600">{{rampW}}</div><div style="font-size:12px;color:var(--text2)">{{rampCg}} in</div></div>
+<div style="padding:10px;background:var(--surface);border-radius:10px"><div style="font-size:11px;color:var(--text3)">TAKEOFF</div><div style="font-size:17px;font-weight:600">{{toW}}</div><div style="font-size:12px;color:var(--text2)">{{toCg}} in</div></div>
+<div style="padding:10px;background:var(--surface);border-radius:10px"><div style="font-size:11px;color:var(--text3)">ZERO FUEL</div><div style="font-size:17px;font-weight:600">{{zfW}}</div><div style="font-size:12px;color:var(--text2)">{{zfCg}} in</div></div>
 </div>
-<sc-if value="{{hasBurn}}" hint-placeholder-val="{{false}}"><div style="font-size:13px;color:#ffc95c">Minimum flight time before landing: {{burnHm}} — see Fuel</div></sc-if>
+<sc-if value="{{hasBurn}}" hint-placeholder-val="{{false}}"><div style="font-size:13px;color:var(--amber)">Minimum flight time before landing: {{burnHm}} — see Fuel</div></sc-if>
 
-<div style="background:#10161c;border:1px solid #1c242d;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;flex-shrink:0">
+<div style="background:var(--surface2);border:1px solid var(--divider);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;flex-shrink:0">
 <div style="display:flex;gap:6px">
-<sc-if value="{{isCg}}" hint-placeholder-val="{{true}}"><button style="flex:1;height:36px;border-radius:8px;border:0;background:#8fb8ff;color:#0b0f14;font-weight:600;font-size:13px">Center of gravity</button><button onClick="{{showMom}}" style="flex:1;height:36px;border-radius:8px;border:1px solid #2c3742;background:transparent;color:#a9b5c1;font-size:13px">Moment</button></sc-if>
-<sc-if value="{{isMom}}" hint-placeholder-val="{{false}}"><button onClick="{{showCg}}" style="flex:1;height:36px;border-radius:8px;border:1px solid #2c3742;background:transparent;color:#a9b5c1;font-size:13px">Center of gravity</button><button style="flex:1;height:36px;border-radius:8px;border:0;background:#8fb8ff;color:#0b0f14;font-weight:600;font-size:13px">Moment</button></sc-if>
+<sc-if value="{{isCg}}" hint-placeholder-val="{{true}}"><button style="flex:1;height:36px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:13px">Center of gravity</button><button onClick="{{showMom}}" style="flex:1;height:36px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px">Moment</button></sc-if>
+<sc-if value="{{isMom}}" hint-placeholder-val="{{false}}"><button onClick="{{showCg}}" style="flex:1;height:36px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px">Center of gravity</button><button style="flex:1;height:36px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:13px">Moment</button></sc-if>
 </div>
-<div style="display:flex;align-items:center;gap:4px"><div aria-hidden="true" style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;color:#a9b5c1;text-align:center;flex-shrink:0">Weight (pounds)</div><button onClick="{{openChart}}" aria-label="Open chart full screen" style="display:block;padding:0;border:0;background:transparent;cursor:zoom-in;text-align:left">
+<div style="display:flex;align-items:center;gap:4px"><div aria-hidden="true" style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;color:var(--text2);text-align:center;flex-shrink:0">Weight (pounds)</div><button onClick="{{openChart}}" aria-label="Open chart full screen" style="display:block;padding:0;border:0;background:transparent;cursor:zoom-in;text-align:left">
 <div style="position:relative;width:{{chart.w}}px;height:{{chart.h}}px;flex-shrink:0">
 <svg width="{{chart.w}}" height="{{chart.h}}" viewBox="{{chart.viewBox}}" role="img" aria-label="Loading chart" style="position:absolute;left:0;top:0">
-<path d="{{chart.grid}}" stroke="#1d2731" stroke-width="1" fill="none"></path>
-<path d="{{chart.extra}}" fill="#8fb8ff" fill-opacity=".06" stroke="#8fb8ff" stroke-width="1.5" stroke-dasharray="5 4"></path>
-<path d="{{chart.normal}}" fill="#8fb8ff" fill-opacity=".08" stroke="#c9d6e3" stroke-width="2"></path>
-<path d="{{chart.band}}" fill="#ffc95c" fill-opacity=".18" stroke="none"></path>
-<path d="{{chart.fwd}}" stroke="#ffc95c" stroke-width="1.2" stroke-dasharray="3 3" fill="none"></path>
-<path d="{{chart.aft}}" stroke="#ffc95c" stroke-width="1.2" stroke-dasharray="3 3" fill="none"></path>
-<path d="{{chart.mid}}" stroke="#ffffff" stroke-width="2" fill="none"></path>
-<path d="{{chart.ok}}" fill="#5ee39a" stroke="#0b0f14" stroke-width="1"></path>
-<path d="{{chart.bad}}" fill="#ff6b61" stroke="#0b0f14" stroke-width="1"></path>
-<path d="{{chart.ring}}" fill="none" stroke="#ffffff" stroke-width="2"></path>
+<path d="{{chart.grid}}" stroke-width="1" fill="none" style="stroke:var(--grid)"></path>
+<path d="{{chart.extra}}" fill-opacity=".06" stroke-width="1.5" stroke-dasharray="5 4" style="fill:var(--accent);stroke:var(--accent)"></path>
+<path d="{{chart.normal}}" fill-opacity=".08" stroke-width="2" style="fill:var(--accent);stroke:var(--envelope)"></path>
+<path d="{{chart.band}}" fill-opacity=".18" stroke="none" style="fill:var(--amber)"></path>
+<path d="{{chart.fwd}}" stroke-width="1.2" stroke-dasharray="3 3" fill="none" style="stroke:var(--amber)"></path>
+<path d="{{chart.aft}}" stroke-width="1.2" stroke-dasharray="3 3" fill="none" style="stroke:var(--amber)"></path>
+<path d="{{chart.mid}}" stroke-width="2" fill="none" style="stroke:var(--mark)"></path>
+<path d="{{chart.ok}}" stroke-width="1" style="fill:var(--green);stroke:var(--bg)"></path>
+<path d="{{chart.bad}}" stroke-width="1" style="fill:var(--red-mark);stroke:var(--bg)"></path>
+<path d="{{chart.ring}}" fill="none" stroke-width="2" style="stroke:var(--mark)"></path>
 </svg>
-<sc-for list="{{chart.labels}}" as="pl" hint-placeholder-count="2"><div style="position:absolute;left:{{pl.x}}px;top:{{pl.y}}px;font-size:10px;font-weight:600;color:#e8edf2;background:rgba(11,15,20,.75);padding:0 3px;border-radius:3px;pointer-events:none">{{pl.text}}</div></sc-for>
-<sc-for list="{{chart.xl}}" as="l" hint-placeholder-count="6"><div style="position:absolute;left:{{l.x}}px;top:{{chart.plotBottom}}px;width:28px;text-align:center;font-size:10px;color:#8a97a5;font-family:'IBM Plex Mono',monospace">{{l.text}}</div></sc-for>
-<sc-for list="{{chart.yl}}" as="l" hint-placeholder-count="6"><div style="position:absolute;left:0;top:{{l.y}}px;width:40px;text-align:right;font-size:10px;color:#8a97a5;font-family:'IBM Plex Mono',monospace">{{l.text}}</div></sc-for>
+<sc-for list="{{chart.labels}}" as="pl" hint-placeholder-count="2"><div style="position:absolute;left:{{pl.x}}px;top:{{pl.y}}px;font-size:10px;font-weight:600;color:var(--text);background:var(--label-bg);padding:0 3px;border-radius:3px;pointer-events:none">{{pl.text}}</div></sc-for>
+<sc-for list="{{chart.xl}}" as="l" hint-placeholder-count="6"><div style="position:absolute;left:{{l.x}}px;top:{{chart.plotBottom}}px;width:28px;text-align:center;font-size:10px;color:var(--text3);font-family:'IBM Plex Mono',monospace">{{l.text}}</div></sc-for>
+<sc-for list="{{chart.yl}}" as="l" hint-placeholder-count="6"><div style="position:absolute;left:0;top:{{l.y}}px;width:40px;text-align:right;font-size:10px;color:var(--text3);font-family:'IBM Plex Mono',monospace">{{l.text}}</div></sc-for>
 </div>
 </button>
 </div>
-<div style="text-align:center;font-size:11px;color:#a9b5c1;margin-top:-4px">{{chart.xTitle}}</div>
-<div style="display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:#a9b5c1"><span>Dots: takeoff (upper) and zero fuel (lower); large = seats middle</span><span>Band: front seats full forward to full aft</span><span>Dashed: {{chart.extraLabel}}</span><span style="color:#8fb8ff">Tap chart to enlarge and zoom</span></div>
+<div style="text-align:center;font-size:11px;color:var(--text2);margin-top:-4px">{{chart.xTitle}}</div>
+<div style="display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--text2)"><span>Dots: takeoff (upper) and zero fuel (lower); large = seats middle</span><span>Band: front seats full forward to full aft</span><span>Dashed: {{chart.extraLabel}}</span><span style="color:var(--accent)">Tap chart to enlarge and zoom</span></div>
 </div>
 </div>
-<div style="grid-column:1 / -1"><button onClick="{{goRef}}" style="display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #2c3742;background:transparent;color:#8fb8ff;font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"></path></svg>Reference data and sources</button></div>
+<div style="grid-column:1 / -1"><button onClick="{{goRef}}" style="display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--accent);font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"></path></svg>Reference data and sources</button></div>
 </div>
 </sc-if>
 
 <sc-if value="{{isCruise}}" hint-placeholder-val="{{false}}">
-<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid #1c242d">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid var(--divider)">
 <div style="display:flex;align-items:center;gap:10px">
-<button onClick="{{goTail}}" style="display:flex;align-items:center;gap:4px;height:44px;padding:0 10px 0 6px;border-radius:10px;border:1px solid #2c3742;background:#141a21;color:#8fb8ff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Airplanes</button>
-<div style="display:flex;flex-direction:column"><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:16px">{{tail}}</span><span style="font-size:11px;color:#8a97a5">{{model}}</span></div>
+<button onClick="{{goTail}}" style="display:flex;align-items:center;gap:4px;height:44px;padding:0 10px 0 6px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--accent)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Airplanes</button>
+<div style="display:flex;flex-direction:column"><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:16px">{{tail}}</span><span style="font-size:11px;color:var(--text3)">{{model}}</span></div>
 </div>
-<div style="font-size:12px;color:#8a97a5;font-family:'IBM Plex Mono',monospace">TAKEOFF {{toWeightShort}} LB</div>
+<div style="font-size:12px;color:var(--text3);font-family:'IBM Plex Mono',monospace">TAKEOFF {{toWeightShort}} LB</div>
 </div>
 <div style="flex:1;overflow-y:auto;padding:20px 40px;display:flex;flex-direction:column;gap:14px;max-width:640px;margin:0 auto;width:100%;box-sizing:border-box">
-<sc-if value="{{crNo}}" hint-placeholder-val="{{false}}"><div style="padding:14px;border-radius:12px;border:1px solid #2c3742;color:#a9b5c1;font-size:14px">{{cr.message}}</div></sc-if>
+<sc-if value="{{crNo}}" hint-placeholder-val="{{false}}"><div style="padding:14px;border-radius:12px;border:1px solid var(--border);color:var(--text2);font-size:14px">{{cr.message}}</div></sc-if>
 <sc-if value="{{crOk}}" hint-placeholder-val="{{true}}">
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
-<sc-if value="{{altPa}}" hint-placeholder-val="{{true}}"><button style="min-height:44px;border-radius:8px;border:0;background:#8fb8ff;color:#0b0f14;font-weight:600;font-size:13px">Pressure altitude</button><button onClick="{{setAltInd}}" style="min-height:44px;border-radius:8px;border:1px solid #2c3742;background:transparent;color:#a9b5c1;font-size:13px">Indicated + altimeter</button></sc-if>
-<sc-if value="{{altInd}}" hint-placeholder-val="{{false}}"><button onClick="{{setAltPa}}" style="min-height:44px;border-radius:8px;border:1px solid #2c3742;background:transparent;color:#a9b5c1;font-size:13px">Pressure altitude</button><button style="min-height:44px;border-radius:8px;border:0;background:#8fb8ff;color:#0b0f14;font-weight:600;font-size:13px">Indicated + altimeter</button></sc-if>
+<sc-if value="{{altPa}}" hint-placeholder-val="{{true}}"><button style="min-height:44px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:13px">Pressure altitude</button><button onClick="{{setAltInd}}" style="min-height:44px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px">Indicated + altimeter</button></sc-if>
+<sc-if value="{{altInd}}" hint-placeholder-val="{{false}}"><button onClick="{{setAltPa}}" style="min-height:44px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px">Pressure altitude</button><button style="min-height:44px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:13px">Indicated + altimeter</button></sc-if>
 </div>
 <sc-if value="{{altPa}}" hint-placeholder-val="{{true}}"><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#8a97a5">Pressure altitude ft<input type="number" inputmode="numeric" value="{{pa}}" onChange="{{onPa}}" style="font-family:'IBM Plex Mono',monospace;font-size:18px"></label>
-<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#8a97a5"><span>Outside air temp {{unitLabel}}</span><input type="number" value="{{oat}}" onChange="{{onOat}}" style="font-family:'IBM Plex Mono',monospace;font-size:18px"></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)">Pressure altitude ft<input type="number" inputmode="numeric" value="{{pa}}" onChange="{{onPa}}" style="font-family:'IBM Plex Mono',monospace;font-size:18px"></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)"><span>Outside air temp {{unitLabel}}</span><input type="number" value="{{oat}}" onChange="{{onOat}}" style="font-family:'IBM Plex Mono',monospace;font-size:18px"></label>
 </div></sc-if>
 <sc-if value="{{altInd}}" hint-placeholder-val="{{false}}">
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#8a97a5"><span>Indicated altitude ft</span><input type="number" inputmode="numeric" value="{{ind}}" onChange="{{onInd}}" style="font-family:'IBM Plex Mono',monospace;font-size:18px"></label>
-<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#8a97a5"><span>Altimeter setting inHg</span><input type="number" inputmode="decimal" step="0.01" value="{{altim}}" onChange="{{onAltim}}" style="font-family:'IBM Plex Mono',monospace;font-size:18px"></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)"><span>Indicated altitude ft</span><input type="number" inputmode="numeric" value="{{ind}}" onChange="{{onInd}}" style="font-family:'IBM Plex Mono',monospace;font-size:18px"></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)"><span>Altimeter setting inHg</span><input type="number" inputmode="decimal" step="0.01" value="{{altim}}" onChange="{{onAltim}}" style="font-family:'IBM Plex Mono',monospace;font-size:18px"></label>
 </div>
-<div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#e8edf2">Pressure altitude {{paDerived}} ft</div>
+<div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text)">Pressure altitude {{paDerived}} ft</div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#8a97a5"><span>Outside air temp {{unitLabel}}</span><input type="number" value="{{oat}}" onChange="{{onOat}}" style="font-family:'IBM Plex Mono',monospace;font-size:18px"></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)"><span>Outside air temp {{unitLabel}}</span><input type="number" value="{{oat}}" onChange="{{onOat}}" style="font-family:'IBM Plex Mono',monospace;font-size:18px"></label>
 </div>
 </sc-if>
 <div style="display:flex;gap:8px;align-items:center;justify-content:space-between">
-<div style="font-size:12px;color:#a9b5c1">Standard {{cr.tStd}}°C · deviation {{cr.dev}}°C</div>
+<div style="font-size:12px;color:var(--text2)">Standard {{cr.tStd}}°C · deviation {{cr.dev}}°C</div>
 <div style="display:flex;gap:4px">
-<sc-if value="{{unitC}}" hint-placeholder-val="{{true}}"><button style="width:44px;height:36px;border-radius:8px;border:0;background:#8fb8ff;color:#0b0f14;font-weight:600">°C</button><button onClick="{{setF}}" style="width:44px;height:36px;border-radius:8px;border:1px solid #2c3742;background:transparent;color:#a9b5c1">°F</button></sc-if>
-<sc-if value="{{unitF}}" hint-placeholder-val="{{false}}"><button onClick="{{setC}}" style="width:44px;height:36px;border-radius:8px;border:1px solid #2c3742;background:transparent;color:#a9b5c1">°C</button><button style="width:44px;height:36px;border-radius:8px;border:0;background:#8fb8ff;color:#0b0f14;font-weight:600">°F</button></sc-if>
+<sc-if value="{{unitC}}" hint-placeholder-val="{{true}}"><button style="width:44px;height:36px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600">°C</button><button onClick="{{setF}}" style="width:44px;height:36px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2)">°F</button></sc-if>
+<sc-if value="{{unitF}}" hint-placeholder-val="{{false}}"><button onClick="{{setC}}" style="width:44px;height:36px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2)">°C</button><button style="width:44px;height:36px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600">°F</button></sc-if>
 </div>
 </div>
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
 <sc-for list="{{powers}}" as="p" hint-placeholder-count="4">
-<sc-if value="{{p.sel}}" hint-placeholder-val="{{false}}"><button onClick="{{p.pick}}" style="height:44px;border-radius:8px;border:0;background:#8fb8ff;color:#0b0f14;font-weight:700">{{p.label}}</button></sc-if>
-<sc-if value="{{p.unsel}}" hint-placeholder-val="{{true}}"><button onClick="{{p.pick}}" style="height:44px;border-radius:8px;border:1px solid #2c3742;background:transparent;color:#a9b5c1">{{p.label}}</button></sc-if>
+<sc-if value="{{p.sel}}" hint-placeholder-val="{{false}}"><button onClick="{{p.pick}}" style="height:44px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:700">{{p.label}}</button></sc-if>
+<sc-if value="{{p.unsel}}" hint-placeholder-val="{{true}}"><button onClick="{{p.pick}}" style="height:44px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2)">{{p.label}}</button></sc-if>
 </sc-for>
 </div>
-<sc-if value="{{isCustomPower}}" hint-placeholder-val="{{false}}"><label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#8a97a5">Custom power % (max 75)<input type="number" inputmode="decimal" value="{{customPower}}" onChange="{{onCustomPower}}"></label></sc-if>
+<sc-if value="{{isCustomPower}}" hint-placeholder-val="{{false}}"><label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)">Custom power % (max 75)<input type="number" inputmode="decimal" value="{{customPower}}" onChange="{{onCustomPower}}"></label></sc-if>
 <sc-if value="{{cr182}}" hint-placeholder-val="{{true}}">
-<div style="font-size:12px;color:#8a97a5">Rank combinations by</div>
+<div style="font-size:12px;color:var(--text3)">Rank combinations by</div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
-<sc-if value="{{biasRpm}}" hint-placeholder-val="{{true}}"><button style="min-height:44px;padding:4px 10px;border-radius:8px;border:0;background:#8fb8ff;color:#0b0f14;font-weight:600;font-size:13px">Lowest engine speed (manual)</button><button onClick="{{setBiasMp}}" style="min-height:44px;padding:4px 10px;border-radius:8px;border:1px solid #2c3742;background:transparent;color:#a9b5c1;font-size:13px">Lowest manifold pressure</button></sc-if>
-<sc-if value="{{biasMp}}" hint-placeholder-val="{{false}}"><button onClick="{{setBiasRpm}}" style="min-height:44px;padding:4px 10px;border-radius:8px;border:1px solid #2c3742;background:transparent;color:#a9b5c1;font-size:13px">Lowest engine speed (manual)</button><button style="min-height:44px;padding:4px 10px;border-radius:8px;border:0;background:#8fb8ff;color:#0b0f14;font-weight:600;font-size:13px">Lowest manifold pressure</button></sc-if>
+<sc-if value="{{biasRpm}}" hint-placeholder-val="{{true}}"><button style="min-height:44px;padding:4px 10px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:13px">Lowest engine speed (manual)</button><button onClick="{{setBiasMp}}" style="min-height:44px;padding:4px 10px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px">Lowest manifold pressure</button></sc-if>
+<sc-if value="{{biasMp}}" hint-placeholder-val="{{false}}"><button onClick="{{setBiasRpm}}" style="min-height:44px;padding:4px 10px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px">Lowest engine speed (manual)</button><button style="min-height:44px;padding:4px 10px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:13px">Lowest manifold pressure</button></sc-if>
 </div>
 </sc-if>
-<sc-if value="{{hasCrMsg}}" hint-placeholder-val="{{false}}"><div style="font-size:13px;color:#ffc95c">{{crMsg}}</div></sc-if>
+<sc-if value="{{hasCrMsg}}" hint-placeholder-val="{{false}}"><div style="font-size:13px;color:var(--amber)">{{crMsg}}</div></sc-if>
 <sc-if value="{{cr182}}" hint-placeholder-val="{{true}}">
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{cr.rows}}" as="r" hint-placeholder-count="3">
 <sc-if value="{{r.top}}" hint-placeholder-val="{{true}}">
-<div style="padding:16px;border-radius:14px;background:#0f1f33;border:1px solid #8fb8ff;display:flex;flex-direction:column;gap:6px">
-<div style="font-size:11px;letter-spacing:.12em;color:#8fb8ff;font-family:'IBM Plex Mono',monospace">RECOMMENDED · {{cr.target}}% POWER</div>
-<div style="display:flex;gap:20px;align-items:baseline;font-family:'IBM Plex Mono',monospace"><span><span style="font-size:40px;font-weight:600">{{r.mp}}</span><span style="font-size:13px;color:#a9b5c1"> in</span></span><span><span style="font-size:40px;font-weight:600">{{r.rpm}}</span><span style="font-size:13px;color:#a9b5c1"> rpm</span></span></div>
-<div style="font-size:13px;color:#a9b5c1">{{r.tas}} mph true · {{r.gph}} gal/h · {{r.note}}</div>
+<div style="padding:16px;border-radius:14px;background:var(--rec-bg);border:1px solid var(--accent);display:flex;flex-direction:column;gap:6px">
+<div style="font-size:11px;letter-spacing:.12em;color:var(--accent);font-family:'IBM Plex Mono',monospace">RECOMMENDED · {{cr.target}}% POWER</div>
+<div style="display:flex;gap:20px;align-items:baseline;font-family:'IBM Plex Mono',monospace"><span><span style="font-size:40px;font-weight:600">{{r.mp}}</span><span style="font-size:13px;color:var(--text2)"> in</span></span><span><span style="font-size:40px;font-weight:600">{{r.rpm}}</span><span style="font-size:13px;color:var(--text2)"> rpm</span></span></div>
+<div style="font-size:13px;color:var(--text2)">{{r.tas}} mph true · {{r.gph}} gal/h · {{r.note}}</div>
 </div>
 </sc-if>
 <sc-if value="{{r.top}}" hint-placeholder-val="{{false}}">
-<div style="padding:12px 14px;border-radius:12px;background:#141a21;display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace"><span style="font-size:18px">{{r.mp}} in · {{r.rpm}}</span><span style="font-size:12px;color:#8a97a5;text-align:right">{{r.gph}} gal/h · {{r.tas}} mph<br>{{r.note}}</span></div>
+<div style="padding:12px 14px;border-radius:12px;background:var(--surface);display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace"><span style="font-size:18px">{{r.mp}} in · {{r.rpm}}</span><span style="font-size:12px;color:var(--text3);text-align:right">{{r.gph}} gal/h · {{r.tas}} mph<br>{{r.note}}</span></div>
 </sc-if>
 </sc-for>
 </div>
-<div style="font-size:12px;color:#8a97a5;line-height:1.5">Prop on top: increasing power — propeller first, then manifold pressure. Reducing — manifold pressure first, then propeller. Extended range mixture. {{cr.weightNote}}. Temperature correction derived (square root of absolute temperature ratio), not from the manual. Source: Trolltune Supplement Section VI.</div>
+<div style="font-size:12px;color:var(--text3);line-height:1.5">Prop on top: increasing power — propeller first, then manifold pressure. Reducing — manifold pressure first, then propeller. Extended range mixture. {{cr.weightNote}}. Temperature correction derived (square root of absolute temperature ratio), not from the manual. Source: Trolltune Supplement Section VI.</div>
 </sc-if>
 <sc-if value="{{cr172}}" hint-placeholder-val="{{false}}">
 <sc-if value="{{cr.hasRec}}" hint-placeholder-val="{{true}}">
-<div style="padding:16px;border-radius:14px;background:#0f1f33;border:1px solid #8fb8ff;display:flex;flex-direction:column;gap:6px">
-<div style="font-size:11px;letter-spacing:.12em;color:#8fb8ff;font-family:'IBM Plex Mono',monospace">RECOMMENDED · {{cr.target}}% POWER</div>
-<div style="display:flex;gap:20px;align-items:baseline;font-family:'IBM Plex Mono',monospace"><span><span style="font-size:40px;font-weight:600">{{cr.rec.rpm}}</span><span style="font-size:13px;color:#a9b5c1"> rpm</span></span></div>
-<div style="font-size:13px;color:#a9b5c1">{{cr.rec.tas}} knots true · {{cr.rec.gph}} gal/h · recommended lean</div>
+<div style="padding:16px;border-radius:14px;background:var(--rec-bg);border:1px solid var(--accent);display:flex;flex-direction:column;gap:6px">
+<div style="font-size:11px;letter-spacing:.12em;color:var(--accent);font-family:'IBM Plex Mono',monospace">RECOMMENDED · {{cr.target}}% POWER</div>
+<div style="display:flex;gap:20px;align-items:baseline;font-family:'IBM Plex Mono',monospace"><span><span style="font-size:40px;font-weight:600">{{cr.rec.rpm}}</span><span style="font-size:13px;color:var(--text2)"> rpm</span></span></div>
+<div style="font-size:13px;color:var(--text2)">{{cr.rec.tas}} knots true · {{cr.rec.gph}} gal/h · recommended lean</div>
 </div>
 </sc-if>
-<div style="font-size:12px;color:#8a97a5">Table settings at this altitude and temperature</div>
+<div style="font-size:12px;color:var(--text3)">Table settings at this altitude and temperature</div>
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{cr.rows}}" as="r" hint-placeholder-count="4">
-<div style="padding:12px 14px;border-radius:12px;background:#141a21;display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace"><span style="font-size:18px">{{r.rpm}} rpm</span><span style="font-size:12px;color:#8a97a5;text-align:right">{{r.pct}}% power<br>{{r.gph}} gal/h · {{r.tas}} kt</span></div>
+<div style="padding:12px 14px;border-radius:12px;background:var(--surface);display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace"><span style="font-size:18px">{{r.rpm}} rpm</span><span style="font-size:12px;color:var(--text3);text-align:right">{{r.pct}}% power<br>{{r.gph}} gal/h · {{r.tas}} kt</span></div>
 </sc-for>
 </div>
-<div style="font-size:12px;color:#8a97a5;line-height:1.5">Fixed-pitch propeller: set power with the throttle to the engine speed shown. Recommended lean mixture. Values interpolated between the Owner's Manual altitudes and its three temperature columns (20°C below standard, standard, 20°C above). Tables are for 2,300 lb; no weight correction. Source: Owner's Manual Figure 5-7.</div>
+<div style="font-size:12px;color:var(--text3);line-height:1.5">Fixed-pitch propeller: set power with the throttle to the engine speed shown. Recommended lean mixture. Values interpolated between the Owner's Manual altitudes and its three temperature columns (20°C below standard, standard, 20°C above). Tables are for 2,300 lb; no weight correction. Source: Owner's Manual Figure 5-7.</div>
 </sc-if>
 </sc-if>
-<button onClick="{{goRef}}" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #2c3742;background:transparent;color:#8fb8ff;font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"></path></svg>Reference data and sources</button>
+<button onClick="{{goRef}}" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--accent);font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"></path></svg>Reference data and sources</button>
 </div>
 </sc-if>
 
 <sc-if value="{{isWB}}" hint-placeholder-val="{{false}}">
-<nav style="display:grid;grid-template-columns:repeat(2,280px);justify-content:center;border-top:1px solid #1c242d;background:#0b0f14">
-<button style="height:60px;border:0;background:transparent;color:#8fb8ff;font-weight:600">Weight and Balance</button>
-<button onClick="{{goCruise}}" style="height:60px;border:0;background:transparent;color:#8a97a5">Cruise Power</button>
+<nav style="display:grid;grid-template-columns:repeat(2,280px);justify-content:center;border-top:1px solid var(--divider);background:var(--bg)">
+<button style="height:60px;border:0;background:transparent;color:var(--accent);font-weight:600">Weight and Balance</button>
+<button onClick="{{goCruise}}" style="height:60px;border:0;background:transparent;color:var(--text3)">Cruise Power</button>
 </nav>
 </sc-if>
 <sc-if value="{{isCruise}}" hint-placeholder-val="{{false}}">
-<nav style="display:grid;grid-template-columns:repeat(2,280px);justify-content:center;border-top:1px solid #1c242d;background:#0b0f14">
-<button onClick="{{goWB}}" style="height:60px;border:0;background:transparent;color:#8a97a5">Weight and Balance</button>
-<button style="height:60px;border:0;background:transparent;color:#8fb8ff;font-weight:600">Cruise Power</button>
+<nav style="display:grid;grid-template-columns:repeat(2,280px);justify-content:center;border-top:1px solid var(--divider);background:var(--bg)">
+<button onClick="{{goWB}}" style="height:60px;border:0;background:transparent;color:var(--text3)">Weight and Balance</button>
+<button style="height:60px;border:0;background:transparent;color:var(--accent);font-weight:600">Cruise Power</button>
 </nav>
 </sc-if>
 </div>
