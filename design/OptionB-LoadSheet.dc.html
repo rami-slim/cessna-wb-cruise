@@ -329,13 +329,13 @@ button{font:inherit;cursor:pointer}
 </sc-if>
 
 <sc-if value="{{isWB}}" hint-placeholder-val="{{false}}">
-<nav style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #1c242d;background:#0b0f14">
+<nav style="display:grid;grid-template-columns:repeat(2,280px);justify-content:center;border-top:1px solid #1c242d;background:#0b0f14">
 <button style="height:60px;border:0;background:transparent;color:#8fb8ff;font-weight:600">Weight and Balance</button>
 <button onClick="{{goCruise}}" style="height:60px;border:0;background:transparent;color:#8a97a5">Cruise Power</button>
 </nav>
 </sc-if>
 <sc-if value="{{isCruise}}" hint-placeholder-val="{{false}}">
-<nav style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #1c242d;background:#0b0f14">
+<nav style="display:grid;grid-template-columns:repeat(2,280px);justify-content:center;border-top:1px solid #1c242d;background:#0b0f14">
 <button onClick="{{goWB}}" style="height:60px;border:0;background:transparent;color:#8a97a5">Weight and Balance</button>
 <button style="height:60px;border:0;background:transparent;color:#8fb8ff;font-weight:600">Cruise Power</button>
 </nav>
@@ -785,6 +785,13 @@ class Component extends DCLogic {
       del: function () { self.setState({ profiles: st.profiles.filter(function (_, j) { return j !== i; }), profile: st.profile === p.name ? '' : st.profile }); } }; });
     var paEff = st.altMode === 'ind' ? num(st.ind) + (29.92 - num(st.altim)) * 1000 : num(st.pa);
     var cr = cruiseFor(t, Object.assign({}, st, { pa: String(paEff) }), R.mid.to.w);
+    // a new altitude fills the temperature field with the standard (ISA) temperature for it; editable after
+    function isaOat(pa) { var c = 15 - 1.98 * pa / 1000; return String(Math.round(st.unit === 'F' ? c * 9 / 5 + 32 : c)); }
+    function altSet(key) { return function (e) { var v = e.target.value, o = {}; o[key] = v;
+      var n = parseFloat(v); if (isFinite(n)) {
+        var p = key === 'pa' ? n : key === 'ind' ? n + (29.92 - num(st.altim)) * 1000 : num(st.ind) + (29.92 - n) * 1000;
+        o.oat = isaOat(p); }
+      self.setState(o); }; }
     var powers = ['75', '65', '55', 'custom'].map(function (p) { return { key: p, label: p === 'custom' ? 'Custom' : p + '%', sel: st.power === p, unsel: st.power !== p, pick: function () { self.setState({ power: p }); } }; });
     return {
       isChart: st.screen === 'chart', chartWarn: !R.wOk || R.bState !== 'ok', openChart: go('chart'),
@@ -824,7 +831,7 @@ class Component extends DCLogic {
         self.setState({ profiles: others.concat([{ name: n, seats: clone(st.seats), bagA: st.bagA, bagB: st.bagB }]), profile: n, newProfile: '' }); },
       updateProfile: function () { var n = st.profile; self.setState({ profiles: st.profiles.map(function (p) { return p.name === n ? { name: n, seats: clone(st.seats), bagA: st.bagA, bagB: st.bagB } : p; }) }); },
       altPa: st.altMode === 'pa', altInd: st.altMode === 'ind', setAltPa: function () { self.setState({ altMode: 'pa', pa: String(Math.round(paEff)) }); },
-      setAltInd: function () { self.setState({ altMode: 'ind' }); }, ind: st.ind, onInd: set('ind'), altim: st.altim, onAltim: set('altim'), paDerived: fmtW(paEff),
+      setAltInd: function () { self.setState({ altMode: 'ind' }); }, ind: st.ind, onInd: altSet('ind'), altim: st.altim, onAltim: altSet('altim'), paDerived: fmtW(paEff),
       isTail: st.screen === 'tail', isWB: st.screen === 'wb', isCruise: st.screen === 'cruise', isPeople: st.screen === 'people', isRef: st.screen === 'ref', ref: refData(t, st.tail),
       goRef: function () { self.setState({ screen: 'ref', refFrom: st.screen }); }, refBack: go(st.refFrom || 'wb'),
       goTail: go('tail'), goWB: go('wb'), goCruise: go('cruise'), goPeople: go('people'),
@@ -839,7 +846,7 @@ class Component extends DCLogic {
       roster: roster, newName: st.newName, newW: st.newW, onNewName: set('newName'), onNewW: set('newW'),
       addPerson: function () { if (!st.newName.trim()) return; self.setState({ roster: st.roster.concat([{ name: st.newName.trim(), w: st.newW || '0' }]), newName: '', newW: '' }); },
       cr: cr, crOk: cr.available, crNo: !cr.available, cr182: !cr.is172, cr172: !!cr.is172, crMsg: cr.message, hasCrMsg: !!cr.message,
-      pa: st.pa, oat: st.oat, onPa: set('pa'), onOat: set('oat'), unitLabel: st.unit === 'F' ? '°F' : '°C', unitC: st.unit === 'C', unitF: st.unit === 'F', setC: function () { if (st.unit === 'C') return; var v = parseFloat(st.oat); self.setState({ unit: 'C', oat: isFinite(v) ? String(Math.round((v - 32) * 5 / 9)) : st.oat }); },
+      pa: st.pa, oat: st.oat, onPa: altSet('pa'), onOat: set('oat'), unitLabel: st.unit === 'F' ? '°F' : '°C', unitC: st.unit === 'C', unitF: st.unit === 'F', setC: function () { if (st.unit === 'C') return; var v = parseFloat(st.oat); self.setState({ unit: 'C', oat: isFinite(v) ? String(Math.round((v - 32) * 5 / 9)) : st.oat }); },
       setF: function () { if (st.unit === 'F') return; var v = parseFloat(st.oat); self.setState({ unit: 'F', oat: isFinite(v) ? String(Math.round(v * 9 / 5 + 32)) : st.oat }); },
       powers: powers, isCustomPower: st.power === 'custom', customPower: st.customPower, onCustomPower: set('customPower'),
       biasRpm: st.bias === 'rpm', biasMp: st.bias === 'mp', setBiasRpm: function () { self.setState({ bias: 'rpm' }); }, setBiasMp: function () { self.setState({ bias: 'mp' }); },
