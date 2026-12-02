@@ -69,7 +69,7 @@
   function save(state) {
     try {
       var copy = {};
-      for (var k in state) if (k !== 'screen' && k !== 'refFrom' && k !== 'syncPass') copy[k] = state[k];
+      for (var k in state) if (k !== 'screen' && k !== 'refFrom' && k !== 'peopleFrom' && k !== 'syncPass') copy[k] = state[k];
       localStorage.setItem(STORE_KEY, JSON.stringify(copy));
     } catch (e) {}
   }
@@ -239,6 +239,30 @@
     window.addEventListener('online', pull);
     return window.CessnaSync;
   })();
+  // Number fields: a tap starts a fresh entry. The current value shows faintly as a hint and
+  // comes back if nothing is typed. Works the same on iPhone, iPad and desktop.
+  function isNumberField(el) {
+    return el && el.tagName === 'INPUT' && (el.type === 'number' || el.inputMode === 'decimal' || el.inputMode === 'numeric');
+  }
+  document.addEventListener('focusin', function (e) {
+    var el = e.target;
+    if (!isNumberField(el) || el.value === '') return;
+    el.setAttribute('data-was', el.value);
+    el.setAttribute('data-hint', el.getAttribute('placeholder') || '');
+    el.setAttribute('placeholder', el.value);
+    el.value = '';
+  });
+  document.addEventListener('focusout', function (e) {
+    var el = e.target;
+    if (!isNumberField(el) || !el.hasAttribute('data-was')) return;
+    if (el.value === '') el.value = el.getAttribute('data-was');
+    var hint = el.getAttribute('data-hint');
+    if (hint) el.setAttribute('placeholder', hint); else el.removeAttribute('placeholder');
+    el.removeAttribute('data-was'); el.removeAttribute('data-hint');
+  });
+  // lets iPhone and iPad show the pressed state on buttons
+  document.addEventListener('touchstart', function () {}, { passive: true });
+
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
 
   start(pickLayout());

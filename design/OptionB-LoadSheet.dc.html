@@ -19,7 +19,9 @@ a{color:var(--accent)}a:hover{color:var(--accent-hover)}
 input,select{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;height:44px;padding:0 10px;box-sizing:border-box;min-width:0}
 select{appearance:none;-webkit-appearance:none;width:100%;padding-right:36px;text-overflow:ellipsis}
 input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
-button{font:inherit;cursor:pointer}
+button{font:inherit;cursor:pointer;transition:transform .08s ease,filter .08s ease}
+button:active{transform:scale(.97);filter:brightness(.88)}
+@media (prefers-color-scheme: light){button:active{filter:brightness(.94)}}
 </style>
 </helmet>
 <div class="thm {{themeClass}}" style="width:1180px;height:820px;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
@@ -38,12 +40,13 @@ button{font:inherit;cursor:pointer}
 </button>
 </sc-for>
 </div>
+<button onClick="{{goPeople}}" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--accent);font-size:15px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true" style="stroke:var(--accent)"><path d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"></path><path d="M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"></path><path d="M21 19v-1a4 4 0 0 0-3-3.9"></path><path d="M16 3.1a3.5 3.5 0 0 1 0 6.8"></path></svg>People and Profiles</button>
 </div>
 </sc-if>
 
 <sc-if value="{{isPeople}}" hint-placeholder-val="{{false}}">
 <div style="padding:24px 40px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;max-width:640px;margin:0 auto;width:100%;box-sizing:border-box">
-<div style="display:flex;align-items:center;gap:8px"><button onClick="{{goWB}}" aria-label="Back" style="width:44px;height:44px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text)">‹</button><div style="font-size:20px;font-weight:600">People and Profiles</div></div>
+<div style="display:flex;align-items:center;gap:8px"><button onClick="{{peopleBack}}" aria-label="Back" style="width:44px;height:44px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text)">‹</button><div style="font-size:20px;font-weight:600">People and Profiles</div></div>
 <div style="display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-size:16px;font-weight:600">Shared list</span>
 <sc-if value="{{sync.on}}" hint-placeholder-val="{{false}}"><span style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--green)"><span aria-hidden="true" style="width:8px;height:8px;border-radius:4px;background:var(--green)"></span>Connected</span></sc-if></div>
@@ -742,7 +745,7 @@ class Component extends DCLogic {
       seats: { pilot: { who: 'Rami', w: '' }, pax: { who: 'Custom', w: '110' }, rear1: { who: 'Custom', w: '140' }, rear2: { who: 'Custom', w: '155' } },
       profiles: [{ name: 'Rami + Evan + bag', seats: { pilot: { who: 'Rami', w: '' }, pax: { who: 'Evan', w: '' }, rear1: { who: 'Custom', w: '25' }, rear2: { who: 'Custom', w: '0' } }, bagA: '0', bagB: '0' }],
       profile: '', newProfile: '',
-      bagA: '20', bagB: '0', fuel: '74', flight: '30', appearance: 'auto',
+      bagA: '0', bagB: '0', fuel: '74', flight: '30', appearance: 'auto',
       altMode: 'pa', ind: '6500', altim: '29.92',
       pa: '6500', oat: '5', unit: 'C', power: '65', customPower: '70', bias: 'rpm', newName: '', newW: '',
       sync: { on: false, status: '', msg: '' }, syncUrl: '', syncPass: '' };
@@ -863,7 +866,7 @@ class Component extends DCLogic {
       appearanceOptions: [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(function (o) { var on = (st.appearance || 'auto') === o[0];
         return { label: o[1], sel: on, unsel: !on, pick: function () { self.setState({ appearance: o[0] }); } }; }), isWB: st.screen === 'wb', isCruise: st.screen === 'cruise', isPeople: st.screen === 'people', isRef: st.screen === 'ref', ref: refData(t, st.tail),
       goRef: function () { self.setState({ screen: 'ref', refFrom: st.screen }); }, refBack: go(st.refFrom || 'wb'),
-      goTail: go('tail'), goWB: go('wb'), goCruise: go('cruise'), goPeople: go('people'),
+      goTail: go('tail'), goWB: go('wb'), goCruise: go('cruise'), goPeople: function () { self.setState({ screen: 'people', peopleFrom: st.screen }); }, peopleBack: go(st.peopleFrom || 'wb'),
       tails: tails, tail: st.tail, model: t.model, tailNote: t.note, is182: t.type === '182P', is172: t.type === '172M',
       seats: seats, bagA: st.bagA, bagB: st.bagB, onBagA: set('bagA'), onBagB: set('bagB'), bagALabel: t.bagA.label + ' (max ' + t.bagA.max + ')', bagBLabel: t.bagB.label + ' (max ' + t.bagB.max + ')',
       fuel: st.fuel, onFuel: set('fuel'), fuelToMax: function () { self.setState({ fuel: String(t.fuelMax) }); }, fuelMax: t.fuelMax, flight: st.flight, onFlight: set('flight'), fuelLbs: fmtW(num(st.fuel) * 6), taxiNote: 'Less ' + t.taxi + ' gal start and taxi',
