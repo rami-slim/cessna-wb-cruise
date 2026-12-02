@@ -15,3 +15,5 @@ button{font:inherit;cursor:pointer}
 html,body{height:100%;background:#0b0f14;overscroll-behavior:none}
 body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 #app{height:100vh;height:100dvh;margin:0 auto}
+/* iPhone: keep the header clear of the status bar's blur edge */
+#app.phone{box-sizing:border-box;padding-top:12px}
