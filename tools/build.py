@@ -22,9 +22,9 @@ OUT = ROOT / "app" / "generated.js"
 
 LAYOUTS = {"phone": "Main.dc.html", "wide": "OptionB-LoadSheet.dc.html"}
 IMAGES = {
-    "/_blob/17138b63a7fd2945e4d4d3957bf0404f": "img/n1538v.png",
+    "/_blob/8ee9c038266e4b3bcae9231043e91554": "img/n1538v.png",
     "/_blob/7f2c881e84521427a4bd95052a82e3be": "img/n5996j.png",
-    "/_blob/9ab9148c105a6c7aed83c7fc5e55ee13": "img/n80847.png",
+    "/_blob/1d1523cd028766274d2d66fc07da3eb0": "img/n80847.png",
 }
 VOID = {"input", "img", "br", "meta", "link", "hr", "source", "col", "area", "wbr"}
 TOKEN = re.compile(r"<!--.*?-->|</([A-Za-z][\w-]*)\s*>|<([A-Za-z][\w-]*)((?:\s+[^\s=/>]+(?:\s*=\s*(?:\"[^\"]*\"|'[^']*'))?)*)\s*(/?)>", re.S)
