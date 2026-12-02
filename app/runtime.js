@@ -260,6 +260,55 @@
     if (hint) el.setAttribute('placeholder', hint); else el.removeAttribute('placeholder');
     el.removeAttribute('data-was'); el.removeAttribute('data-hint');
   });
+  // Swipe from the left edge to go back (iPhone and iPad), like a native app. The screen follows
+  // the finger; past about a third of the width, or with a quick flick, it goes back.
+  (function () {
+    var EDGE = 28, sx = 0, sy = 0, t0 = 0, dx = 0, active = false, decided = false;
+    function backButton() {
+      var b = mount.querySelector('button[aria-label="Back"]');
+      if (b) return b;
+      var all = mount.querySelectorAll('button');
+      for (var i = 0; i < all.length; i++) if (/^\s*Airplanes\s*$/.test(all[i].textContent)) return all[i];
+      return null;
+    }
+    function setX(x, animate) {
+      mount.style.transition = animate ? 'transform .2s ease-out' : 'none';
+      mount.style.transform = x ? 'translateX(' + x + 'px)' : '';
+      mount.style.boxShadow = x ? '-8px 0 24px rgba(0,0,0,.35)' : '';
+    }
+    document.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) return;
+      var t = e.touches[0];
+      active = t.clientX <= EDGE && !!backButton();
+      decided = false; sx = t.clientX; sy = t.clientY; t0 = Date.now(); dx = 0;
+    }, { passive: true });
+    document.addEventListener('touchmove', function (e) {
+      if (!active) return;
+      var t = e.touches[0], mx = t.clientX - sx, my = t.clientY - sy;
+      if (!decided) {
+        if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
+        decided = true;
+        if (mx <= 0 || Math.abs(my) > mx) { active = false; return; }
+      }
+      dx = Math.max(0, mx);
+      setX(dx, false);
+      e.preventDefault();
+    }, { passive: false });
+    function end() {
+      if (!active) return;
+      active = false;
+      var w = window.innerWidth, fast = dx > 40 && dx / Math.max(1, Date.now() - t0) > 0.5;
+      if (dx > w / 3 || fast) {
+        var b = backButton();
+        setX(w, true);
+        setTimeout(function () { if (b) b.click(); setX(0, false); }, 180);
+      } else setX(0, true);
+      dx = 0;
+    }
+    document.addEventListener('touchend', end, { passive: true });
+    document.addEventListener('touchcancel', end, { passive: true });
+  })();
+
   // pressed look on every button: shown on touch, kept at least 140 ms so quick taps are visible
   document.addEventListener('touchstart', function () {}, { passive: true });
   document.addEventListener('pointerdown', function (e) {
