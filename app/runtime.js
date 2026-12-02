@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var h = preact.h, render = preact.render;
-  var STORE_KEY = 'cessna-wb-cruise.state.v1';
+  var STORE_KEY = 'cessna-wb-cruise.state.v2';
   var WIDE_MIN = 1024, WIDE_DESIGN = 1180, PHONE_MAX = 480;
   var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g, WHOLE = /^\{\{\s*([^}]+?)\s*\}\}$/;
 
@@ -111,7 +111,13 @@
     if (prev) Object.assign(comp.state, prev);
     else {
       var saved = loadSaved();
-      if (saved) for (var k in saved) if (k in comp.state) comp.state[k] = saved[k];
+      if (saved) { for (var k in saved) if (k in comp.state) comp.state[k] = saved[k]; }
+      else {
+        // first launch: the design's sample people and profiles are not carried into the app
+        comp.state.roster = []; comp.state.profiles = []; comp.state.profile = '';
+        var seats = {}; for (var sk in comp.state.seats) seats[sk] = { who: 'Custom', w: '' };
+        comp.state.seats = seats;
+      }
       comp.state.screen = 'tail';
     }
     render(null, mount);

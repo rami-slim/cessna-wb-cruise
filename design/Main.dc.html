@@ -278,12 +278,15 @@ button{font:inherit;cursor:pointer}
 </sc-for>
 </div>
 <sc-if value="{{isCustomPower}}" hint-placeholder-val="{{false}}"><label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#8a97a5">Custom power % (max 75)<input type="number" inputmode="decimal" value="{{customPower}}" onChange="{{onCustomPower}}"></label></sc-if>
+<sc-if value="{{cr182}}" hint-placeholder-val="{{true}}">
 <div style="font-size:12px;color:#8a97a5">Rank combinations by</div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
 <sc-if value="{{biasRpm}}" hint-placeholder-val="{{true}}"><button style="min-height:44px;padding:4px 10px;border-radius:8px;border:0;background:#8fb8ff;color:#0b0f14;font-weight:600;font-size:13px">Lowest engine speed (manual)</button><button onClick="{{setBiasMp}}" style="min-height:44px;padding:4px 10px;border-radius:8px;border:1px solid #2c3742;background:transparent;color:#a9b5c1;font-size:13px">Lowest manifold pressure</button></sc-if>
 <sc-if value="{{biasMp}}" hint-placeholder-val="{{false}}"><button onClick="{{setBiasRpm}}" style="min-height:44px;padding:4px 10px;border-radius:8px;border:1px solid #2c3742;background:transparent;color:#a9b5c1;font-size:13px">Lowest engine speed (manual)</button><button style="min-height:44px;padding:4px 10px;border-radius:8px;border:0;background:#8fb8ff;color:#0b0f14;font-weight:600;font-size:13px">Lowest manifold pressure</button></sc-if>
 </div>
+</sc-if>
 <sc-if value="{{hasCrMsg}}" hint-placeholder-val="{{false}}"><div style="font-size:13px;color:#ffc95c">{{crMsg}}</div></sc-if>
+<sc-if value="{{cr182}}" hint-placeholder-val="{{true}}">
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{cr.rows}}" as="r" hint-placeholder-count="3">
 <sc-if value="{{r.top}}" hint-placeholder-val="{{true}}">
@@ -299,6 +302,23 @@ button{font:inherit;cursor:pointer}
 </sc-for>
 </div>
 <div style="font-size:12px;color:#8a97a5;line-height:1.5">Prop on top: increasing power — propeller first, then manifold pressure. Reducing — manifold pressure first, then propeller. Extended range mixture. {{cr.weightNote}}. Temperature correction derived (square root of absolute temperature ratio), not from the manual. Source: Trolltune Supplement Section VI.</div>
+</sc-if>
+<sc-if value="{{cr172}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{cr.hasRec}}" hint-placeholder-val="{{true}}">
+<div style="padding:16px;border-radius:14px;background:#0f1f33;border:1px solid #8fb8ff;display:flex;flex-direction:column;gap:6px">
+<div style="font-size:11px;letter-spacing:.12em;color:#8fb8ff;font-family:'IBM Plex Mono',monospace">RECOMMENDED · {{cr.target}}% POWER</div>
+<div style="display:flex;gap:20px;align-items:baseline;font-family:'IBM Plex Mono',monospace"><span><span style="font-size:40px;font-weight:600">{{cr.rec.rpm}}</span><span style="font-size:13px;color:#a9b5c1"> rpm</span></span></div>
+<div style="font-size:13px;color:#a9b5c1">{{cr.rec.tas}} knots true · {{cr.rec.gph}} gal/h · recommended lean</div>
+</div>
+</sc-if>
+<div style="font-size:12px;color:#8a97a5">Table settings at this altitude and temperature</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{cr.rows}}" as="r" hint-placeholder-count="4">
+<div style="padding:12px 14px;border-radius:12px;background:#141a21;display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace"><span style="font-size:18px">{{r.rpm}} rpm</span><span style="font-size:12px;color:#8a97a5;text-align:right">{{r.pct}}% power<br>{{r.gph}} gal/h · {{r.tas}} kt</span></div>
+</sc-for>
+</div>
+<div style="font-size:12px;color:#8a97a5;line-height:1.5">Fixed-pitch propeller: set power with the throttle to the engine speed shown. Recommended lean mixture. Values interpolated between the Owner's Manual altitudes and its three temperature columns (20°C below standard, standard, 20°C above). Tables are for 2,300 lb; no weight correction. Source: Owner's Manual Figure 5-7.</div>
+</sc-if>
 </sc-if>
 <button onClick="{{goRef}}" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #2c3742;background:transparent;color:#8fb8ff;font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"></path></svg>Reference data and sources</button>
 </div>
@@ -538,8 +558,58 @@ function chartFor(t, R, mode, CW, CH, win, sel) {
     plotBottom: CH - B + 4 };
 }
 
+
+// Cessna 172M cruise — 1976 Owner's Manual Figure 5-7, 2,300 lb, recommended lean mixture.
+// Each row: [rpm, [percent power, knots true, gal/h] at 20°C below standard, at standard, at 20°C above standard]
+var C172 = { alts: [2000, 4000, 6000, 8000, 10000, 12000], t: {
+  2000: [[2550,[80,114,8.8],[75,113,8.2],[71,113,7.8]],[2500,[76,111,8.3],[71,111,7.8],[67,111,7.5]],[2400,[68,107,7.5],[64,107,7.2],[61,106,6.9]],[2300,[61,102,6.9],[58,101,6.7],[55,99,6.5]],[2200,[55,96,6.4],[52,95,6.2],[49,93,6.1]]],
+  4000: [[2600,[80,116,8.8],[75,116,8.3],[71,116,7.8]],[2500,[72,111,7.9],[68,111,7.5],[64,110,7.2]],[2400,[65,107,7.3],[61,106,6.9],[58,104,6.7]],[2300,[58,101,6.7],[55,100,6.5],[53,98,6.3]],[2200,[52,95,6.3],[49,93,6.1],[47,92,5.9]]],
+  6000: [[2650,[80,118,8.8],[75,118,8.2],[71,118,7.8]],[2600,[76,116,8.3],[71,116,7.9],[68,115,7.5]],[2500,[69,111,7.6],[65,110,7.2],[62,109,7.0]],[2400,[62,106,7.0],[59,104,6.7],[56,103,6.5]],[2300,[56,100,6.5],[53,98,6.3],[50,97,6.1]],[2200,[50,94,6.1],[47,92,5.9],[45,91,5.8]]],
+  8000: [[2700,[80,120,8.8],[75,120,8.3],[71,120,7.8]],[2600,[72,116,8.0],[68,115,7.5],[65,114,7.3]],[2500,[65,111,7.3],[62,109,7.0],[59,108,6.8]],[2400,[59,105,6.8],[56,103,6.6],[53,101,6.3]],[2300,[54,99,6.4],[51,97,6.2],[48,96,6.0]],[2200,[48,93,6.0],[45,91,5.8],[43,90,5.7]]],
+  10000: [[2700,[76,120,8.4],[72,120,7.9],[68,119,7.6]],[2600,[69,115,7.6],[65,114,7.3],[62,112,7.0]],[2500,[63,110,7.1],[59,108,6.8],[56,106,6.6]],[2400,[57,104,6.6],[54,102,6.4],[51,100,6.2]],[2300,[51,97,6.2],[48,96,6.0],[46,95,5.8]],[2200,[46,92,5.8],[43,90,5.7],[41,89,5.5]]],
+  12000: [[2650,[69,117,7.6],[65,116,7.3],[62,114,7.0]],[2600,[66,114,7.4],[62,113,7.0],[59,111,6.8]],[2500,[60,108,6.8],[57,106,6.6],[54,105,6.4]],[2400,[54,102,6.4],[51,100,6.2],[49,99,6.0]],[2300,[49,96,6.0],[46,95,5.9],[43,94,5.7]],[2200,[44,91,5.7],[41,89,5.5],[38,88,5.3]]] } };
+
+function cruise172(st) {
+  var pa = num(st.pa), oatIn = num(st.oat), oatC = st.unit === 'F' ? (oatIn - 32) * 5 / 9 : oatIn;
+  var tStd = 15 - 1.98 * pa / 1000, dev = oatC - tStd;
+  var target = st.power === 'custom' ? Math.min(75, num(st.customPower)) : num(st.power);
+  var out = { available: true, is172: true, pa: fmtW(pa), tStd: f0(tStd), dev: (dev >= 0 ? '+' : '') + f0(dev), oatC: f0(oatC), target: f0(target),
+    rows: [], message: '', hasRec: false, rec: { rpm: '', tas: '', gph: '' } };
+  if (pa < 2000 || pa > 12000) { out.message = 'Pressure altitude ' + fmtW(pa) + ' ft is outside the table (2,000 to 12,000 ft). No extrapolation.'; return out; }
+  if (dev < -20 || dev > 20) { out.message = 'Temperature is ' + f0(Math.abs(dev)) + '°C ' + (dev < 0 ? 'below' : 'above') + ' standard; the table covers 20°C either side. No extrapolation.'; return out; }
+  var a = 0; while (a < C172.alts.length - 2 && pa > C172.alts[a + 1]) a++;
+  var A0 = C172.alts[a], A1 = C172.alts[a + 1], fr = (pa - A0) / (A1 - A0);
+  // rows of one altitude block at the current temperature: [rpm, power, knots, gal/h]
+  function block(alt) {
+    var c0 = dev < 0 ? 0 : 1, u = dev < 0 ? (dev + 20) / 20 : dev / 20;
+    return C172.t[alt].map(function (r) { var p = r[1 + c0], q = r[2 + c0];
+      return [r[0], p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, p[2] + (q[2] - p[2]) * u]; });
+  }
+  var B0 = block(A0), B1 = block(A1);
+  function solve(B) {
+    if (target > B[0][1] + 1e-9) return { status: 'full', max: B[0][1] };
+    if (target < B[B.length - 1][1] - 1e-9) return { status: 'below' };
+    for (var i = 0; i < B.length - 1; i++) { var hi = B[i], lo = B[i + 1];
+      if (target <= hi[1] + 1e-9 && target >= lo[1] - 1e-9) { var w = hi[1] === lo[1] ? 0 : (hi[1] - target) / (hi[1] - lo[1]);
+        return { status: 'ok', rpm: hi[0] + (lo[0] - hi[0]) * w, tas: hi[2] + (lo[2] - hi[2]) * w, gph: hi[3] + (lo[3] - hi[3]) * w }; } }
+  }
+  var s0 = solve(B0), s1 = solve(B1);
+  if (s0.status === 'ok' && s1.status === 'ok') {
+    out.hasRec = true;
+    out.rec = { rpm: String(Math.round((s0.rpm + (s1.rpm - s0.rpm) * fr) / 10) * 10), tas: f0(s0.tas + (s1.tas - s0.tas) * fr), gph: f1(s0.gph + (s1.gph - s0.gph) * fr) };
+  } else if (s0.status === 'full' || s1.status === 'full') {
+    var maxP = B0[0][1] + (B1[0][1] - B0[0][1]) * fr;
+    out.message = f0(target) + '% is not available at this altitude and temperature — about ' + f0(Math.min(maxP, B0[0][1], B1[0][1])) + '% is the most the table lists.';
+  } else out.message = f0(target) + '% is below the lowest table setting (2200 rpm) here.';
+  B0.forEach(function (r) {
+    var m = B1.filter(function (x) { return x[0] === r[0]; })[0]; if (!m) return;
+    out.rows.push({ rpm: String(r[0]), pct: f0(r[1] + (m[1] - r[1]) * fr), tas: f0(r[2] + (m[2] - r[2]) * fr), gph: f1(r[3] + (m[3] - r[3]) * fr) });
+  });
+  return out;
+}
+
 function cruiseFor(t, st, toWeight) {
-  if (t.type !== '182P') return { available: false, message: 'Cessna 172M cruise table (Figure 5-7) is wired in during the build. This mockup computes the 182P only.' };
+  if (t.type !== '182P') return cruise172(st);
   var pa = num(st.pa), oatIn = num(st.oat), oatC = st.unit === 'F' ? (oatIn - 32) * 5 / 9 : oatIn;
   var tStd = 15 - 1.98 * pa / 1000, dev = oatC - tStd;
   var target = st.power === 'custom' ? Math.min(75, num(st.customPower)) : num(st.power);
@@ -631,8 +701,9 @@ function refData(t, tail) {
     R('Table', 'Supplement Section VI, 3,100 lb'), R('Engine speeds', '2450 · 2300 · 2200 rpm'),
     R('Pressure altitudes', '2,500 to 15,000 ft'), R('Default ranking', 'Lowest engine speed'),
     R('Pressure altitude', 'Indicated + (29.92 − setting) × 1,000'), R('Mixture', 'Extended range')] : [
-    R('Table', 'Owner\'s Manual Figure 5-7'), R('Status', 'Added in the build')],
-    is182 ? 'Temperature correction is derived (square root of absolute temperature ratio), not taken from a manual table. Rows above full throttle are flagged.' : ''));
+    R('Table', 'Owner\'s Manual Figure 5-7, 2,300 lb'), R('Engine speeds', '2200 to 2700 rpm'), R('Pressure altitudes', '2,000 to 12,000 ft'),
+    R('Temperature columns', 'Standard and 20°C either side'), R('Pressure altitude', 'Indicated + (29.92 − setting) × 1,000'), R('Mixture', 'Recommended lean')],
+    is182 ? 'Temperature correction is derived (square root of absolute temperature ratio), not taken from a manual table. Rows above full throttle are flagged.' : 'Engine speed is interpolated between altitudes and temperature columns to reach the target power. No weight correction; outside the table nothing is computed.'));
   out.push(S('Sources', is182 ? [
     R('Weight and balance spreadsheet', 'C182P_WB.xlsx'), R('Owner\'s Manual', 'Cessna 182P, 1975'),
     R('Supplement', 'Trolltune gross weight increase')] : [
@@ -763,7 +834,7 @@ class Component extends DCLogic {
       chart: chartFor(t, R, st.chart, CW, CH, null, null), chartCg: chartFor(t, R, 'cg', CW, CH), chartMom: chartFor(t, R, 'moment', CW, CH),
       roster: roster, newName: st.newName, newW: st.newW, onNewName: set('newName'), onNewW: set('newW'),
       addPerson: function () { if (!st.newName.trim()) return; self.setState({ roster: st.roster.concat([{ name: st.newName.trim(), w: st.newW || '0' }]), newName: '', newW: '' }); },
-      cr: cr, crOk: cr.available, crNo: !cr.available, crMsg: cr.message, hasCrMsg: !!cr.message,
+      cr: cr, crOk: cr.available, crNo: !cr.available, cr182: !cr.is172, cr172: !!cr.is172, crMsg: cr.message, hasCrMsg: !!cr.message,
       pa: st.pa, oat: st.oat, onPa: set('pa'), onOat: set('oat'), unitLabel: st.unit === 'F' ? '°F' : '°C', unitC: st.unit === 'C', unitF: st.unit === 'F', setC: function () { if (st.unit === 'C') return; var v = parseFloat(st.oat); self.setState({ unit: 'C', oat: isFinite(v) ? String(Math.round((v - 32) * 5 / 9)) : st.oat }); },
       setF: function () { if (st.unit === 'F') return; var v = parseFloat(st.oat); self.setState({ unit: 'F', oat: isFinite(v) ? String(Math.round(v * 9 / 5 + 32)) : st.oat }); },
       powers: powers, isCustomPower: st.power === 'custom', customPower: st.customPower, onCustomPower: set('customPower'),
