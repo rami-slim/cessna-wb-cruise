@@ -120,7 +120,15 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fetch(e.request)));
+  // answer from the cache at once (works offline), and refresh the cache in the background
+  e.respondWith(caches.open(CACHE).then(cache => cache.match(e.request, { ignoreSearch: true }).then(hit => {
+    const fresh = fetch(e.request).then(res => {
+      if (res.ok && new URL(e.request.url).origin === location.origin) cache.put(e.request, res.clone());
+      return res;
+    }).catch(() => hit);
+    if (hit) { e.waitUntil(fresh); return hit; }
+    return fresh;
+  })));
 });
 """
 
