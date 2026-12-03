@@ -463,7 +463,7 @@ class Component extends DCLogic {
     var powers = ['75', '65', '55', 'custom'].map(function (p) { return { key: p, label: p === 'custom' ? 'Custom' : p + '%', sel: st.power === p, unsel: st.power !== p, pick: function () { self.setState({ power: p }); } }; });
     return {
       isChart: st.screen === 'chart', chartWarn: !R.wOk || R.bState !== 'ok', openChart: go('chart'),
-      openWeight: function () { self.setState({ screen: 'chart', chart: 'moment' }); }, openBalance: function () { self.setState({ screen: 'chart', chart: 'cg' }); },
+      openWeight: function () { self.setState({ screen: 'chart', chart: 'cg' }); }, openBalance: function () { self.setState({ screen: 'chart', chart: 'moment' }); },
       bigChart: chartFor(t, R, st.chart, BCW, BCH, win, null), zoomed: !!z, zoomLabel: z ? Math.round((fullX[1] - fullX[0]) / cur.sx * 10) / 10 + '×' : '1×',
       zoomIn: function () { setZoom({ cx: z ? cur.cx : focus.x, cy: z ? cur.cy : focus.y, sx: cur.sx * 0.6, sy: cur.sy * 0.6 }); },
       zoomOut: function () { if (cur.sx / 0.6 >= fullX[1] - fullX[0] - 1e-9) setZoom(null); else setZoom({ cx: cur.cx, cy: cur.cy, sx: cur.sx / 0.6, sy: cur.sy / 0.6 }); },
@@ -1003,7 +1003,7 @@ class Component extends DCLogic {
     var powers = ['75', '65', '55', 'custom'].map(function (p) { return { key: p, label: p === 'custom' ? 'Custom' : p + '%', sel: st.power === p, unsel: st.power !== p, pick: function () { self.setState({ power: p }); } }; });
     return {
       isChart: st.screen === 'chart', chartWarn: !R.wOk || R.bState !== 'ok', openChart: go('chart'),
-      openWeight: function () { self.setState({ screen: 'chart', chart: 'moment' }); }, openBalance: function () { self.setState({ screen: 'chart', chart: 'cg' }); },
+      openWeight: function () { self.setState({ screen: 'chart', chart: 'cg' }); }, openBalance: function () { self.setState({ screen: 'chart', chart: 'moment' }); },
       bigChart: chartFor(t, R, st.chart, BCW, BCH, win, null), zoomed: !!z, zoomLabel: z ? Math.round((fullX[1] - fullX[0]) / cur.sx * 10) / 10 + '×' : '1×',
       zoomIn: function () { setZoom({ cx: z ? cur.cx : focus.x, cy: z ? cur.cy : focus.y, sx: cur.sx * 0.6, sy: cur.sy * 0.6 }); },
       zoomOut: function () { if (cur.sx / 0.6 >= fullX[1] - fullX[0] - 1e-9) setZoom(null); else setZoom({ cx: cur.cx, cy: cur.cy, sx: cur.sx / 0.6, sy: cur.sy / 0.6 }); },
@@ -1543,7 +1543,7 @@ class Component extends DCLogic {
     var powers = ['75', '65', '55', 'custom'].map(function (p) { return { key: p, label: p === 'custom' ? 'Custom' : p + '%', sel: st.power === p, unsel: st.power !== p, pick: function () { self.setState({ power: p }); } }; });
     return {
       isChart: st.screen === 'chart', chartWarn: !R.wOk || R.bState !== 'ok', openChart: go('chart'),
-      openWeight: function () { self.setState({ screen: 'chart', chart: 'moment' }); }, openBalance: function () { self.setState({ screen: 'chart', chart: 'cg' }); },
+      openWeight: function () { self.setState({ screen: 'chart', chart: 'cg' }); }, openBalance: function () { self.setState({ screen: 'chart', chart: 'moment' }); },
       bigChart: chartFor(t, R, st.chart, BCW, BCH, win, null), zoomed: !!z, zoomLabel: z ? Math.round((fullX[1] - fullX[0]) / cur.sx * 10) / 10 + '×' : '1×',
       zoomIn: function () { setZoom({ cx: z ? cur.cx : focus.x, cy: z ? cur.cy : focus.y, sx: cur.sx * 0.6, sy: cur.sy * 0.6 }); },
       zoomOut: function () { if (cur.sx / 0.6 >= fullX[1] - fullX[0] - 1e-9) setZoom(null); else setZoom({ cx: cur.cx, cy: cur.cy, sx: cur.sx / 0.6, sy: cur.sy / 0.6 }); },
