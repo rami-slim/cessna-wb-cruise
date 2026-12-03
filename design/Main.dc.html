@@ -10,7 +10,7 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
 <style>
-.thm{--bg:#0b0f14;--surface:#141a21;--tail-card:#141a21;--surface2:#10161c;--divider:#1c242d;--border:#2c3742;--grid:#1d2731;--text:#e8edf2;--text2:#a9b5c1;--text3:#8a97a5;--accent:#8fb8ff;--accent-hover:#b9d3ff;--on-accent:#0b0f14;--envelope:#c9d6e3;--mark:#ffffff;--green:#5ee39a;--green-bg:#0f2a1c;--green-border:#1f6b43;--green-sub:#9fd8b8;--amber:#ffc95c;--amber-bg:#33260a;--amber-border:#a87a16;--amber-sub:#f3dca8;--amber-strong:#ffe3a3;--amber-ink:#fff3d6;--red:#ff9b94;--red-sub:#ffc9c4;--red-bg:#3a1210;--red-border:#a5332b;--red-mark:#ff6b61;--remove-border:#5a2a2a;--rec-bg:#0f1f33;--label-bg:rgba(11,15,20,.75);color-scheme:dark}
+.thm{--safe-top:0px;--safe-bottom:0px;--bg:#0b0f14;--surface:#141a21;--tail-card:#141a21;--surface2:#10161c;--divider:#1c242d;--border:#2c3742;--grid:#1d2731;--text:#e8edf2;--text2:#a9b5c1;--text3:#8a97a5;--accent:#8fb8ff;--accent-hover:#b9d3ff;--on-accent:#0b0f14;--envelope:#c9d6e3;--mark:#ffffff;--green:#5ee39a;--green-bg:#0f2a1c;--green-border:#1f6b43;--green-sub:#9fd8b8;--amber:#ffc95c;--amber-bg:#33260a;--amber-border:#a87a16;--amber-sub:#f3dca8;--amber-strong:#ffe3a3;--amber-ink:#fff3d6;--red:#ff9b94;--red-sub:#ffc9c4;--red-bg:#3a1210;--red-border:#a5332b;--red-mark:#ff6b61;--remove-border:#5a2a2a;--rec-bg:#0f1f33;--label-bg:rgba(11,15,20,.75);color-scheme:dark}
 @media (prefers-color-scheme: light){.thm{--bg:#f3f5f8;--surface:#ffffff;--tail-card:#e4e9ef;--surface2:#ffffff;--divider:#dde3ea;--border:#c3cdd8;--grid:#e2e7ed;--text:#111820;--text2:#46525f;--text3:#5d6976;--accent:#1a5fd0;--accent-hover:#134aa8;--on-accent:#ffffff;--envelope:#34404c;--mark:#111820;--green:#0f7a40;--green-bg:#e3f5ea;--green-border:#86cba4;--green-sub:#2b6a47;--amber:#a86a00;--amber-bg:#fff3d9;--amber-border:#e2b04a;--amber-sub:#73500f;--amber-strong:#5e4108;--amber-ink:#3f2b04;--red:#b3261e;--red-sub:#8a2a22;--red-bg:#fdeceb;--red-border:#e49b95;--red-mark:#d93025;--remove-border:#e8b4b0;--rec-bg:#e8f0fe;--label-bg:rgba(243,245,248,.88);color-scheme:light}}
 .thm.thm-dark{--bg:#0b0f14;--surface:#141a21;--tail-card:#141a21;--surface2:#10161c;--divider:#1c242d;--border:#2c3742;--grid:#1d2731;--text:#e8edf2;--text2:#a9b5c1;--text3:#8a97a5;--accent:#8fb8ff;--accent-hover:#b9d3ff;--on-accent:#0b0f14;--envelope:#c9d6e3;--mark:#ffffff;--green:#5ee39a;--green-bg:#0f2a1c;--green-border:#1f6b43;--green-sub:#9fd8b8;--amber:#ffc95c;--amber-bg:#33260a;--amber-border:#a87a16;--amber-sub:#f3dca8;--amber-strong:#ffe3a3;--amber-ink:#fff3d6;--red:#ff9b94;--red-sub:#ffc9c4;--red-bg:#3a1210;--red-border:#a5332b;--red-mark:#ff6b61;--remove-border:#5a2a2a;--rec-bg:#0f1f33;--label-bg:rgba(11,15,20,.75);color-scheme:dark}
 .thm.thm-light{--bg:#f3f5f8;--surface:#ffffff;--tail-card:#e4e9ef;--surface2:#ffffff;--divider:#dde3ea;--border:#c3cdd8;--grid:#e2e7ed;--text:#111820;--text2:#46525f;--text3:#5d6976;--accent:#1a5fd0;--accent-hover:#134aa8;--on-accent:#ffffff;--envelope:#34404c;--mark:#111820;--green:#0f7a40;--green-bg:#e3f5ea;--green-border:#86cba4;--green-sub:#2b6a47;--amber:#a86a00;--amber-bg:#fff3d9;--amber-border:#e2b04a;--amber-sub:#73500f;--amber-strong:#5e4108;--amber-ink:#3f2b04;--red:#b3261e;--red-sub:#8a2a22;--red-bg:#fdeceb;--red-border:#e49b95;--red-mark:#d93025;--remove-border:#e8b4b0;--rec-bg:#e8f0fe;--label-bg:rgba(243,245,248,.88);color-scheme:light}
@@ -24,7 +24,7 @@ button:active,button.is-pressed{transform:scale(.97);filter:brightness(.88);back
 @media (prefers-color-scheme: light){button:active,button.is-pressed{filter:brightness(.94)}}
 </style>
 </helmet>
-<div class="thm {{themeClass}}" style="width:390px;height:844px;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+<div class="thm {{themeClass}}" style="width:390px;height:844px;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;position:relative;box-sizing:border-box;padding-top:var(--safe-top)">
 
 <sc-if value="{{isTail}}" hint-placeholder-val="{{true}}">
 <div style="padding:36px 20px 20px;display:flex;flex-direction:column;gap:16px">
@@ -349,15 +349,15 @@ button:active,button.is-pressed{transform:scale(.97);filter:brightness(.88);back
 </sc-if>
 
 <sc-if value="{{isWB}}" hint-placeholder-val="{{false}}">
-<nav style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--divider);background:var(--bg)">
-<button style="height:68px;border:0;background:transparent;color:var(--accent);font-weight:600">Weight and Balance</button>
-<button onClick="{{goCruise}}" style="height:68px;border:0;background:transparent;color:var(--text3)">Cruise Power</button>
+<nav style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--divider);background:var(--bg);padding-bottom:var(--safe-bottom)">
+<button style="height:46px;border:0;background:transparent;color:var(--accent);font-weight:600">Weight and Balance</button>
+<button onClick="{{goCruise}}" style="height:46px;border:0;background:transparent;color:var(--text3)">Cruise Power</button>
 </nav>
 </sc-if>
 <sc-if value="{{isCruise}}" hint-placeholder-val="{{false}}">
-<nav style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--divider);background:var(--bg)">
-<button onClick="{{goWB}}" style="height:68px;border:0;background:transparent;color:var(--text3)">Weight and Balance</button>
-<button style="height:68px;border:0;background:transparent;color:var(--accent);font-weight:600">Cruise Power</button>
+<nav style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--divider);background:var(--bg);padding-bottom:var(--safe-bottom)">
+<button onClick="{{goWB}}" style="height:46px;border:0;background:transparent;color:var(--text3)">Weight and Balance</button>
+<button style="height:46px;border:0;background:transparent;color:var(--accent);font-weight:600">Cruise Power</button>
 </nav>
 </sc-if>
 </div>

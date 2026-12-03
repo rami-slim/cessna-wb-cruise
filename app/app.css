@@ -12,12 +12,12 @@ html[data-appearance=light],html[data-appearance=light] body{background:#f3f5f8;
 html[data-appearance=dark],html[data-appearance=dark] body{background:#0b0f14;color-scheme:dark}
 body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 #app{height:100vh;height:100dvh;margin:0 auto}
-/* iPhone: keep the header clear of the status bar's blur edge */
-#app.phone{box-sizing:border-box;padding-top:calc(env(safe-area-inset-top) + 12px)}
-/* iPhone: the tab bar runs down behind the home indicator; its labels sit just above the indicator */
-#app.phone nav button{height:calc(60px + env(safe-area-inset-bottom)) !important;padding-bottom:calc(env(safe-area-inset-bottom) * .8) !important}
 /* update bar: sits above the tab bar */
 #update-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:50;
   height:44px;padding:0 18px;border:0;border-radius:22px;background:#1a5fd0;color:#fff;font:600 14px 'IBM Plex Sans',system-ui,sans-serif;
   box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap}
 #update-bar:active{filter:brightness(.88);transform:translateX(-50%) scale(.97)}
+/* device safe areas: the design leaves room at the top (status bar, plus a little to stay clear
+   of its blur) and at the bottom (home indicator) using these values */
+#app .thm{--safe-top:env(safe-area-inset-top);--safe-bottom:env(safe-area-inset-bottom)}
+#app.phone .thm{--safe-top:calc(env(safe-area-inset-top) + 12px)}
