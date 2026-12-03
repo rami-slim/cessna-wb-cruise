@@ -22,5 +22,5 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 #app .thm{--safe-top:env(safe-area-inset-top);--safe-bottom:env(safe-area-inset-bottom)}
 #app.phone .thm{--safe-top:calc(env(safe-area-inset-top) + 12px);--safe-bottom:max(0px, calc(env(safe-area-inset-bottom) - 12px))}
 #app.portrait .thm{--safe-bottom:max(0px, calc(env(safe-area-inset-bottom) - 12px))}
-/* iPad: header buttons 7 points lower than the status bar alone would put them (about 45 from the top) */
-@media (pointer: coarse){#app.portrait .thm,#app.wide .thm{--safe-top:calc(env(safe-area-inset-top) + 7px)}}
+/* iPad: header buttons 9 points lower than the status bar alone would put them (about 47 from the top) */
+@media (pointer: coarse){#app.portrait .thm,#app.wide .thm{--safe-top:calc(env(safe-area-inset-top) + 9px)}}
