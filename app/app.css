@@ -22,6 +22,3 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 #app .thm{--safe-top:env(safe-area-inset-top);--safe-bottom:env(safe-area-inset-bottom)}
 #app.phone .thm{--safe-top:calc(env(safe-area-inset-top) + 12px);--safe-bottom:max(0px, calc(env(safe-area-inset-bottom) - 12px))}
 #app.portrait .thm{--safe-bottom:max(0px, calc(env(safe-area-inset-bottom) - 12px))}
-/* iPad: keep the header clear of the status bar's blur, as on iPhone (touch screens only) */
-/* header buttons start 40 points from the top of the screen (26 here plus the header's own 14) */
-@media (pointer: coarse){#app.portrait .thm,#app.wide .thm{--safe-top:max(26px, env(safe-area-inset-top))}}
