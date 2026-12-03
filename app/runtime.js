@@ -356,8 +356,6 @@
     var hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
       document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') reg.update().catch(function () {}); });
-      // also check every minute while the app stays open
-      setInterval(function () { if (navigator.onLine !== false) reg.update().catch(function () {}); }, 60000);
     }).catch(function () {});
     // a new version took over: only offer the reload if an older version was running
     navigator.serviceWorker.addEventListener('controllerchange', function () { if (hadController) showUpdateBar(); hadController = true; });
