@@ -21,3 +21,4 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
    of its blur) and at the bottom (home indicator) using these values */
 #app .thm{--safe-top:env(safe-area-inset-top);--safe-bottom:env(safe-area-inset-bottom)}
 #app.phone .thm{--safe-top:calc(env(safe-area-inset-top) + 12px);--safe-bottom:max(0px, calc(env(safe-area-inset-bottom) - 12px))}
+#app.portrait .thm{--safe-bottom:max(0px, calc(env(safe-area-inset-bottom) - 12px))}
