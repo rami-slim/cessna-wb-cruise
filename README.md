@@ -9,7 +9,7 @@ Weight and balance and cruise power settings for N5996J (Cessna 182P with the Tr
 - **iPhone or iPad:** open the address in Safari, tap Share, then Add to Home Screen. After the first open it works with no connection.
 - **Mac or Windows:** open the address in Chrome or Edge and use the install icon in the address bar, or in Safari on a Mac choose File → Add to Dock.
 
-Screens narrower than 1,024 pixels get the phone layout; wider screens get the iPad and desktop layout. People, profiles and the last loading are saved on each device. The app starts with no people or profiles; add them on the People and Profiles screen.
+Phones get the phone layout, iPad in portrait gets a one-column iPad layout, and iPad in landscape and desktop get the two-column layout. People, profiles and the last loading are saved on each device. The app starts with no people or profiles; add them on the People and Profiles screen.
 
 ## How it is built
 

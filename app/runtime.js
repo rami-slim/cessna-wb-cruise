@@ -89,8 +89,8 @@
     applyAppearance(comp.state.appearance || 'auto');
     render(out[0], mount);
   }
-  // ?layout=phone or ?layout=wide forces a layout (handy for checking the phone layout on a desktop)
-  var FORCED = (/[?&]layout=(phone|wide)/.exec(location.search) || [])[1];
+  // ?layout=phone, ?layout=portrait or ?layout=wide forces a layout (handy for checking the phone layout on a desktop)
+  var FORCED = (/[?&]layout=(phone|wide|portrait)/.exec(location.search) || [])[1];
   // the page around the app (status bar, side margins) follows the in-app appearance choice
   var lastAppearance = null;
   function applyAppearance(mode) {
@@ -104,7 +104,14 @@
       metas[i].setAttribute('content', mode === 'light' ? '#f3f5f8' : mode === 'dark' ? '#0b0f14' : own);
     }
   }
-  function pickLayout() { return FORCED || (window.innerWidth >= WIDE_MIN ? 'wide' : 'phone'); }
+  // phone under 700 wide; iPad portrait (taller than wide) and narrow windows get the one-column
+  // iPad layout; iPad landscape and desktop get the two-column layout
+  function pickLayout() {
+    var w = window.innerWidth, h = window.innerHeight;
+    if (FORCED) return FORCED;
+    if (w < 700) return 'phone';
+    return (h > w || w < WIDE_MIN) ? 'portrait' : 'wide';
+  }
   function fit() {
     var w = window.innerWidth;
     mount.className = layoutKey;

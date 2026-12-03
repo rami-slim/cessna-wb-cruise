@@ -1078,3 +1078,542 @@ class Component extends DCLogic {
 return Component;
 })()
 };
+window.DC_LAYOUTS["portrait"] = {
+  template: ["div",{"class":"thm {{themeClass}}","style":"width:100%;height:100%;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;position:relative;box-sizing:border-box;padding-top:var(--safe-top)"},[["sc-if",{"value":"{{isTail}}","hint-placeholder-val":"{{true}}"},[["div",{"style":"padding:48px 40px 20px;display:flex;flex-direction:column;gap:20px;max-width:1100px;margin:0 auto;width:100%;box-sizing:border-box"},[["div",{"style":"display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:-24px"},[["div",{"style":"font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--text3);padding-top:14px"},["SELECT AIRPLANE"]],["div",{"style":"display:flex;flex-direction:column;gap:8px;align-items:stretch"},[["div",{"role":"radiogroup","aria-label":"Appearance","style":"display:flex;gap:2px;padding:3px;border:1px solid var(--border);border-radius:10px;background:var(--surface)"},[["sc-for",{"list":"{{appearanceOptions}}","as":"ap","hint-placeholder-count":"3"},[["sc-if",{"value":"{{ap.sel}}","hint-placeholder-val":"{{false}}"},[["button",{"role":"radio","aria-checked":"true","style":"height:36px;min-width:56px;padding:0 10px;border:0;border-radius:7px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:600"},["{{ap.label}}"]]]],["sc-if",{"value":"{{ap.unsel}}","hint-placeholder-val":"{{true}}"},[["button",{"role":"radio","aria-checked":"false","onClick":"{{ap.pick}}","style":"height:36px;min-width:56px;padding:0 10px;border:0;border-radius:7px;background:transparent;color:var(--text2);font-size:13px"},["{{ap.label}}"]]]]]]]],["button",{"onClick":"{{goPeople}}","style":"display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--accent);font-size:14px;font-weight:600"},[["svg",{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"none","stroke-width":"2","aria-hidden":"true","style":"stroke:var(--accent)"},[["path",{"d":"M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"},[]],["path",{"d":"M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"},[]],["path",{"d":"M21 19v-1a4 4 0 0 0-3-3.9"},[]],["path",{"d":"M16 3.1a3.5 3.5 0 0 1 0 6.8"},[]]]],"People and Profiles"]]]]]],["div",{"style":"font-size:30px;font-weight:600;line-height:1.15"},["Which airplane are you flying?"]],["div",{"style":"display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:560px;width:100%;margin:0 auto"},[["sc-for",{"list":"{{tails}}","as":"tl","hint-placeholder-count":"3"},[["button",{"onClick":"{{tl.pick}}","style":"display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 12px;text-align:left;padding:6px 16px 12px;background:var(--tail-card);border:1px solid var(--border);border-radius:12px;color:var(--text)"},[["div",{"style":"flex:0 0 100%;display:flex;justify-content:center;align-items:flex-end;height:106px;padding-top:4px"},[["sc-if",{"value":"{{tl.isN1538V}}","hint-placeholder-val":"{{false}}"},[["img",{"src":"img/n1538v.png","alt":"N1538V side view","width":"286","height":"105","style":"display:block;object-fit:contain"},[]]]],["sc-if",{"value":"{{tl.isN5996J}}","hint-placeholder-val":"{{false}}"},[["img",{"src":"img/n5996j.png","alt":"N5996J side view","width":"286","height":"101","style":"display:block;object-fit:contain"},[]]]],["sc-if",{"value":"{{tl.isN80847}}","hint-placeholder-val":"{{false}}"},[["img",{"src":"img/n80847.png","alt":"N80847 side view","width":"286","height":"105","style":"display:block;object-fit:contain"},[]]]]]],["span",{"style":"display:flex;flex-direction:column;gap:2px;flex:1;min-width:0"},[["span",{"style":"font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:600"},["{{tl.key}}"]],["span",{"style":"font-size:14px;color:var(--text2)"},["{{tl.model}} · {{tl.note}}"]]]],["svg",{"width":"20","height":"20","viewBox":"0 0 24 24","fill":"none","stroke-width":"2","aria-hidden":"true","style":"stroke:var(--accent)"},[["path",{"d":"M9 6l6 6-6 6"},[]]]]]]]]]]]]]],["sc-if",{"value":"{{isPeople}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"flex:1;min-height:0;display:flex;flex-direction:column"},[["div",{"style":"flex-shrink:0;border-bottom:1px solid var(--divider)"},[["div",{"style":"padding:14px 40px 12px;max-width:640px;margin:0 auto;width:100%;box-sizing:border-box"},[["div",{"style":"display:flex;align-items:center;gap:8px"},[["button",{"onClick":"{{peopleBack}}","aria-label":"Back","style":"display:flex;align-items:center;gap:4px;height:44px;padding:0 12px 0 6px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--accent);flex-shrink:0"},[["svg",{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","aria-hidden":"true"},[["path",{"d":"M15 6l-6 6 6 6"},[]]]],"Back"]],["div",{"style":"font-size:20px;font-weight:600"},["People and Profiles"]]]]]]]],["div",{"style":"flex:1;min-height:0;overflow-y:auto"},[["div",{"style":"padding:24px 40px;display:flex;flex-direction:column;gap:16px;max-width:640px;margin:0 auto;width:100%;box-sizing:border-box"},[["div",{"style":"display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px"},[["div",{"style":"display:flex;justify-content:space-between;align-items:center;gap:8px"},[["span",{"style":"font-size:16px;font-weight:600"},["Shared list"]],["sc-if",{"value":"{{sync.on}}","hint-placeholder-val":"{{false}}"},[["span",{"style":"display:flex;align-items:center;gap:6px;font-size:12px;color:var(--green)"},[["span",{"aria-hidden":"true","style":"width:8px;height:8px;border-radius:4px;background:var(--green)"},[]],"Connected"]]]]]],["sc-if",{"value":"{{sync.off}}","hint-placeholder-val":"{{true}}"},[["div",{"style":"font-size:13px;color:var(--text2);line-height:1.45"},["Keep people and profiles the same on every device through your Google Sheet. Enter the sheet's script address and your passphrase once on each device."]],["label",{"style":"display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)"},["Sheet script address",["input",{"value":"{{syncUrl}}","onChange":"{{onSyncUrl}}","placeholder":"https://script.google.com/macros/s/…/exec","autocomplete":"off","autocapitalize":"off","spellcheck":"false"},[]]]],["label",{"style":"display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)"},["Passphrase",["input",{"type":"password","value":"{{syncPass}}","onChange":"{{onSyncPass}}","autocomplete":"current-password"},[]]]],["button",{"onClick":"{{syncConnect}}","style":"height:44px;padding:0 14px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600"},["Connect"]]]],["sc-if",{"value":"{{sync.on}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"font-size:13px;color:var(--text2);line-height:1.45"},["{{sync.status}}"]],["div",{"style":"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"},[["button",{"onClick":"{{syncNow}}","style":"height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--accent)"},["Sync now"]],["button",{"onClick":"{{syncDisconnect}}","style":"height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--accent)"},["Disconnect"]]]]]],["sc-if",{"value":"{{sync.hasMsg}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"font-size:13px;color:var(--amber)"},["{{sync.msg}}"]]]]]],["div",{"style":"font-size:18px;font-weight:600;margin-top:6px"},["People"]],["div",{"style":"font-size:14px;color:var(--text2)"},["Saved weights fill in when a name is chosen on a seat. Weights older than 90 days are flagged."]],["sc-for",{"list":"{{roster}}","as":"p","hint-placeholder-count":"2"},[["div",{"style":"display:flex;gap:8px;align-items:center;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px"},[["div",{"style":"flex:1;display:flex;flex-direction:column;gap:2px;min-width:0"},[["span",{"style":"font-weight:600"},["{{p.name}}"]],["sc-if",{"value":"{{p.fresh}}","hint-placeholder-val":"{{true}}"},[["span",{"style":"font-size:12px;color:var(--text3)"},["{{p.dated}}"]]]],["sc-if",{"value":"{{p.stale}}","hint-placeholder-val":"{{false}}"},[["span",{"style":"font-size:12px;color:var(--amber)"},["{{p.dated}} · check weight"]]]]]],["label",{"style":"display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2)"},["lb",["input",{"type":"number","inputmode":"decimal","value":"{{p.w}}","onChange":"{{p.onW}}","style":"width:90px;font-family:'IBM Plex Mono',monospace"},[]]]],["button",{"onClick":"{{p.del}}","style":"height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--remove-border);background:transparent;color:var(--red)"},["Remove"]]]]]],["div",{"style":"display:flex;gap:8px;align-items:flex-end;padding:12px;border:1px dashed var(--border);border-radius:12px"},[["label",{"style":"flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)"},["Name",["input",{"value":"{{newName}}","onChange":"{{onNewName}}"},[]]]],["label",{"style":"width:84px;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)"},["lb",["input",{"type":"number","inputmode":"decimal","value":"{{newW}}","onChange":"{{onNewW}}"},[]]]],["button",{"onClick":"{{addPerson}}","style":"height:44px;padding:0 14px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600"},["Add"]]]],["div",{"style":"font-size:18px;font-weight:600;margin-top:10px"},["Save profile"]],["div",{"style":"display:flex;gap:8px;align-items:flex-end;padding:12px;border:1px dashed var(--border);border-radius:12px"},[["label",{"style":"flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)"},[["span",{},["Save current seats and baggage as"]],["input",{"value":"{{newProfile}}","onChange":"{{onNewProfile}}","placeholder":"Profile name"},[]]]],["button",{"onClick":"{{saveProfile}}","style":"height:44px;padding:0 14px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600"},["Save"]]]],["div",{"style":"font-size:18px;font-weight:600;margin-top:10px"},["Manage profiles"]],["div",{"style":"font-size:14px;color:var(--text2)"},["Regular loadings — choose one on the weight and balance screen to fill seats and baggage."]],["sc-for",{"list":"{{profileList}}","as":"p","hint-placeholder-count":"1"},[["div",{"style":"display:flex;gap:12px;align-items:flex-start;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px"},[["div",{"style":"flex:1;display:flex;flex-direction:column;gap:4px;min-width:0"},[["span",{"style":"font-weight:600"},["{{p.name}}"]],["sc-for",{"list":"{{p.lines}}","as":"l","hint-placeholder-count":"3"},[["div",{"style":"display:flex;justify-content:space-between;gap:8px;font-size:12px"},[["span",{"style":"color:var(--text3)"},["{{l.seat}}"]],["span",{"style":"font-family:'IBM Plex Mono',monospace;color:var(--text)"},["{{l.who}}"]]]]]]]],["button",{"onClick":"{{p.del}}","style":"height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--remove-border);background:transparent;color:var(--red)"},["Remove"]]]]]]]]]]]]]],["sc-if",{"value":"{{isRef}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"flex:1;min-height:0;display:flex;flex-direction:column"},[["div",{"style":"flex-shrink:0;border-bottom:1px solid var(--divider)"},[["div",{"style":"padding:14px 40px 12px;max-width:720px;margin:0 auto;width:100%;box-sizing:border-box"},[["div",{"style":"display:flex;align-items:center;gap:8px"},[["button",{"onClick":"{{refBack}}","aria-label":"Back","style":"display:flex;align-items:center;gap:4px;height:44px;padding:0 12px 0 6px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--accent);flex-shrink:0"},[["svg",{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","aria-hidden":"true"},[["path",{"d":"M15 6l-6 6 6 6"},[]]]],"Back"]],["div",{"style":"display:flex;flex-direction:column"},[["span",{"style":"font-size:20px;font-weight:600"},["Reference Data"]],["span",{"style":"font-size:12px;color:var(--text3)"},[["span",{"style":"font-family:'IBM Plex Mono',monospace"},["{{tail}}"]]," · {{model}} · read only"]]]]]]]]]],["div",{"style":"flex:1;min-height:0;overflow-y:auto"},[["div",{"style":"padding:24px 40px;display:flex;flex-direction:column;gap:16px;max-width:720px;margin:0 auto;width:100%;box-sizing:border-box"},[["div",{"style":"font-size:13px;color:var(--text2);line-height:1.45"},["The fixed values and assumptions behind every calculation for this airplane, taken from the weight and balance spreadsheet's Notes and Data Source tab and the manuals listed at the bottom."]],["sc-for",{"list":"{{ref}}","as":"sec","hint-placeholder-count":"3"},[["div",{"style":"display:flex;flex-direction:column;gap:6px"},[["div",{"style":"font-size:11px;letter-spacing:.12em;color:var(--text3);text-transform:uppercase"},["{{sec.title}}"]],["div",{"style":"display:flex;flex-direction:column;border:1px solid var(--border);border-radius:12px;background:var(--surface2);overflow:hidden"},[["sc-if",{"value":"{{sec.hasHead}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"display:flex;justify-content:space-between;gap:12px;padding:8px 12px;font-size:11px;color:var(--text3);border-bottom:1px solid var(--divider)"},[["span",{},["{{sec.headK}}"]],["span",{},["{{sec.headV}}"]]]]]],["sc-for",{"list":"{{sec.rows}}","as":"r","hint-placeholder-count":"4"},[["div",{"style":"display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 12px;border-top:1px solid var(--divider)"},[["span",{"style":"font-size:13px;color:var(--text2)"},["{{r.k}}"]],["span",{"style":"font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text);text-align:right"},["{{r.v}}"]]]]]]]],["sc-if",{"value":"{{sec.hasNote}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"font-size:12px;color:var(--text3);line-height:1.45"},["{{sec.note}}"]]]]]]]]]]]]]]]],["sc-if",{"value":"{{isChart}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"display:flex;align-items:center;gap:8px;padding:14px 16px 10px;border-bottom:1px solid var(--divider)"},[["button",{"onClick":"{{goWB}}","aria-label":"Back","style":"display:flex;align-items:center;gap:4px;height:44px;padding:0 12px 0 6px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--accent);flex-shrink:0"},[["svg",{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","aria-hidden":"true"},[["path",{"d":"M15 6l-6 6 6 6"},[]]]],"Back"]],["div",{"style":"display:flex;gap:6px;flex:1"},[["sc-if",{"value":"{{isCg}}","hint-placeholder-val":"{{true}}"},[["button",{"style":"flex:1;height:44px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:13px"},["Center of gravity"]],["button",{"onClick":"{{showMom}}","style":"flex:1;height:44px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px"},["Moment"]]]],["sc-if",{"value":"{{isMom}}","hint-placeholder-val":"{{false}}"},[["button",{"onClick":"{{showCg}}","style":"flex:1;height:44px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px"},["Center of gravity"]],["button",{"style":"flex:1;height:44px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:13px"},["Moment"]]]]]]]],["div",{"style":"flex:1;overflow-y:auto;padding:16px 40px 20px;display:flex;flex-direction:column;gap:10px;align-items:center"},[["sc-if",{"value":"{{chartWarn}}","hint-placeholder-val":"{{false}}"},[["div",{"role":"alert","style":"width:100%;max-width:{{bigChart.w}}px;box-sizing:border-box;padding:10px 12px;border-radius:12px;background:var(--red-bg);border:1px solid var(--red-border);display:flex;flex-direction:column;gap:4px"},[["sc-if",{"value":"{{wBad}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"font-size:14px;font-weight:700;color:var(--red)"},["{{wText}}"]],["div",{"style":"font-size:12px;color:var(--red-sub)"},["{{wDetail}}"]]]],["sc-if",{"value":"{{bOut}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"font-size:14px;font-weight:700;color:var(--red)"},["{{bText}}"]],["div",{"style":"font-size:12px;color:var(--red-sub)"},["{{bDetail}}"]]]],["sc-if",{"value":"{{bSeat}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"font-size:14px;font-weight:700;color:var(--amber)"},["{{bText}}"]],["div",{"style":"font-size:12px;color:var(--amber-sub)"},["{{bDetail}}"]]]]]]]],["div",{"style":"display:flex;align-items:center;gap:4px"},[["div",{"aria-hidden":"true","style":"writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;color:var(--text2);text-align:center;flex-shrink:0"},["Weight (pounds)"]],["div",{"onPointerDown":"{{gDown}}","onPointerMove":"{{gMove}}","onPointerUp":"{{gUp}}","onPointerCancel":"{{gUp}}","onWheel":"{{gWheel}}","onDoubleClick":"{{zoomReset}}","style":"position:relative;width:{{bigChart.w}}px;height:{{bigChart.h}}px;flex-shrink:0;background:var(--surface2);border-radius:12px;touch-action:none;cursor:grab;user-select:none"},[["svg",{"width":"{{bigChart.w}}","height":"{{bigChart.h}}","viewBox":"{{bigChart.viewBox}}","role":"img","aria-label":"Enlarged loading chart","style":"position:absolute;left:0;top:0"},[["svg",{"x":"{{bigChart.px}}","y":"{{bigChart.py}}","width":"{{bigChart.pw}}","height":"{{bigChart.ph}}","overflow":"hidden"},[["g",{"transform":"{{bigChart.plotShift}}"},[["path",{"d":"{{bigChart.grid}}","stroke-width":"1","fill":"none","style":"stroke:var(--grid)"},[]],["path",{"d":"{{bigChart.extra}}","fill-opacity":".06","stroke-width":"1.5","stroke-dasharray":"5 4","style":"fill:var(--accent);stroke:var(--accent)"},[]],["path",{"d":"{{bigChart.normal}}","fill-opacity":".08","stroke-width":"2","style":"fill:var(--accent);stroke:var(--envelope)"},[]],["path",{"d":"{{bigChart.band}}","fill-opacity":".18","stroke":"none","style":"fill:var(--amber)"},[]],["path",{"d":"{{bigChart.fwd}}","stroke-width":"1.2","stroke-dasharray":"3 3","fill":"none","style":"stroke:var(--amber)"},[]],["path",{"d":"{{bigChart.aft}}","stroke-width":"1.2","stroke-dasharray":"3 3","fill":"none","style":"stroke:var(--amber)"},[]],["path",{"d":"{{bigChart.mid}}","stroke-width":"2","fill":"none","style":"stroke:var(--mark)"},[]],["path",{"d":"{{bigChart.ok}}","stroke-width":"1","style":"fill:var(--green);stroke:var(--bg)"},[]],["path",{"d":"{{bigChart.bad}}","stroke-width":"1","style":"fill:var(--red-mark);stroke:var(--bg)"},[]],["path",{"d":"{{bigChart.ring}}","fill":"none","stroke-width":"2","style":"stroke:var(--mark)"},[]]]]]]]],["sc-for",{"list":"{{bigChart.labels}}","as":"pl","hint-placeholder-count":"2"},[["div",{"style":"position:absolute;left:{{pl.x}}px;top:{{pl.y}}px;font-size:10px;font-weight:600;color:var(--text);background:var(--label-bg);padding:0 3px;border-radius:3px;pointer-events:none"},["{{pl.text}}"]]]],["sc-for",{"list":"{{bigChart.xl}}","as":"l","hint-placeholder-count":"6"},[["div",{"style":"position:absolute;left:{{l.x}}px;top:{{bigChart.plotBottom}}px;width:28px;text-align:center;font-size:10px;color:var(--text3);font-family:'IBM Plex Mono',monospace"},["{{l.text}}"]]]],["sc-for",{"list":"{{bigChart.yl}}","as":"l","hint-placeholder-count":"6"},[["div",{"style":"position:absolute;left:0;top:{{l.y}}px;width:40px;text-align:right;font-size:10px;color:var(--text3);font-family:'IBM Plex Mono',monospace"},["{{l.text}}"]]]]]]]],["div",{"style":"text-align:center;font-size:12px;color:var(--text2)"},["{{bigChart.xTitle}}"]],["div",{"style":"display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--text3)"},[["span",{},["Pinch to zoom · drag to pan · double-tap to reset"]],["span",{"style":"font-family:'IBM Plex Mono',monospace"},["{{zoomLabel}}"]]]],["div",{"style":"font-size:12px;color:var(--text2);line-height:1.5"},["Dots: upper = takeoff, lower = zero fuel. Large dot = front seats middle; small dots = front seats full forward and full aft. Green within limits, red outside. White line = fuel burn path; shaded band = seat travel."]]]]]],["sc-if",{"value":"{{isWB}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid var(--divider)"},[["div",{"style":"display:flex;align-items:center;gap:10px"},[["button",{"onClick":"{{goTail}}","style":"display:flex;align-items:center;gap:4px;height:44px;padding:0 10px 0 6px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--accent)"},[["svg",{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","aria-hidden":"true"},[["path",{"d":"M15 6l-6 6 6 6"},[]]]],"Airplanes"]],["div",{"style":"display:flex;flex-direction:column"},[["span",{"style":"font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:16px"},["{{tail}}"]],["span",{"style":"font-size:11px;color:var(--text3)"},["{{model}}"]]]]]],["button",{"onClick":"{{goPeople}}","style":"height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--accent);font-size:14px;white-space:nowrap"},["People and Profiles"]]]],["div",{"style":"flex:1;overflow-y:auto;padding:20px 28px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;max-width:760px;margin:0 auto;width:100%;box-sizing:border-box"},[["div",{"style":"display:flex;flex-direction:column;gap:14px"},[["div",{"style":"display:flex;flex-direction:column;gap:10px"},[["div",{"style":"font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--text3)"},["FUEL"]],["div",{"style":"display:grid;grid-template-columns:minmax(0,1fr);gap:8px"},[["div",{"style":"display:flex;flex-direction:column;gap:4px"},[["label",{"for":"fuel-gal","style":"font-size:12px;line-height:16px;color:var(--text3)"},["Fuel gal (max {{fuelMax}})"]],["div",{"style":"display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px"},[["input",{"id":"fuel-gal","type":"number","inputmode":"decimal","value":"{{fuel}}","onChange":"{{onFuel}}","style":"font-family:'IBM Plex Mono',monospace;font-size:18px"},[]],["button",{"onClick":"{{fuelToMax}}","style":"height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-weight:600"},["Max {{fuelMax}}"]]]]]]]],["div",{"style":"font-size:12px;color:var(--text3)"},["{{fuelLbs}} lb · {{taxiNote}}"]],["sc-if",{"value":"{{hasBurn}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"padding:12px;border-radius:12px;background:var(--amber-bg);border:1px solid var(--amber-border);display:flex;flex-direction:column;gap:6px"},[["div",{"style":"font-size:11px;letter-spacing:.12em;color:var(--amber);font-family:'IBM Plex Mono',monospace"},["ABOVE MAXIMUM LANDING WEIGHT"]],["div",{"style":"display:flex;gap:18px;align-items:baseline;font-family:'IBM Plex Mono',monospace;color:var(--amber-ink)"},[["span",{},[["span",{"style":"font-size:30px;font-weight:600"},["{{burnHm}}"]],["span",{"style":"font-size:12px;color:var(--amber-sub)"},[" h:min"]]]],["span",{},[["span",{"style":"font-size:22px;font-weight:600"},["{{burnGal}}"]],["span",{"style":"font-size:12px;color:var(--amber-sub)"},[" gal to burn"]]]]]],["div",{"style":"font-size:12px;color:var(--amber-sub);line-height:1.4"},["{{burnText}}"]]]]]],["div",{"style":"font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--text3);margin-top:6px"},["OCCUPANTS"]],["sc-for",{"list":"{{seats}}","as":"s","hint-placeholder-count":"4"},[["div",{"style":"display:flex;flex-direction:column;gap:4px"},[["div",{"style":"font-size:12px;line-height:16px;color:var(--text3)"},["{{s.label}} · {{s.arm}}"]],["div",{"style":"display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center"},[["div",{"style":"position:relative;display:flex;min-width:0"},[["select",{"value":"{{s.who}}","onChange":"{{s.onWho}}","aria-label":"{{s.label}}"},[["sc-for",{"list":"{{s.options}}","as":"o","hint-placeholder-count":"3"},[["option",{"value":"{{o.name}}"},["{{o.label}}"]]]]]],["svg",{"width":"14","height":"14","viewBox":"0 0 24 24","fill":"none","stroke-width":"2.5","aria-hidden":"true","style":"stroke:var(--accent);position:absolute;right:12px;top:15px;pointer-events:none"},[["path",{"d":"M6 9l6 6 6-6"},[]]]]]],["sc-if",{"value":"{{s.custom}}","hint-placeholder-val":"{{true}}"},[["input",{"type":"number","inputmode":"decimal","value":"{{s.w}}","onChange":"{{s.onW}}","placeholder":"lb","aria-label":"Weight in pounds","style":"font-family:'IBM Plex Mono',monospace;text-align:right"},[]]]],["sc-if",{"value":"{{s.saved}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"height:44px;display:flex;align-items:center;justify-content:flex-end;font-family:'IBM Plex Mono',monospace;color:var(--text2)"},["{{s.shownWlb}}"]]]]]]]]]],["div",{"style":"font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--text3);margin-top:6px"},["BAGGAGE"]],["div",{"style":"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"},[["label",{"style":"display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:16px;color:var(--text3)"},[["span",{},["{{bagALabel}}"]],["input",{"type":"number","inputmode":"decimal","value":"{{bagA}}","onChange":"{{onBagA}}","placeholder":"lb","style":"font-size:16px;font-family:'IBM Plex Mono',monospace;text-align:right;color:var(--text)"},[]]]],["label",{"style":"display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:16px;color:var(--text3)"},[["span",{},["{{bagBLabel}}"]],["input",{"type":"number","inputmode":"decimal","value":"{{bagB}}","onChange":"{{onBagB}}","placeholder":"lb","style":"font-size:16px;font-family:'IBM Plex Mono',monospace;text-align:right;color:var(--text)"},[]]]]]]]],["div",{"style":"display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--surface2)"},[["div",{"style":"font-size:12px;line-height:16px;color:var(--text3)"},["Load profile — fills seats and baggage; edit anything after"]],["div",{"style":"display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center"},[["div",{"style":"position:relative;display:flex;min-width:0"},[["select",{"value":"{{profile}}","onChange":"{{onProfile}}","aria-label":"Load profile"},[["sc-for",{"list":"{{profileOptions}}","as":"o","hint-placeholder-count":"2"},[["option",{"value":"{{o.name}}"},["{{o.label}}"]]]]]],["svg",{"width":"14","height":"14","viewBox":"0 0 24 24","fill":"none","stroke-width":"2.5","aria-hidden":"true","style":"stroke:var(--accent);position:absolute;right:12px;top:15px;pointer-events:none"},[["path",{"d":"M6 9l6 6 6-6"},[]]]]]],["button",{"onClick":"{{goPeople}}","style":"height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--accent)"},["Manage"]]]],["sc-if",{"value":"{{profEdited}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--amber)"},[["span",{},["Edited from profile"]],["button",{"onClick":"{{updateProfile}}","style":"height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--amber-border);background:transparent;color:var(--amber)"},["Update profile"]]]]]]]]]],["div",{"style":"display:flex;flex-direction:column;gap:14px;order:-1"},[["div",{"style":"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"},[["sc-if",{"value":"{{wOk}}","hint-placeholder-val":"{{true}}"},[["div",{"style":"padding:12px;border-radius:12px;background:var(--green-bg);border:1px solid var(--green-border)"},[["div",{"style":"font-size:18px;font-weight:700;color:var(--green)"},["{{wText}}"]],["div",{"style":"font-size:12px;color:var(--green-sub);margin-top:4px"},["{{wDetail}}"]]]]]],["sc-if",{"value":"{{wBad}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"padding:12px;border-radius:12px;background:var(--red-bg);border:1px solid var(--red-border)"},[["div",{"style":"font-size:18px;font-weight:700;color:var(--red)"},["{{wText}}"]],["div",{"style":"font-size:12px;color:var(--red-sub);margin-top:4px"},["Tap the chart for details"]]]]]],["sc-if",{"value":"{{bIn}}","hint-placeholder-val":"{{true}}"},[["div",{"style":"padding:12px;border-radius:12px;background:var(--green-bg);border:1px solid var(--green-border)"},[["div",{"style":"font-size:18px;font-weight:700;color:var(--green)"},["{{bText}}"]]]]]],["sc-if",{"value":"{{bSeat}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"padding:12px;border-radius:12px;background:var(--amber-bg);border:1px solid var(--amber-border)"},[["div",{"style":"font-size:16px;font-weight:700;color:var(--amber)"},["{{bText}}"]],["div",{"style":"font-size:13px;font-weight:600;color:var(--amber-strong);margin-top:4px"},["{{seatShort}}"]],["div",{"style":"font-size:12px;color:var(--amber-sub);margin-top:4px"},["Tap center of gravity chart for details"]]]]]],["sc-if",{"value":"{{bOut}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"padding:12px;border-radius:12px;background:var(--red-bg);border:1px solid var(--red-border)"},[["div",{"style":"font-size:18px;font-weight:700;color:var(--red)"},["{{bText}}"]],["div",{"style":"font-size:12px;color:var(--red-sub);margin-top:4px"},["Tap the chart for details"]]]]]]]],["sc-if",{"value":"{{hasUtil}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"font-size:13px;padding:8px 12px;border-radius:8px;border:1px solid var(--border);color:var(--text2)"},[["span",{"style":"font-weight:600;color:var(--text)"},["{{utilText}}"]]," · {{utilDetail}}"]]]],["div",{"style":"display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-family:'IBM Plex Mono',monospace"},[["div",{"style":"padding:10px;background:var(--surface);border-radius:10px"},[["div",{"style":"font-size:11px;color:var(--text3)"},["RAMP"]],["div",{"style":"font-size:17px;font-weight:600"},["{{rampW}}"]],["div",{"style":"font-size:12px;color:var(--text2)"},["{{rampCg}} in"]]]],["div",{"style":"padding:10px;background:var(--surface);border-radius:10px"},[["div",{"style":"font-size:11px;color:var(--text3)"},["TAKEOFF"]],["div",{"style":"font-size:17px;font-weight:600"},["{{toW}}"]],["div",{"style":"font-size:12px;color:var(--text2)"},["{{toCg}} in"]]]],["div",{"style":"padding:10px;background:var(--surface);border-radius:10px"},[["div",{"style":"font-size:11px;color:var(--text3)"},["ZERO FUEL"]],["div",{"style":"font-size:17px;font-weight:600"},["{{zfW}}"]],["div",{"style":"font-size:12px;color:var(--text2)"},["{{zfCg}} in"]]]]]],["sc-if",{"value":"{{hasBurn}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"font-size:13px;color:var(--amber)"},["Minimum flight time before landing: {{burnHm}} — see Fuel"]]]],["div",{"style":"background:var(--surface2);border:1px solid var(--divider);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;flex-shrink:0"},[["div",{"style":"display:flex;gap:6px"},[["sc-if",{"value":"{{isCg}}","hint-placeholder-val":"{{true}}"},[["button",{"style":"flex:1;height:36px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:13px"},["Center of gravity"]],["button",{"onClick":"{{showMom}}","style":"flex:1;height:36px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px"},["Moment"]]]],["sc-if",{"value":"{{isMom}}","hint-placeholder-val":"{{false}}"},[["button",{"onClick":"{{showCg}}","style":"flex:1;height:36px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px"},["Center of gravity"]],["button",{"style":"flex:1;height:36px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:13px"},["Moment"]]]]]],["div",{"style":"display:flex;align-items:center;gap:4px"},[["div",{"aria-hidden":"true","style":"writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;color:var(--text2);text-align:center;flex-shrink:0"},["Weight (pounds)"]],["button",{"onClick":"{{openChart}}","aria-label":"Open chart full screen","style":"display:block;padding:0;border:0;background:transparent;cursor:zoom-in;text-align:left"},[["div",{"style":"position:relative;width:{{chart.w}}px;height:{{chart.h}}px;flex-shrink:0"},[["svg",{"width":"{{chart.w}}","height":"{{chart.h}}","viewBox":"{{chart.viewBox}}","role":"img","aria-label":"Loading chart","style":"position:absolute;left:0;top:0"},[["path",{"d":"{{chart.grid}}","stroke-width":"1","fill":"none","style":"stroke:var(--grid)"},[]],["path",{"d":"{{chart.extra}}","fill-opacity":".06","stroke-width":"1.5","stroke-dasharray":"5 4","style":"fill:var(--accent);stroke:var(--accent)"},[]],["path",{"d":"{{chart.normal}}","fill-opacity":".08","stroke-width":"2","style":"fill:var(--accent);stroke:var(--envelope)"},[]],["path",{"d":"{{chart.band}}","fill-opacity":".18","stroke":"none","style":"fill:var(--amber)"},[]],["path",{"d":"{{chart.fwd}}","stroke-width":"1.2","stroke-dasharray":"3 3","fill":"none","style":"stroke:var(--amber)"},[]],["path",{"d":"{{chart.aft}}","stroke-width":"1.2","stroke-dasharray":"3 3","fill":"none","style":"stroke:var(--amber)"},[]],["path",{"d":"{{chart.mid}}","stroke-width":"2","fill":"none","style":"stroke:var(--mark)"},[]],["path",{"d":"{{chart.ok}}","stroke-width":"1","style":"fill:var(--green);stroke:var(--bg)"},[]],["path",{"d":"{{chart.bad}}","stroke-width":"1","style":"fill:var(--red-mark);stroke:var(--bg)"},[]],["path",{"d":"{{chart.ring}}","fill":"none","stroke-width":"2","style":"stroke:var(--mark)"},[]]]],["sc-for",{"list":"{{chart.labels}}","as":"pl","hint-placeholder-count":"2"},[["div",{"style":"position:absolute;left:{{pl.x}}px;top:{{pl.y}}px;font-size:10px;font-weight:600;color:var(--text);background:var(--label-bg);padding:0 3px;border-radius:3px;pointer-events:none"},["{{pl.text}}"]]]],["sc-for",{"list":"{{chart.xl}}","as":"l","hint-placeholder-count":"6"},[["div",{"style":"position:absolute;left:{{l.x}}px;top:{{chart.plotBottom}}px;width:28px;text-align:center;font-size:10px;color:var(--text3);font-family:'IBM Plex Mono',monospace"},["{{l.text}}"]]]],["sc-for",{"list":"{{chart.yl}}","as":"l","hint-placeholder-count":"6"},[["div",{"style":"position:absolute;left:0;top:{{l.y}}px;width:40px;text-align:right;font-size:10px;color:var(--text3);font-family:'IBM Plex Mono',monospace"},["{{l.text}}"]]]]]]]]]],["div",{"style":"text-align:center;font-size:11px;color:var(--text2);margin-top:-4px"},["{{chart.xTitle}}"]],["div",{"style":"display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--text2)"},[["span",{},["Dots: takeoff (upper) and zero fuel (lower); large = seats middle"]],["span",{},["Band: front seats full forward to full aft"]],["span",{},["Dashed: {{chart.extraLabel}}"]],["span",{"style":"color:var(--accent)"},["Tap chart to enlarge and zoom"]]]]]]]],["div",{"style":"grid-column:1 / -1"},[["button",{"onClick":"{{goRef}}","style":"display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--accent);font-size:14px"},[["svg",{"width":"16","height":"16","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","aria-hidden":"true"},[["path",{"d":"M4 5h16M4 12h16M4 19h10"},[]]]],"Reference data and sources"]]]]]]]],["sc-if",{"value":"{{isCruise}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid var(--divider)"},[["div",{"style":"display:flex;align-items:center;gap:10px"},[["button",{"onClick":"{{goTail}}","style":"display:flex;align-items:center;gap:4px;height:44px;padding:0 10px 0 6px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--accent)"},[["svg",{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","aria-hidden":"true"},[["path",{"d":"M15 6l-6 6 6 6"},[]]]],"Airplanes"]],["div",{"style":"display:flex;flex-direction:column"},[["span",{"style":"font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:16px"},["{{tail}}"]],["span",{"style":"font-size:11px;color:var(--text3)"},["{{model}}"]]]]]],["div",{"style":"font-size:12px;color:var(--text3);font-family:'IBM Plex Mono',monospace"},["TAKEOFF {{toWeightShort}} LB"]]]],["div",{"style":"flex:1;overflow-y:auto;padding:20px 40px;display:flex;flex-direction:column;gap:14px;max-width:640px;margin:0 auto;width:100%;box-sizing:border-box"},[["sc-if",{"value":"{{crNo}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"padding:14px;border-radius:12px;border:1px solid var(--border);color:var(--text2);font-size:14px"},["{{cr.message}}"]]]],["sc-if",{"value":"{{crOk}}","hint-placeholder-val":"{{true}}"},[["div",{"style":"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px"},[["sc-if",{"value":"{{altPa}}","hint-placeholder-val":"{{true}}"},[["button",{"style":"min-height:44px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:13px"},["Pressure altitude"]],["button",{"onClick":"{{setAltInd}}","style":"min-height:44px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px"},["Indicated + altimeter"]]]],["sc-if",{"value":"{{altInd}}","hint-placeholder-val":"{{false}}"},[["button",{"onClick":"{{setAltPa}}","style":"min-height:44px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px"},["Pressure altitude"]],["button",{"style":"min-height:44px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:13px"},["Indicated + altimeter"]]]]]],["sc-if",{"value":"{{altPa}}","hint-placeholder-val":"{{true}}"},[["div",{"style":"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"},[["label",{"style":"display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)"},["Pressure altitude ft",["input",{"type":"number","inputmode":"numeric","value":"{{pa}}","onChange":"{{onPa}}","style":"font-family:'IBM Plex Mono',monospace;font-size:18px"},[]]]],["label",{"style":"display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)"},[["span",{},["Outside air temp {{unitLabel}}"]],["input",{"type":"number","value":"{{oat}}","onChange":"{{onOat}}","style":"font-family:'IBM Plex Mono',monospace;font-size:18px"},[]]]]]]]],["sc-if",{"value":"{{altInd}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"},[["label",{"style":"display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)"},[["span",{},["Indicated altitude ft"]],["input",{"type":"number","inputmode":"numeric","value":"{{ind}}","onChange":"{{onInd}}","style":"font-family:'IBM Plex Mono',monospace;font-size:18px"},[]]]],["label",{"style":"display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)"},[["span",{},["Altimeter setting inHg"]],["input",{"type":"number","inputmode":"decimal","step":"0.01","value":"{{altim}}","onChange":"{{onAltim}}","style":"font-family:'IBM Plex Mono',monospace;font-size:18px"},[]]]]]],["div",{"style":"font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text)"},["Pressure altitude {{paDerived}} ft"]],["div",{"style":"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"},[["label",{"style":"display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)"},[["span",{},["Outside air temp {{unitLabel}}"]],["input",{"type":"number","value":"{{oat}}","onChange":"{{onOat}}","style":"font-family:'IBM Plex Mono',monospace;font-size:18px"},[]]]]]]]],["div",{"style":"display:flex;gap:8px;align-items:center;justify-content:space-between"},[["div",{"style":"font-size:12px;color:var(--text2)"},["Standard {{cr.tStd}}°C · deviation {{cr.dev}}°C"]],["div",{"style":"display:flex;gap:4px"},[["sc-if",{"value":"{{unitC}}","hint-placeholder-val":"{{true}}"},[["button",{"style":"width:44px;height:36px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600"},["°C"]],["button",{"onClick":"{{setF}}","style":"width:44px;height:36px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2)"},["°F"]]]],["sc-if",{"value":"{{unitF}}","hint-placeholder-val":"{{false}}"},[["button",{"onClick":"{{setC}}","style":"width:44px;height:36px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2)"},["°C"]],["button",{"style":"width:44px;height:36px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600"},["°F"]]]]]]]],["div",{"style":"display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px"},[["sc-for",{"list":"{{powers}}","as":"p","hint-placeholder-count":"4"},[["sc-if",{"value":"{{p.sel}}","hint-placeholder-val":"{{false}}"},[["button",{"onClick":"{{p.pick}}","style":"height:44px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:700"},["{{p.label}}"]]]],["sc-if",{"value":"{{p.unsel}}","hint-placeholder-val":"{{true}}"},[["button",{"onClick":"{{p.pick}}","style":"height:44px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2)"},["{{p.label}}"]]]]]]]],["sc-if",{"value":"{{isCustomPower}}","hint-placeholder-val":"{{false}}"},[["label",{"style":"display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)"},["Custom power % (max 75)",["input",{"type":"number","inputmode":"decimal","value":"{{customPower}}","onChange":"{{onCustomPower}}"},[]]]]]],["sc-if",{"value":"{{cr182}}","hint-placeholder-val":"{{true}}"},[["div",{"style":"font-size:12px;color:var(--text3)"},["Rank combinations by"]],["div",{"style":"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px"},[["sc-if",{"value":"{{biasRpm}}","hint-placeholder-val":"{{true}}"},[["button",{"style":"min-height:44px;padding:4px 10px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:13px"},["Lowest engine speed (manual)"]],["button",{"onClick":"{{setBiasMp}}","style":"min-height:44px;padding:4px 10px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px"},["Lowest manifold pressure"]]]],["sc-if",{"value":"{{biasMp}}","hint-placeholder-val":"{{false}}"},[["button",{"onClick":"{{setBiasRpm}}","style":"min-height:44px;padding:4px 10px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px"},["Lowest engine speed (manual)"]],["button",{"style":"min-height:44px;padding:4px 10px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:13px"},["Lowest manifold pressure"]]]]]]]],["sc-if",{"value":"{{hasCrMsg}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"font-size:13px;color:var(--amber)"},["{{crMsg}}"]]]],["sc-if",{"value":"{{cr182}}","hint-placeholder-val":"{{true}}"},[["div",{"style":"display:flex;flex-direction:column;gap:8px"},[["sc-for",{"list":"{{cr.rows}}","as":"r","hint-placeholder-count":"3"},[["sc-if",{"value":"{{r.top}}","hint-placeholder-val":"{{true}}"},[["div",{"style":"padding:16px;border-radius:14px;background:var(--rec-bg);border:1px solid var(--accent);display:flex;flex-direction:column;gap:6px"},[["div",{"style":"font-size:11px;letter-spacing:.12em;color:var(--accent);font-family:'IBM Plex Mono',monospace"},["RECOMMENDED · {{cr.target}}% POWER"]],["div",{"style":"display:flex;gap:20px;align-items:baseline;font-family:'IBM Plex Mono',monospace"},[["span",{},[["span",{"style":"font-size:40px;font-weight:600"},["{{r.mp}}"]],["span",{"style":"font-size:13px;color:var(--text2)"},[" in"]]]],["span",{},[["span",{"style":"font-size:40px;font-weight:600"},["{{r.rpm}}"]],["span",{"style":"font-size:13px;color:var(--text2)"},[" rpm"]]]]]],["div",{"style":"font-size:13px;color:var(--text2)"},["{{r.tas}} mph true · {{r.gph}} gal/h · {{r.note}}"]]]]]],["sc-if",{"value":"{{r.top}}","hint-placeholder-val":"{{false}}"},[["div",{"style":"padding:12px 14px;border-radius:12px;background:var(--surface);display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace"},[["span",{"style":"font-size:18px"},["{{r.mp}} in · {{r.rpm}}"]],["span",{"style":"font-size:12px;color:var(--text3);text-align:right"},["{{r.gph}} gal/h · {{r.tas}} mph",["br",{},[]],"{{r.note}}"]]]]]]]]]],["div",{"style":"font-size:12px;color:var(--text3);line-height:1.5"},["Prop on top: increasing power — propeller first, then manifold pressure. Reducing — manifold pressure first, then propeller. Extended range mixture. {{cr.weightNote}}. Temperature correction derived (square root of absolute temperature ratio), not from the manual. Source: Trolltune Supplement Section VI."]]]],["sc-if",{"value":"{{cr172}}","hint-placeholder-val":"{{false}}"},[["sc-if",{"value":"{{cr.hasRec}}","hint-placeholder-val":"{{true}}"},[["div",{"style":"padding:16px;border-radius:14px;background:var(--rec-bg);border:1px solid var(--accent);display:flex;flex-direction:column;gap:6px"},[["div",{"style":"font-size:11px;letter-spacing:.12em;color:var(--accent);font-family:'IBM Plex Mono',monospace"},["RECOMMENDED · {{cr.target}}% POWER"]],["div",{"style":"display:flex;gap:20px;align-items:baseline;font-family:'IBM Plex Mono',monospace"},[["span",{},[["span",{"style":"font-size:40px;font-weight:600"},["{{cr.rec.rpm}}"]],["span",{"style":"font-size:13px;color:var(--text2)"},[" rpm"]]]]]],["div",{"style":"font-size:13px;color:var(--text2)"},["{{cr.rec.tas}} knots true · {{cr.rec.gph}} gal/h · recommended lean"]]]]]],["div",{"style":"font-size:12px;color:var(--text3)"},["Table settings at this altitude and temperature"]],["div",{"style":"display:flex;flex-direction:column;gap:8px"},[["sc-for",{"list":"{{cr.rows}}","as":"r","hint-placeholder-count":"4"},[["div",{"style":"padding:12px 14px;border-radius:12px;background:var(--surface);display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace"},[["span",{"style":"font-size:18px"},["{{r.rpm}} rpm"]],["span",{"style":"font-size:12px;color:var(--text3);text-align:right"},["{{r.pct}}% power",["br",{},[]],"{{r.gph}} gal/h · {{r.tas}} kt"]]]]]]]],["div",{"style":"font-size:12px;color:var(--text3);line-height:1.5"},["Fixed-pitch propeller: set power with the throttle to the engine speed shown. Recommended lean mixture. Values interpolated between the Owner's Manual altitudes and its three temperature columns (20°C below standard, standard, 20°C above). Tables are for 2,300 lb; no weight correction. Source: Owner's Manual Figure 5-7."]]]]]],["button",{"onClick":"{{goRef}}","style":"display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--accent);font-size:14px"},[["svg",{"width":"16","height":"16","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","aria-hidden":"true"},[["path",{"d":"M4 5h16M4 12h16M4 19h10"},[]]]],"Reference data and sources"]]]]]],["sc-if",{"value":"{{isWB}}","hint-placeholder-val":"{{false}}"},[["nav",{"style":"display:grid;grid-template-columns:repeat(2,280px);justify-content:center;border-top:1px solid var(--divider);background:var(--bg);padding-bottom:var(--safe-bottom)"},[["button",{"style":"height:60px;border:0;background:transparent;color:var(--accent);font-weight:600"},["Weight and Balance"]],["button",{"onClick":"{{goCruise}}","style":"height:60px;border:0;background:transparent;color:var(--text3)"},["Cruise Power"]]]]]],["sc-if",{"value":"{{isCruise}}","hint-placeholder-val":"{{false}}"},[["nav",{"style":"display:grid;grid-template-columns:repeat(2,280px);justify-content:center;border-top:1px solid var(--divider);background:var(--bg);padding-bottom:var(--safe-bottom)"},[["button",{"onClick":"{{goWB}}","style":"height:60px;border:0;background:transparent;color:var(--text3)"},["Weight and Balance"]],["button",{"style":"height:60px;border:0;background:transparent;color:var(--accent);font-weight:600"},["Cruise Power"]]]]]]]],
+  Component: (function () {
+
+var CW = 600, CH = 330, BCW = 740, BCH = 540;
+var TAILS = {
+  N5996J: { type: '182P', model: 'Cessna 182P', note: 'Trolltune gross weight increase', empty: 1930.3, emptyArm: 35.86,
+    oil: { w: 22, arm: -13.64 }, fuelMax: 74, fuelArm: 48.06, taxi: 1.5,
+    front: { fwd: 32, mid: 37, aft: 50 }, rear: 74,
+    bagA: { arm: 97, max: 120, label: 'Baggage A' }, bagB: { arm: 115, max: 80, label: 'Baggage B' }, bagCombined: null,
+    maxRamp: 3110, maxTO: 3100, maxLdg: 2950, cgX: [32, 49], momX: [55, 145], wY: [1800, 3200], cgStep: 1, cgLab: 2, momStep: 10, momLab: 20, wStep: 100, wLab: 200 },
+  N1538V: { type: '172M', model: 'Cessna 172M', note: 'Normal and utility category', empty: 1437.74, emptyArm: 39.5,
+    oil: null, fuelMax: 38, fuelArm: 47.8, taxi: 1.1,
+    front: { fwd: 34, mid: 37, aft: 46 }, rear: 73,
+    bagA: { arm: 95, max: 120, label: 'Baggage 1' }, bagB: { arm: 123, max: 50, label: 'Baggage 2' }, bagCombined: 120,
+    maxRamp: null, maxTO: 2300, maxLdg: 2300, cgX: [34, 48], momX: [45, 115], wY: [1500, 2400], cgStep: 1, cgLab: 2, momStep: 5, momLab: 10, wStep: 100, wLab: 100 },
+  N80847: { type: '172M', model: 'Cessna 172M', note: 'Normal and utility category', empty: 1440.19, emptyArm: 39.416,
+    oil: null, fuelMax: 38, fuelArm: 47.8, taxi: 1.1,
+    front: { fwd: 34, mid: 37, aft: 46 }, rear: 73,
+    bagA: { arm: 95, max: 120, label: 'Baggage 1' }, bagB: { arm: 123, max: 50, label: 'Baggage 2' }, bagCombined: 120,
+    maxRamp: null, maxTO: 2300, maxLdg: 2300, cgX: [34, 48], momX: [45, 115], wY: [1500, 2400], cgStep: 1, cgLab: 2, momStep: 5, momLab: 10, wStep: 100, wLab: 100 }
+};
+var TAIL_ORDER = ['N5996J', 'N1538V', 'N80847'];
+var ENV = {
+  '182P': { normal: [[33, 1800], [33, 2250], [39.5, 2950], [48.5, 2950], [48.5, 1800]], extra: [[39.5, 2950], [40.9, 3100], [46, 3100], [46, 2950]] },
+  '172M': { normal: [[35, 1500], [35, 1950], [38.5, 2300], [47.3, 2300], [47.3, 1500]], extra: [[35, 1500], [35, 1950], [35.5, 2000], [40.5, 2000], [40.5, 1500]] }
+};
+// Cessna 182P cruise — Trolltune supplement Section VI (3,100 lb), standard day: [manifold pressure, percent power, true airspeed mph, gallons per hour]
+var C182 = { alts: [2500, 5000, 7500, 10000, 15000], rpm: [2450, 2300, 2200], t: {
+  2500: { 2450: [[23,76,159,14.2],[22,72,155,13.4],[21,68,152,12.7],[20,63,147,12.0]], 2300: [[23,71,155,13.1],[22,67,150,12.2],[21,62,145,11.5],[20,59,141,11.0]], 2200: [[23,67,150,12.1],[22,63,146,11.4],[21,59,141,10.8],[20,55,137,10.2]] },
+  5000: { 2450: [[23,78,164,14.5],[22,73,161,13.6],[21,70,156,13.0],[20,65,151,12.2]], 2300: [[23,73,159,13.4],[22,69,155,12.6],[21,64,150,11.9],[20,60,146,11.2]], 2200: [[23,68,155,12.4],[22,64,150,11.7],[21,60,146,11.0],[20,57,142,10.5]] },
+  7500: { 2450: [[21,71,161,13.1],[20,67,156,12.4],[19,62,152,11.7],[18,58,146,11.0]], 2300: [[21,66,155,12.2],[20,62,151,11.6],[19,58,146,11.0],[18,54,140,10.5]], 2200: [[21,62,152,11.4],[20,58,147,10.7],[19,54,142,10.2],[18,51,135,9.7]] },
+  10000: { 2450: [[19,63,156,11.9],[18,60,151,11.2],[17,55,144,10.6],[16,51,137,10.0]], 2300: [[19,60,151,11.1],[18,56,144,10.5],[17,51,137,9.8],[16,47,128,9.2]], 2200: [[19,56,145,10.4],[18,52,139,9.8],[17,49,132,9.3],[16,45,123,8.7]] },
+  15000: { 2450: [[16,54,145,10.4],[15,50,136,9.8],[14,46,126,9.2]], 2300: [[16,50,136,9.6],[15,47,129,9.1],[14,42,116,8.5]], 2200: [[16,47,131,9.1],[15,44,120,8.6]] } } };
+
+function num(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
+function f1(v) { return (Math.round(v * 10) / 10).toFixed(1); }
+function fd(v) { return v < 0.1 ? v.toFixed(2) : f1(v); }
+function f0(v) { return String(Math.round(v)); }
+function fmtW(v) { return Math.round(v).toLocaleString('en-US'); }
+
+function fwdLimit(type, W) {
+  if (type === '182P') return W <= 2250 ? 33 : 33 + (W - 2250) * 7.9 / 850;
+  return W <= 1950 ? 35 : 35 + (W - 1950) * 3.5 / 350;
+}
+function aftLimit(type, W) {
+  if (type === '182P') return W <= 2950 ? 48.5 : 46;
+  return 47.3;
+}
+function utilityOk(W, cg) {
+  var fwd = W <= 1950 ? 35 : 35 + (W - 1950) * 0.01;
+  return W <= 2000 && cg >= fwd - 1e-9 && cg <= 40.5 + 1e-9;
+}
+
+function buildLoad(t, st, roster) {
+  function personW(seat) {
+    if (seat.who === 'Custom') return num(seat.w);
+    for (var i = 0; i < roster.length; i++) if (roster[i].name === seat.who) return num(roster[i].w);
+    return 0;
+  }
+  var front = personW(st.seats.pilot) + personW(st.seats.pax);
+  var rear = personW(st.seats.rear1) + personW(st.seats.rear2);
+  return { pilot: personW(st.seats.pilot), pax: personW(st.seats.pax), rear1: personW(st.seats.rear1), rear2: personW(st.seats.rear2),
+    front: front, rear: rear, bagA: num(st.bagA), bagB: num(st.bagB), fuel: num(st.fuel), flight: num(st.flight) };
+}
+function stateAt(t, L, pos, fuelGal) {
+  var w = t.empty, m = t.empty * t.emptyArm;
+  if (t.oil) { w += t.oil.w; m += t.oil.w * t.oil.arm; }
+  w += L.front; m += L.front * t.front[pos];
+  w += L.rear; m += L.rear * t.rear;
+  w += L.bagA; m += L.bagA * t.bagA.arm;
+  w += L.bagB; m += L.bagB * t.bagB.arm;
+  var fw = Math.max(0, fuelGal) * 6; w += fw; m += fw * t.fuelArm;
+  return { w: w, m: m, cg: m / w };
+}
+
+function compute(t, st, roster) {
+  var L = buildLoad(t, st, roster);
+  var toFuel = Math.max(0, L.fuel - t.taxi), ldgFuel = Math.max(0, toFuel - L.flight);
+  var phases = [
+    { key: 'to', label: 'Takeoff', gal: toFuel },
+    { key: 'zf', label: 'Zero fuel', gal: 0 }];
+  var mid = {};
+  phases.forEach(function (p) { mid[p.key] = stateAt(t, L, 'mid', p.gal); });
+  var ramp = stateAt(t, L, 'mid', L.fuel);
+
+  var wIssues = [];
+  if (t.maxRamp && ramp.w > t.maxRamp) wIssues.push('Ramp ' + fmtW(ramp.w) + ' lb — ' + fmtW(ramp.w - t.maxRamp) + ' over ' + fmtW(t.maxRamp));
+  if (mid.to.w > t.maxTO) wIssues.push('Takeoff ' + fmtW(mid.to.w) + ' lb — ' + fmtW(mid.to.w - t.maxTO) + ' over ' + fmtW(t.maxTO));
+  if (mid.zf.w > t.maxLdg) wIssues.push('Zero fuel ' + fmtW(mid.zf.w) + ' lb — ' + fmtW(mid.zf.w - t.maxLdg) + ' over ' + fmtW(t.maxLdg) + ' landing limit');
+  if (L.bagA > t.bagA.max) wIssues.push(t.bagA.label + ' ' + L.bagA + ' lb — limit ' + t.bagA.max);
+  if (L.bagB > t.bagB.max) wIssues.push(t.bagB.label + ' ' + L.bagB + ' lb — limit ' + t.bagB.max);
+  if (t.bagCombined && L.bagA + L.bagB > t.bagCombined) wIssues.push('Baggage combined ' + (L.bagA + L.bagB) + ' lb — limit ' + t.bagCombined);
+  if (L.fuel > t.fuelMax) wIssues.push('Fuel ' + L.fuel + ' gal — ' + t.fuelMax + ' usable');
+
+  var positions = [{ key: 'fwd', label: 'full forward' }, { key: 'mid', label: 'middle' }, { key: 'aft', label: 'full aft' }];
+  var posOk = {}, firstFail = {}, pts = { ok: [], bad: [] }, paths = {};
+  positions.forEach(function (ps) {
+    var ok = true;
+    phases.forEach(function (p) {
+      var s = stateAt(t, L, ps.key, p.gal);
+      var Wc = Math.min(s.w, t.type === '182P' ? (p.key === 'to' ? 3100 : 2950) : 2300);
+      var fl = fwdLimit(t.type, Wc), al = aftLimit(t.type, p.key === 'to' ? Wc : Math.min(Wc, t.type === '182P' ? 2950 : 2300));
+      var good = s.cg >= fl - 1e-9 && s.cg <= al + 1e-9;
+      var wGood = s.w <= (p.key === 'to' ? t.maxTO : t.maxLdg);
+      if (!good && !firstFail[ps.key]) {
+        var lim_ = s.cg < fl ? fl : al, side_ = s.cg < fl ? 'forward' : 'aft';
+        firstFail[ps.key] = p.label + ' at ' + fmtW(s.w) + ' lb: center of gravity ' + f1(s.cg) + ' in vs ' + side_ + ' limit ' + f1(lim_) + ' in (' + fd(Math.abs(s.cg - lim_)) + ' in ' + side_ + ' of limit); moment ' + f1(s.m / 1000) + ' vs ' + side_ + ' limit ' + f1(lim_ * s.w / 1000) + ' (' + fd(Math.abs(s.m - lim_ * s.w) / 1000) + ' over)';
+      }
+      if (!good) ok = false;
+      (good && wGood ? pts.ok : pts.bad).push({ w: s.w, cg: s.cg, m: s.m / 1000, pos: ps.key, phase: p.key, fl: fl, al: al, good: good && wGood, label: p.label + ' · seats ' + ps.label });
+    });
+    posOk[ps.key] = ok;
+    var path = [];
+    for (var i = 0; i <= 12; i++) { var g = toFuel * (1 - i / 12); var s2 = stateAt(t, L, ps.key, g); path.push({ w: s2.w, cg: s2.cg, m: s2.m / 1000 }); }
+    paths[ps.key] = path;
+  });
+
+  var bState, bText, bDetail, R_seatLimit = null, seatShort = '';
+  if (posOk.fwd && posOk.mid && posOk.aft) { bState = 'ok'; bText = 'In balance'; bDetail = ''; }
+  else if (posOk.mid) {
+    bState = 'seat'; bText = 'Seat position limited';
+    var allowed = positions.filter(function (p) { return posOk[p.key]; }).map(function (p) { return p.label; }).join(' to ');
+    var bad = positions.filter(function (p) { return !posOk[p.key]; })[0];
+    // solve for the seat arm range that keeps every phase inside the envelope
+    var aMin = t.front.fwd, aMax = t.front.aft;
+    if (L.front > 0) phases.forEach(function (p) {
+      var s = stateAt(t, L, 'mid', p.gal), M0 = s.m - L.front * t.front.mid;
+      var Wc = Math.min(s.w, t.type === '182P' ? (p.key === 'to' ? 3100 : 2950) : 2300);
+      var fl = fwdLimit(t.type, Wc), al = aftLimit(t.type, p.key === 'to' ? Wc : Math.min(Wc, t.type === '182P' ? 2950 : 2300));
+      aMin = Math.max(aMin, (fl * s.w - M0) / L.front);
+      aMax = Math.min(aMax, (al * s.w - M0) / L.front);
+    });
+    var lim = [];
+    if (aMin > t.front.fwd + 0.05) lim.push('no further forward than ' + (Math.ceil(aMin * 10) / 10).toFixed(1) + ' in');
+    if (aMax < t.front.aft - 0.05) lim.push('no further aft than ' + (Math.floor(aMax * 10) / 10).toFixed(1) + ' in');
+    bText = 'Seat position limited';
+    bDetail = 'Front seat arm ' + lim.join(' and ') + ' (seat travel ' + t.front.fwd + ' to ' + t.front.aft + ' in). With seats ' + bad.label + ': ' + firstFail[bad.key] + '.';
+    R_seatLimit = { min: aMin, max: aMax };
+    var fwdLim = aMin > t.front.fwd + 0.05, aftLim = aMax < t.front.aft - 0.05;
+    var sMin = (Math.ceil(aMin * 10) / 10).toFixed(1) + ' in', sMax = (Math.floor(aMax * 10) / 10).toFixed(1) + ' in';
+    var fwdLine = 'Seats must be ' + f1(Math.ceil(aMin * 10) / 10 - t.front.fwd) + ' in aft of full forward (' + sMin + ')';
+    var aftLine = 'Seats must be ' + f1(t.front.aft - Math.floor(aMax * 10) / 10) + ' in forward of full aft (' + sMax + ')';
+    seatShort = fwdLim && aftLim ? fwdLine + '. ' + aftLine : fwdLim ? fwdLine : aftLine;
+  } else { bState = 'out'; bText = 'Out of balance'; bDetail = firstFail.mid; }
+
+  var wOk = wIssues.length === 0;
+  var util = null;
+  if (t.type === '172M') {
+    var uOk = L.rear === 0 && L.bagA === 0 && L.bagB === 0;
+    ['fwd', 'mid', 'aft'].forEach(function (k) { phases.forEach(function (p) { var s = stateAt(t, L, k, p.gal); if (!utilityOk(s.w, s.cg)) uOk = false; }); });
+    util = { ok: uOk, text: uOk ? 'Utility category OK' : 'Not utility category', detail: uOk ? 'Spins and utility maneuvers permitted with this loading' : (L.rear > 0 || L.bagA > 0 || L.bagB > 0 ? 'Rear seat and baggage must be empty' : 'Outside utility envelope') };
+  }
+
+  var rows = [
+    { label: 'Empty weight', w: t.empty, arm: t.emptyArm }];
+  if (t.oil) rows.push({ label: 'Engine oil', w: t.oil.w, arm: t.oil.arm });
+  rows.push({ label: 'Pilot', w: L.pilot, arm: t.front.mid }, { label: 'Front passenger', w: L.pax, arm: t.front.mid },
+    { label: 'Rear passenger 1', w: L.rear1, arm: t.rear }, { label: 'Rear passenger 2', w: L.rear2, arm: t.rear },
+    { label: t.bagA.label, w: L.bagA, arm: t.bagA.arm }, { label: t.bagB.label, w: L.bagB, arm: t.bagB.arm },
+    { label: 'Fuel ' + L.fuel + ' gal', w: L.fuel * 6, arm: t.fuelArm }, { label: 'Start and taxi ' + t.taxi + ' gal', w: -t.taxi * 6, arm: t.fuelArm });
+  rows = rows.map(function (r) { return { label: r.label, w: fmtW(r.w), arm: f1(r.arm), mom: f1(r.w * r.arm / 1000) }; });
+
+  var burn = null;
+  if (t.maxTO > t.maxLdg && mid.to.w > t.maxLdg) {
+    var gal = (mid.to.w - t.maxLdg) / 6, hrs = gal / 13, mins = Math.ceil(hrs * 60);
+    var hm = Math.floor(mins / 60) + ':' + String(mins % 60).padStart(2, '0');
+    burn = { gal: f1(gal), hm: hm, over: fmtW(mid.to.w - t.maxLdg),
+      text: 'Takeoff weight is ' + fmtW(mid.to.w - t.maxLdg) + ' lb above the ' + fmtW(t.maxLdg) + ' lb landing limit. Burn ' + f1(gal) + ' gal — at least ' + hm + ' of flight at 13 gal/h before a normal landing.',
+      short: f1(gal) + ' gal burn · ' + hm + ' minimum flight' };
+  }
+  return { L: L, mid: mid, ramp: ramp, wOk: wOk, wText: wOk ? 'Weight OK' : 'Overweight', wDetail: wOk ? fmtW(t.maxTO - mid.to.w) + ' lb below maximum takeoff' : wIssues.join(' · '), wIssues: wIssues,
+    bState: bState, bOk: bState !== 'out', bText: bText, bDetail: bDetail, seatShort: seatShort, util: util, pts: pts, paths: paths, rows: rows, burn: burn, toFuel: toFuel, ldgFuel: ldgFuel };
+}
+
+function niceStep(range, c) { for (var i = 0; i < c.length; i++) if (range / c[i] <= 7) return c[i]; return c[c.length - 1]; }
+function chartFor(t, R, mode, CW, CH, win, sel) {
+  var L = 44, Rr = 10, T = 10, B = 30;
+  var x0 = mode === 'cg' ? t.cgX[0] : t.momX[0], x1 = mode === 'cg' ? t.cgX[1] : t.momX[1];
+  var y0 = t.wY[0], y1 = t.wY[1];
+  if (win) { x0 = win.x0; x1 = win.x1; y0 = win.y0; y1 = win.y1; }
+  function X(v) { return L + (v - x0) / (x1 - x0) * (CW - L - Rr); }
+  function Y(w) { return T + (1 - (w - y0) / (y1 - y0)) * (CH - T - B); }
+  function xv(cg, w) { return mode === 'cg' ? cg : cg * w / 1000; }
+  function poly(pts) {
+    var d = '';
+    for (var i = 0; i < pts.length; i++) {
+      var a = pts[i], b = pts[(i + 1) % pts.length];
+      for (var k = 0; k < 8; k++) { var u = k / 8, cg = a[0] + (b[0] - a[0]) * u, w = a[1] + (b[1] - a[1]) * u;
+        d += (i === 0 && k === 0 ? 'M' : 'L') + X(xv(cg, w)).toFixed(1) + ' ' + Y(w).toFixed(1) + ' '; }
+    }
+    return d + 'Z';
+  }
+  var grid = '', xl = [], yl = [];
+  var step = mode === 'cg' ? t.cgStep : t.momStep, lab = mode === 'cg' ? t.cgLab : t.momLab, wStep = t.wStep, wLab = t.wLab;
+  if (win) { step = lab = niceStep(x1 - x0, mode === 'cg' ? [0.25, 0.5, 1, 2, 5] : [1, 2, 5, 10, 20, 50]); wStep = wLab = niceStep(y1 - y0, [25, 50, 100, 200, 500]); }
+  for (var v = Math.ceil(x0 / step) * step; v <= x1 + 1e-9; v += step) {
+    grid += 'M' + X(v).toFixed(1) + ' ' + T + ' L' + X(v).toFixed(1) + ' ' + (CH - B) + ' ';
+    if (Math.abs(v / lab - Math.round(v / lab)) < 1e-6) xl.push({ x: X(v) - 14, text: String(Math.round(v * 100) / 100) });
+  }
+  for (var w = Math.ceil(y0 / wStep) * wStep; w <= y1 + 1e-9; w += wStep) {
+    grid += 'M' + L + ' ' + Y(w).toFixed(1) + ' L' + (CW - Rr) + ' ' + Y(w).toFixed(1) + ' ';
+    if (Math.abs(w / wLab - Math.round(w / wLab)) < 1e-6) yl.push({ y: Y(w) - 7, text: fmtW(w) });
+  }
+  function line(path) { return path.map(function (p, i) { return (i ? 'L' : 'M') + X(mode === 'cg' ? p.cg : p.m).toFixed(1) + ' ' + Y(p.w).toFixed(1); }).join(' '); }
+  function dots(list) { return list.map(function (p) { var cx = X(mode === 'cg' ? p.cg : p.m), cy = Y(p.w), r = p.pos === 'mid' ? 4.5 : 3;
+    return 'M' + (cx - r).toFixed(1) + ' ' + cy.toFixed(1) + ' a' + r + ' ' + r + ' 0 1 0 ' + (2 * r) + ' 0 a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0'; }).join(' '); }
+  var band = R.paths.fwd.map(function (p) { return p; }).concat(R.paths.aft.slice().reverse());
+  var bandD = band.map(function (p, i) { return (i ? 'L' : 'M') + X(mode === 'cg' ? p.cg : p.m).toFixed(1) + ' ' + Y(p.w).toFixed(1); }).join(' ') + ' Z';
+  var env = ENV[t.type];
+  var ring = '';
+  if (sel) { var all = R.pts.ok.concat(R.pts.bad); for (var q = 0; q < all.length; q++) if (all[q].phase + '-' + all[q].pos === sel) { var sx = X(mode === 'cg' ? all[q].cg : all[q].m), sy = Y(all[q].w);
+    ring = 'M' + (sx - 9).toFixed(1) + ' ' + sy.toFixed(1) + ' a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0'; } }
+  var ptLabels = R.pts.ok.concat(R.pts.bad).filter(function (p) { return p.pos === 'mid'; }).map(function (p) {
+    var lx = X(mode === 'cg' ? p.cg : p.m) + 8, ly = Y(p.w) - 7;
+    return { x: lx.toFixed(1), y: ly.toFixed(1), text: p.phase === 'to' ? 'Takeoff' : 'Zero fuel', show: lx > L && lx < CW - 20 && ly > T && ly < CH - B }; }).filter(function (l) { return l.show; });
+  return { labels: ptLabels, w: CW, h: CH, viewBox: '0 0 ' + CW + ' ' + CH, px: L, py: T, pw: CW - L - Rr, ph: CH - T - B, plotShift: 'translate(' + (-L) + ' ' + (-T) + ')', ring: ring, grid: grid, normal: poly(env.normal), extra: poly(env.extra),
+    extraLabel: t.type === '182P' ? 'Takeoff only' : 'Utility', band: bandD,
+    fwd: line(R.paths.fwd), mid: line(R.paths.mid), aft: line(R.paths.aft), ok: dots(R.pts.ok), bad: dots(R.pts.bad),
+    xl: xl, yl: yl, xTitle: mode === 'cg' ? 'Center of gravity (inches aft of datum)' : 'Moment / 1,000 (pound-inches)', yTitle: 'Weight (pounds)',
+    plotBottom: CH - B + 4 };
+}
+
+
+// Cessna 172M cruise — 1976 Owner's Manual Figure 5-7, 2,300 lb, recommended lean mixture.
+// Each row: [rpm, [percent power, knots true, gal/h] at 20°C below standard, at standard, at 20°C above standard]
+var C172 = { alts: [2000, 4000, 6000, 8000, 10000, 12000], t: {
+  2000: [[2550,[80,114,8.8],[75,113,8.2],[71,113,7.8]],[2500,[76,111,8.3],[71,111,7.8],[67,111,7.5]],[2400,[68,107,7.5],[64,107,7.2],[61,106,6.9]],[2300,[61,102,6.9],[58,101,6.7],[55,99,6.5]],[2200,[55,96,6.4],[52,95,6.2],[49,93,6.1]]],
+  4000: [[2600,[80,116,8.8],[75,116,8.3],[71,116,7.8]],[2500,[72,111,7.9],[68,111,7.5],[64,110,7.2]],[2400,[65,107,7.3],[61,106,6.9],[58,104,6.7]],[2300,[58,101,6.7],[55,100,6.5],[53,98,6.3]],[2200,[52,95,6.3],[49,93,6.1],[47,92,5.9]]],
+  6000: [[2650,[80,118,8.8],[75,118,8.2],[71,118,7.8]],[2600,[76,116,8.3],[71,116,7.9],[68,115,7.5]],[2500,[69,111,7.6],[65,110,7.2],[62,109,7.0]],[2400,[62,106,7.0],[59,104,6.7],[56,103,6.5]],[2300,[56,100,6.5],[53,98,6.3],[50,97,6.1]],[2200,[50,94,6.1],[47,92,5.9],[45,91,5.8]]],
+  8000: [[2700,[80,120,8.8],[75,120,8.3],[71,120,7.8]],[2600,[72,116,8.0],[68,115,7.5],[65,114,7.3]],[2500,[65,111,7.3],[62,109,7.0],[59,108,6.8]],[2400,[59,105,6.8],[56,103,6.6],[53,101,6.3]],[2300,[54,99,6.4],[51,97,6.2],[48,96,6.0]],[2200,[48,93,6.0],[45,91,5.8],[43,90,5.7]]],
+  10000: [[2700,[76,120,8.4],[72,120,7.9],[68,119,7.6]],[2600,[69,115,7.6],[65,114,7.3],[62,112,7.0]],[2500,[63,110,7.1],[59,108,6.8],[56,106,6.6]],[2400,[57,104,6.6],[54,102,6.4],[51,100,6.2]],[2300,[51,97,6.2],[48,96,6.0],[46,95,5.8]],[2200,[46,92,5.8],[43,90,5.7],[41,89,5.5]]],
+  12000: [[2650,[69,117,7.6],[65,116,7.3],[62,114,7.0]],[2600,[66,114,7.4],[62,113,7.0],[59,111,6.8]],[2500,[60,108,6.8],[57,106,6.6],[54,105,6.4]],[2400,[54,102,6.4],[51,100,6.2],[49,99,6.0]],[2300,[49,96,6.0],[46,95,5.9],[43,94,5.7]],[2200,[44,91,5.7],[41,89,5.5],[38,88,5.3]]] } };
+
+function cruise172(st) {
+  var pa = num(st.pa), oatIn = num(st.oat), oatC = st.unit === 'F' ? (oatIn - 32) * 5 / 9 : oatIn;
+  var tStd = 15 - 1.98 * pa / 1000, dev = oatC - tStd;
+  var target = st.power === 'custom' ? Math.min(75, num(st.customPower)) : num(st.power);
+  var out = { available: true, is172: true, pa: fmtW(pa), tStd: f0(tStd), dev: (dev >= 0 ? '+' : '') + f0(dev), oatC: f0(oatC), target: f0(target),
+    rows: [], message: '', hasRec: false, rec: { rpm: '', tas: '', gph: '' } };
+  if (pa < 2000 || pa > 12000) { out.message = 'Pressure altitude ' + fmtW(pa) + ' ft is outside the table (2,000 to 12,000 ft). No extrapolation.'; return out; }
+  if (dev < -20 || dev > 20) { out.message = 'Temperature is ' + f0(Math.abs(dev)) + '°C ' + (dev < 0 ? 'below' : 'above') + ' standard; the table covers 20°C either side. No extrapolation.'; return out; }
+  var a = 0; while (a < C172.alts.length - 2 && pa > C172.alts[a + 1]) a++;
+  var A0 = C172.alts[a], A1 = C172.alts[a + 1], fr = (pa - A0) / (A1 - A0);
+  // rows of one altitude block at the current temperature: [rpm, power, knots, gal/h]
+  function block(alt) {
+    var c0 = dev < 0 ? 0 : 1, u = dev < 0 ? (dev + 20) / 20 : dev / 20;
+    return C172.t[alt].map(function (r) { var p = r[1 + c0], q = r[2 + c0];
+      return [r[0], p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, p[2] + (q[2] - p[2]) * u]; });
+  }
+  var B0 = block(A0), B1 = block(A1);
+  function solve(B) {
+    if (target > B[0][1] + 1e-9) return { status: 'full', max: B[0][1] };
+    if (target < B[B.length - 1][1] - 1e-9) return { status: 'below' };
+    for (var i = 0; i < B.length - 1; i++) { var hi = B[i], lo = B[i + 1];
+      if (target <= hi[1] + 1e-9 && target >= lo[1] - 1e-9) { var w = hi[1] === lo[1] ? 0 : (hi[1] - target) / (hi[1] - lo[1]);
+        return { status: 'ok', rpm: hi[0] + (lo[0] - hi[0]) * w, tas: hi[2] + (lo[2] - hi[2]) * w, gph: hi[3] + (lo[3] - hi[3]) * w }; } }
+  }
+  var s0 = solve(B0), s1 = solve(B1);
+  if (s0.status === 'ok' && s1.status === 'ok') {
+    out.hasRec = true;
+    out.rec = { rpm: String(Math.round((s0.rpm + (s1.rpm - s0.rpm) * fr) / 10) * 10), tas: f0(s0.tas + (s1.tas - s0.tas) * fr), gph: f1(s0.gph + (s1.gph - s0.gph) * fr) };
+  } else if (s0.status === 'full' || s1.status === 'full') {
+    var maxP = B0[0][1] + (B1[0][1] - B0[0][1]) * fr;
+    out.message = f0(target) + '% is not available at this altitude and temperature — about ' + f0(Math.min(maxP, B0[0][1], B1[0][1])) + '% is the most the table lists.';
+  } else out.message = f0(target) + '% is below the lowest table setting (2200 rpm) here.';
+  B0.forEach(function (r) {
+    var m = B1.filter(function (x) { return x[0] === r[0]; })[0]; if (!m) return;
+    out.rows.push({ rpm: String(r[0]), pct: f0(r[1] + (m[1] - r[1]) * fr), tas: f0(r[2] + (m[2] - r[2]) * fr), gph: f1(r[3] + (m[3] - r[3]) * fr) });
+  });
+  return out;
+}
+
+function cruiseFor(t, st, toWeight) {
+  if (t.type !== '182P') return cruise172(st);
+  var pa = num(st.pa), oatIn = num(st.oat), oatC = st.unit === 'F' ? (oatIn - 32) * 5 / 9 : oatIn;
+  var tStd = 15 - 1.98 * pa / 1000, dev = oatC - tStd;
+  var target = st.power === 'custom' ? Math.min(75, num(st.customPower)) : num(st.power);
+  var out = { available: true, pa: fmtW(pa), tStd: f0(tStd), dev: (dev >= 0 ? '+' : '') + f0(dev), oatC: f0(oatC), target: f0(target), rows: [], message: '' };
+  if (pa < 2500 || pa > 15000) { out.message = 'Pressure altitude ' + fmtW(pa) + ' ft is outside the table (2,500 to 15,000 ft). No extrapolation.'; return out; }
+  var need = target * Math.sqrt((oatC + 273.15) / (tStd + 273.15));
+  var a = 0; while (a < C182.alts.length - 2 && pa > C182.alts[a + 1]) a++;
+  var A0 = C182.alts[a], A1 = C182.alts[a + 1], fr = (pa - A0) / (A1 - A0);
+  function atSheet(alt, rpm) {
+    var rows = C182.t[alt][rpm];
+    if (need > rows[0][1] + 1e-9) return { status: 'full' };
+    if (need < rows[rows.length - 1][1] - 1e-9) return { status: 'below' };
+    for (var i = 0; i < rows.length - 1; i++) {
+      var hi = rows[i], lo = rows[i + 1];
+      if (need <= hi[1] + 1e-9 && need >= lo[1] - 1e-9) { var u = hi[1] === lo[1] ? 0 : (hi[1] - need) / (hi[1] - lo[1]);
+        return { status: 'ok', mp: hi[0] + (lo[0] - hi[0]) * u, tas: hi[2] + (lo[2] - hi[2]) * u, gph: hi[3] + (lo[3] - hi[3]) * u }; }
+    }
+    return { status: 'ok', mp: rows[0][0], tas: rows[0][2], gph: rows[0][3] };
+  }
+  C182.rpm.forEach(function (rpm) {
+    var s0 = atSheet(A0, rpm), s1 = atSheet(A1, rpm);
+    if (s0.status !== 'ok' || s1.status !== 'ok') {
+      var why = (s0.status === 'full' || s1.status === 'full') ? 'Not available — full throttle' : 'Below table — lower power than listed';
+      out.rows.push({ rpm: String(rpm), mp: '—', tas: '—', gph: '—', ok: false, note: why, top: false, mpN: 99 }); return;
+    }
+    var mp = s0.mp + (s1.mp - s0.mp) * fr;
+    out.rows.push({ rpm: String(rpm), mp: f1(mp), tas: f0(s0.tas + (s1.tas - s0.tas) * fr), gph: f1(s0.gph + (s1.gph - s0.gph) * fr), ok: true,
+      note: mp > num(rpm) / 100 ? 'Oversquare' : 'Square or under', top: false, mpN: mp, rpmN: rpm });
+  });
+  var valid = out.rows.filter(function (r) { return r.ok; });
+  valid.sort(function (p, q) { return st.bias === 'mp' ? p.mpN - q.mpN : p.rpmN - q.rpmN; });
+  if (valid.length) valid[0].top = true;
+  out.rows = valid.concat(out.rows.filter(function (r) { return !r.ok; }));
+  if (!valid.length) out.message = 'No combination reaches ' + f0(target) + '% at this altitude and temperature.';
+  out.best = valid[0] || null;
+  out.weightNote = 'True airspeed from the 3,100 lb table, standard day — weight interpolation in build';
+  return out;
+}
+
+function refData(t, tail) {
+  var is182 = t.type === '182P';
+  function R(k, v) { return { k: k, v: v }; }
+  function S(title, rows, note, head) { return { title: title, rows: rows, note: note || '', hasNote: !!note, hasHead: !!head, headK: head ? head[0] : '', headV: head ? head[1] : '' }; }
+  function m(w, arm) { return (w * arm / 1000).toFixed(2); }
+  function env(poly) {
+    var seen = {}, rows = [];
+    poly.forEach(function (p) { var key = p[0] + '/' + p[1]; if (seen[key]) return; seen[key] = 1;
+      rows.push(R(fmtW(p[1]) + ' lb', p[0].toFixed(1) + ' in · ' + (p[0] * p[1] / 1000).toFixed(1))); });
+    return rows;
+  }
+  var E = ENV[t.type], out = [];
+  out.push(S('Airplane', [
+    R('Tail number', tail), R('Model', t.model), R('Configuration', t.note),
+    R('Licensed basic empty weight', t.empty.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' lb'), R('Empty weight arm', t.emptyArm + ' in'),
+    R('Empty weight moment / 1,000', m(t.empty, t.emptyArm))],
+    is182 ? 'Licensed empty weight as presently equipped, including unusable fuel. Engine oil is added as its own line below.'
+          : 'Basic empty weight: standard empty weight (unusable fuel, full operating fluids and full engine oil) plus optional equipment.'));
+  var fuel = [
+    R('Total fuel capacity', (is182 ? 80 : 42) + ' gal'), R('Usable fuel', t.fuelMax + ' gal'),
+    R('Fuel arm', t.fuelArm + ' in'), R('Fuel weight', '6 lb per gal'),
+    R('Start, taxi and takeoff allowance', t.taxi + ' gal · ' + f1(t.taxi * 6) + ' lb')];
+  if (t.oil) fuel.push(R('Engine oil, 12 quarts', t.oil.w + ' lb at ' + t.oil.arm + ' in'));
+  else fuel.push(R('Engine oil', 'In basic empty weight'));
+  if (is182) fuel.push(R('Burn rate for landing weight time', '13.0 gal/h'));
+  out.push(S('Fuel and oil', fuel,
+    is182 ? 'Takeoff fuel = loaded fuel less the taxi allowance. Oil arm from the Owner\'s Manual (moment −0.3 per 1,000); the spreadsheet rounds it to −13 in.'
+          : 'Takeoff fuel = loaded fuel less the taxi allowance.'));
+  var st = [
+    R('Front seats, full forward', t.front.fwd + ' in'),
+    R('Front seats, middle (average occupant)', t.front.mid + ' in'),
+    R('Front seats, full aft', t.front.aft + ' in'),
+    R('Rear passengers arm', t.rear + ' in'),
+    R(t.bagA.label + (is182 ? '' : ' (station 82 to 108)'), t.bagA.arm + ' in · max ' + t.bagA.max + ' lb'),
+    R(t.bagB.label + (is182 ? '' : ' (station 108 to 142)'), t.bagB.arm + ' in · max ' + t.bagB.max + ' lb')];
+  if (t.bagCombined) st.push(R('Baggage areas combined', 'max ' + t.bagCombined + ' lb'));
+  out.push(S('Stations and seat position limits', st, 'Pilot and front passenger are checked together at full forward, middle and full aft. Balance shows in limits only when all three pass; if only some pass, the app shows the furthest-aft (or furthest-forward) seat arm allowed.' + (is182 ? '' : ' Baggage area 1 can also carry a passenger on the child\'s seat.')));
+  var lim = [];
+  if (t.maxRamp) lim.push(R('Maximum ramp weight', fmtW(t.maxRamp) + ' lb'));
+  lim.push(R('Maximum takeoff weight', fmtW(t.maxTO) + ' lb'), R('Maximum landing weight', fmtW(t.maxLdg) + ' lb'));
+  if (!is182) lim.push(R('Utility category maximum', '2,000 lb'));
+  out.push(S('Weight limits', lim, is182 ? 'Takeoff and landing limits from the Trolltune gross weight increase supplement.' : ''));
+  out.push(S(is182 ? 'Center of gravity envelope, up to 2,950 lb' : 'Center of gravity envelope, normal category', env(E.normal),
+    is182 ? '' : 'The spreadsheet limit table reads 38.25 in at 2,300 lb and 47.15 in aft; the app uses the Owner\'s Manual values shown.',
+    ['Weight', 'Center of gravity · moment / 1,000']));
+  out.push(S(is182 ? 'Center of gravity envelope, 2,950 to 3,100 lb' : 'Center of gravity envelope, utility category', env(E.extra),
+    is182 ? 'Above 2,950 lb the forward limit runs from 39.5 to 40.9 in and the aft limit is 46.0 in. Landing above 2,950 lb is not permitted.' : '',
+    ['Weight', 'Center of gravity · moment / 1,000']));
+  out.push(S('Cruise power assumptions', is182 ? [
+    R('Table', 'Supplement Section VI, 3,100 lb'), R('Engine speeds', '2450 · 2300 · 2200 rpm'),
+    R('Pressure altitudes', '2,500 to 15,000 ft'), R('Default ranking', 'Lowest engine speed'),
+    R('Pressure altitude', 'Indicated + (29.92 − setting) × 1,000'), R('Mixture', 'Extended range')] : [
+    R('Table', 'Owner\'s Manual Figure 5-7, 2,300 lb'), R('Engine speeds', '2200 to 2700 rpm'), R('Pressure altitudes', '2,000 to 12,000 ft'),
+    R('Temperature columns', 'Standard and 20°C either side'), R('Pressure altitude', 'Indicated + (29.92 − setting) × 1,000'), R('Mixture', 'Recommended lean')],
+    is182 ? 'Temperature correction is derived (square root of absolute temperature ratio), not taken from a manual table. Rows above full throttle are flagged.' : 'Engine speed is interpolated between altitudes and temperature columns to reach the target power. No weight correction; outside the table nothing is computed.'));
+  out.push(S('Sources', is182 ? [
+    R('Weight and balance spreadsheet', 'C182P_WB.xlsx'), R('Owner\'s Manual', 'Cessna 182P, 1975'),
+    R('Supplement', 'Trolltune gross weight increase')] : [
+    R('Weight and balance spreadsheet', 'C172M_WB.xlsx'), R('Owner\'s Manual', 'Cessna 172M, 1976')]));
+  return out;
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { screen: 'tail', tail: 'N5996J', chart: 'cg',
+      roster: [{ name: 'Rami', w: '170' }, { name: 'Evan', w: '170' }],
+      seats: { pilot: { who: 'Rami', w: '' }, pax: { who: 'Custom', w: '110' }, rear1: { who: 'Custom', w: '140' }, rear2: { who: 'Custom', w: '155' } },
+      profiles: [{ name: 'Rami + Evan + bag', seats: { pilot: { who: 'Rami', w: '' }, pax: { who: 'Evan', w: '' }, rear1: { who: 'Custom', w: '25' }, rear2: { who: 'Custom', w: '0' } }, bagA: '0', bagB: '0' }],
+      profile: '', newProfile: '',
+      bagA: '0', bagB: '0', fuel: '74', flight: '30', appearance: 'auto',
+      altMode: 'pa', ind: '6500', altim: '29.92',
+      pa: '6500', oat: '5', unit: 'C', power: '65', customPower: '70', bias: 'rpm', newName: '', newW: '',
+      sync: { on: false, status: '', msg: '' }, syncUrl: '', syncPass: '' };
+  }
+  renderVals() {
+    var self = this, st = this.state, t = TAILS[st.tail];
+    function set(k) { return function (e) { var o = {}; o[k] = e.target.value; self.setState(o); }; }
+    function go(s) { return function () { self.setState({ screen: s }); }; }
+    var R = compute(t, st, st.roster);
+    var names = st.roster.map(function (r) { return { name: r.name, label: r.name + ' — ' + r.w + ' lb' }; }).concat([{ name: 'Custom', label: 'Custom' }]);
+    var seatDefs = [['pilot', 'Pilot', t.front.mid], ['pax', 'Front passenger', t.front.mid], ['rear1', 'Rear passenger 1', t.rear], ['rear2', 'Rear passenger 2', t.rear]];
+    var seats = seatDefs.map(function (d) {
+      var s = st.seats[d[0]];
+      function upd(field) { return function (e) { var seatsN = Object.assign({}, st.seats); seatsN[d[0]] = Object.assign({}, s); seatsN[d[0]][field] = e.target.value; self.setState({ seats: seatsN }); }; }
+      var w = R.L[d[0]];
+      return { key: d[0], label: d[1], arm: d[0] === 'pilot' || d[0] === 'pax' ? t.front.fwd + ' to ' + t.front.aft + ' in' : t.rear + ' in', who: s.who, custom: s.who === 'Custom', saved: s.who !== 'Custom', w: s.w,
+        shownW: fmtW(w), shownWlb: fmtW(w) + ' lb', options: names, onWho: upd('who'), onW: upd('w') };
+    });
+    var tails = TAIL_ORDER.map(function (k) { var x = TAILS[k];
+      return { key: k, model: x.model, note: x.note, sel: k === st.tail, isN1538V: k === 'N1538V', isN5996J: k === 'N5996J', isN80847: k === 'N80847', pick: function () { self.setState({ tail: k, screen: 'wb', fuel: String(x.fuelMax), flight: x.type === '182P' ? '30' : '15' }); } }; });
+    var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+    var roster = st.roster.map(function (r, i) {
+      var dd = r.d ? new Date(r.d + 'T12:00:00') : null, ok = dd && isFinite(dd.getTime());
+      var age = ok ? (Date.now() - dd.getTime()) / 864e5 : 0, stale = ok && age > 90;
+      var dated = ok ? 'updated ' + MONTHS[dd.getMonth()] + ' ' + dd.getDate() + (dd.getFullYear() !== new Date().getFullYear() ? ', ' + dd.getFullYear() : '') : '';
+      return { name: r.name, w: r.w, dated: dated, fresh: !!dated && !stale, stale: stale,
+      onW: function (e) { var n = st.roster.slice(); n[i] = { name: r.name, w: e.target.value, d: today() }; self.setState({ roster: n }); },
+      del: function () { var n = st.roster.filter(function (_, j) { return j !== i; }); var seatsN = {}; Object.keys(st.seats).forEach(function (k) { seatsN[k] = st.seats[k].who === r.name ? { who: 'Custom', w: '0' } : st.seats[k]; }); self.setState({ roster: n, seats: seatsN }); } }; });
+    var mode = st.chart, fullX = mode === 'cg' ? t.cgX : t.momX, fullY = t.wY;
+    var zAll = st.zoom || {}, z = zAll[mode] || null;
+    var cur = z || { cx: (fullX[0] + fullX[1]) / 2, cy: (fullY[0] + fullY[1]) / 2, sx: fullX[1] - fullX[0], sy: fullY[1] - fullY[0] };
+    var win = z ? { x0: z.cx - z.sx / 2, x1: z.cx + z.sx / 2, y0: z.cy - z.sy / 2, y1: z.cy + z.sy / 2 } : null;
+    function setZoom(v) {
+      if (v) { var fw = fullX[1] - fullX[0], fh = fullY[1] - fullY[0];
+        v = { sx: Math.min(v.sx, fw), sy: Math.min(v.sy, fh), cx: v.cx, cy: v.cy };
+        if (v.sx >= fw - 1e-9 && v.sy >= fh - 1e-9) v = null;
+        else { v.cx = Math.min(Math.max(v.cx, fullX[0] + v.sx / 2), fullX[1] - v.sx / 2); v.cy = Math.min(Math.max(v.cy, fullY[0] + v.sy / 2), fullY[1] - v.sy / 2); } }
+      var o = Object.assign({}, zAll); o[mode] = v; self.setState({ zoom: o }); }
+    function ux(p) { return mode === 'cg' ? p.cg : p.m; }
+    var focus = { x: mode === 'cg' ? R.mid.to.cg : R.mid.to.m / 1000, y: R.mid.to.w };
+    var pathPts = R.paths.fwd.concat(R.paths.aft);
+    var bx0 = Math.min.apply(null, pathPts.map(ux)), bx1 = Math.max.apply(null, pathPts.map(ux));
+    var by0 = Math.min.apply(null, pathPts.map(function (p) { return p.w; })), by1 = Math.max.apply(null, pathPts.map(function (p) { return p.w; }));
+    function pan(dx, dy) { return function () { setZoom({ cx: cur.cx + dx * cur.sx * 0.25, cy: cur.cy + dy * cur.sy * 0.25, sx: cur.sx, sy: cur.sy }); }; }
+    var allPts = R.pts.ok.concat(R.pts.bad);
+    var phOrder = { to: 0, zf: 1 }, posOrder = { fwd: 0, mid: 1, aft: 2 };
+    allPts.sort(function (p, q) { return (phOrder[p.phase] - phOrder[q.phase]) || (posOrder[p.pos] - posOrder[q.pos]); });
+    var points = allPts.map(function (p) { var key = p.phase + '-' + p.pos;
+      return { key: key, label: p.label, w: fmtW(p.w), cg: f1(p.cg), m: f1(p.m), good: p.good, badP: !p.good, sel: st.sel === key, unsel: st.sel !== key,
+        margin: 'Forward margin ' + f1(p.cg - p.fl) + ' in · aft margin ' + f1(p.al - p.cg) + ' in',
+        pick: function () { self.setState({ sel: st.sel === key ? null : key }); } }; });
+    var selPoint = points.filter(function (p) { return p.sel; })[0] || null;
+    function clone(o) { return JSON.parse(JSON.stringify(o)); }
+    var curProf = st.profiles.filter(function (p) { return p.name === st.profile; })[0] || null;
+    var profEdited = !!curProf && (JSON.stringify(curProf.seats) !== JSON.stringify(st.seats) || curProf.bagA !== st.bagA || curProf.bagB !== st.bagB);
+    var profileOptions = [{ name: '', label: 'No profile' }].concat(st.profiles.map(function (p) { return { name: p.name, label: p.name }; }));
+    function rosterW(n) { var r = st.roster.filter(function (x) { return x.name === n; })[0]; return r ? num(r.w) : 0; }
+    var profileList = st.profiles.map(function (p, i) { return { name: p.name,
+      lines: [['pilot', 'Pilot'], ['pax', 'Front passenger'], ['rear1', 'Rear seat 1'], ['rear2', 'Rear seat 2']].map(function (d) {
+          var x = p.seats[d[0]], w = x.who === 'Custom' ? num(x.w) : rosterW(x.who);
+          if (x.who === 'Custom' && !w) return null;
+          return { seat: d[1], who: (x.who === 'Custom' ? 'Custom' : x.who) + ' · ' + fmtW(w) + ' lb' }; }).filter(Boolean)
+        .concat(num(p.bagA) ? [{ seat: t.bagA.label, who: fmtW(num(p.bagA)) + ' lb' }] : [])
+        .concat(num(p.bagB) ? [{ seat: t.bagB.label, who: fmtW(num(p.bagB)) + ' lb' }] : []),
+      del: function () { self.setState({ profiles: st.profiles.filter(function (_, j) { return j !== i; }), profile: st.profile === p.name ? '' : st.profile }); } }; });
+    var paEff = st.altMode === 'ind' ? num(st.ind) + (29.92 - num(st.altim)) * 1000 : num(st.pa);
+    var cr = cruiseFor(t, Object.assign({}, st, { pa: String(paEff) }), R.mid.to.w);
+    // a new altitude fills the temperature field with the standard (ISA) temperature for it; editable after
+    function isaOat(pa) { var c = 15 - 1.98 * pa / 1000; return String(Math.round(st.unit === 'F' ? c * 9 / 5 + 32 : c)); }
+    function altSet(key) { return function (e) { var v = e.target.value, o = {}; o[key] = v;
+      var n = parseFloat(v); if (isFinite(n)) {
+        var p = key === 'pa' ? n : key === 'ind' ? n + (29.92 - num(st.altim)) * 1000 : num(st.ind) + (29.92 - n) * 1000;
+        o.oat = isaOat(p); }
+      self.setState(o); }; }
+    var powers = ['75', '65', '55', 'custom'].map(function (p) { return { key: p, label: p === 'custom' ? 'Custom' : p + '%', sel: st.power === p, unsel: st.power !== p, pick: function () { self.setState({ power: p }); } }; });
+    return {
+      isChart: st.screen === 'chart', chartWarn: !R.wOk || R.bState !== 'ok', openChart: go('chart'),
+      bigChart: chartFor(t, R, st.chart, BCW, BCH, win, null), zoomed: !!z, zoomLabel: z ? Math.round((fullX[1] - fullX[0]) / cur.sx * 10) / 10 + '×' : '1×',
+      zoomIn: function () { setZoom({ cx: z ? cur.cx : focus.x, cy: z ? cur.cy : focus.y, sx: cur.sx * 0.6, sy: cur.sy * 0.6 }); },
+      zoomOut: function () { if (cur.sx / 0.6 >= fullX[1] - fullX[0] - 1e-9) setZoom(null); else setZoom({ cx: cur.cx, cy: cur.cy, sx: cur.sx / 0.6, sy: cur.sy / 0.6 }); },
+      zoomFit: function () { setZoom({ cx: (bx0 + bx1) / 2, cy: (by0 + by1) / 2, sx: Math.max((bx1 - bx0) * 2, mode === 'cg' ? 4 : 25), sy: Math.max((by1 - by0) * 1.6, 500) }); },
+      zoomReset: function () { setZoom(null); },
+      panL: pan(-1, 0), panR: pan(1, 0), panU: pan(0, 1), panD: pan(0, -1),
+      gDown: function (e) { var g = self._g || (self._g = { p: {} }); g.p[e.pointerId] = { x: e.clientX, y: e.clientY };
+        try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+        g.start = { cur: Object.assign({}, cur), p: JSON.parse(JSON.stringify(g.p)), rect: e.currentTarget.getBoundingClientRect() }; },
+      gMove: function (e) { var g = self._g; if (!g || !g.p[e.pointerId] || !g.start) return;
+        g.p[e.pointerId] = { x: e.clientX, y: e.clientY };
+        var S = g.start, k = S.rect.width / BCW, pw = BCW - 54, ph = BCH - 40, ids = Object.keys(g.p);
+        if (ids.length === 1) { var id = ids[0], p0 = S.p[id]; if (!p0) return;
+          setZoom({ cx: S.cur.cx - (e.clientX - p0.x) / k / pw * S.cur.sx, cy: S.cur.cy + (e.clientY - p0.y) / k / ph * S.cur.sy, sx: S.cur.sx, sy: S.cur.sy }); return; }
+        var a = g.p[ids[0]], b = g.p[ids[1]], a0 = S.p[ids[0]], b0 = S.p[ids[1]]; if (!a0 || !b0) return;
+        var d0 = Math.hypot(a0.x - b0.x, a0.y - b0.y), d1 = Math.hypot(a.x - b.x, a.y - b.y); if (d0 < 10) return;
+        var r = d1 / d0, sx = S.cur.sx / r, sy = S.cur.sy / r;
+        var m0x = ((a0.x + b0.x) / 2 - S.rect.left) / k, m0y = ((a0.y + b0.y) / 2 - S.rect.top) / k;
+        var m1x = ((a.x + b.x) / 2 - S.rect.left) / k, m1y = ((a.y + b.y) / 2 - S.rect.top) / k;
+        var dx = S.cur.cx - S.cur.sx / 2 + (m0x - 44) / pw * S.cur.sx, dy = S.cur.cy + S.cur.sy / 2 - (m0y - 10) / ph * S.cur.sy;
+        setZoom({ cx: dx - (m1x - 44) / pw * sx + sx / 2, cy: dy + (m1y - 10) / ph * sy - sy / 2, sx: sx, sy: sy }); },
+      gUp: function (e) { var g = self._g; if (!g) return; delete g.p[e.pointerId];
+        g.start = Object.keys(g.p).length ? { cur: Object.assign({}, cur), p: JSON.parse(JSON.stringify(g.p)), rect: e.currentTarget.getBoundingClientRect() } : null; },
+      gWheel: function (e) { var rect = e.currentTarget.getBoundingClientRect(), k = rect.width / BCW, pw = BCW - 54, ph = BCH - 40;
+        var mx = (e.clientX - rect.left) / k, my = (e.clientY - rect.top) / k, f = e.deltaY > 0 ? 1.15 : 1 / 1.15;
+        var dx = cur.cx - cur.sx / 2 + (mx - 44) / pw * cur.sx, dy = cur.cy + cur.sy / 2 - (my - 10) / ph * cur.sy, sx = cur.sx * f, sy = cur.sy * f;
+        setZoom({ cx: dx - (mx - 44) / pw * sx + sx / 2, cy: dy + (my - 10) / ph * sy - sy / 2, sx: sx, sy: sy }); },
+      points: points, hasSel: !!selPoint, selPoint: selPoint || { label: '', w: '', cg: '', m: '', margin: '' }, selGood: !!(selPoint && selPoint.good), selBad: !!(selPoint && !selPoint.good),
+      profile: st.profile, profileOptions: profileOptions, profEdited: profEdited, profileList: profileList, hasProfiles: profileList.length > 0,
+      onProfile: function (e) { var p = st.profiles.filter(function (x) { return x.name === e.target.value; })[0];
+        if (p) self.setState({ profile: p.name, seats: clone(p.seats), bagA: p.bagA, bagB: p.bagB }); else self.setState({ profile: '' }); },
+      newProfile: st.newProfile, onNewProfile: set('newProfile'),
+      saveProfile: function () { var n = st.newProfile.trim(); if (!n) return; var others = st.profiles.filter(function (p) { return p.name !== n; });
+        self.setState({ profiles: others.concat([{ name: n, seats: clone(st.seats), bagA: st.bagA, bagB: st.bagB }]), profile: n, newProfile: '' }); },
+      updateProfile: function () { var n = st.profile; self.setState({ profiles: st.profiles.map(function (p) { return p.name === n ? { name: n, seats: clone(st.seats), bagA: st.bagA, bagB: st.bagB } : p; }) }); },
+      altPa: st.altMode === 'pa', altInd: st.altMode === 'ind', setAltPa: function () { self.setState({ altMode: 'pa', pa: String(Math.round(paEff)) }); },
+      setAltInd: function () { self.setState({ altMode: 'ind' }); }, ind: st.ind, onInd: altSet('ind'), altim: st.altim, onAltim: altSet('altim'), paDerived: fmtW(paEff),
+      isTail: st.screen === 'tail',
+      themeClass: st.appearance === 'light' ? 'thm-light' : st.appearance === 'dark' ? 'thm-dark' : '',
+      appearanceOptions: [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(function (o) { var on = (st.appearance || 'auto') === o[0];
+        return { label: o[1], sel: on, unsel: !on, pick: function () { self.setState({ appearance: o[0] }); } }; }), isWB: st.screen === 'wb', isCruise: st.screen === 'cruise', isPeople: st.screen === 'people', isRef: st.screen === 'ref', ref: refData(t, st.tail),
+      goRef: function () { self.setState({ screen: 'ref', refFrom: st.screen }); }, refBack: go(st.refFrom || 'wb'),
+      goTail: go('tail'), goWB: go('wb'), goCruise: go('cruise'), goPeople: function () { self.setState({ screen: 'people', peopleFrom: st.screen }); }, peopleBack: go(st.peopleFrom || 'wb'),
+      tails: tails, tail: st.tail, model: t.model, tailNote: t.note, is182: t.type === '182P', is172: t.type === '172M',
+      seats: seats, bagA: st.bagA, bagB: st.bagB, onBagA: set('bagA'), onBagB: set('bagB'), bagALabel: t.bagA.label + ' (max ' + t.bagA.max + ')', bagBLabel: t.bagB.label + ' (max ' + t.bagB.max + ')',
+      fuel: st.fuel, onFuel: set('fuel'), fuelToMax: function () { self.setState({ fuel: String(t.fuelMax) }); }, fuelMax: t.fuelMax, flight: st.flight, onFlight: set('flight'), fuelLbs: fmtW(num(st.fuel) * 6), taxiNote: 'Less ' + t.taxi + ' gal start and taxi',
+      R: R, wOk: R.wOk, wBad: !R.wOk, bIn: R.bState === 'ok', bSeat: R.bState === 'seat', bOut: R.bState === 'out', util: R.util, hasUtil: !!R.util, utilOk: R.util && R.util.ok, utilBad: R.util && !R.util.ok,
+      toW: fmtW(R.mid.to.w), toCg: f1(R.mid.to.cg), toM: f1(R.mid.to.m / 1000), rampCg: f1(R.ramp.cg), zfW: fmtW(R.mid.zf.w), zfCg: f1(R.mid.zf.cg), rampW: fmtW(R.ramp.w),
+      hasBurn: !!R.burn, burnText: R.burn ? R.burn.text : '', burnHm: R.burn ? R.burn.hm : '', burnGal: R.burn ? R.burn.gal : '', burnOver: R.burn ? R.burn.over : '',
+      isCg: st.chart === 'cg', isMom: st.chart === 'moment', showCg: function () { self.setState({ chart: 'cg' }); }, showMom: function () { self.setState({ chart: 'moment' }); },
+      chart: chartFor(t, R, st.chart, CW, CH, null, null), chartCg: chartFor(t, R, 'cg', CW, CH), chartMom: chartFor(t, R, 'moment', CW, CH),
+      roster: roster, newName: st.newName, newW: st.newW, onNewName: set('newName'), onNewW: set('newW'),
+      addPerson: function () { if (!st.newName.trim()) return; self.setState({ roster: st.roster.concat([{ name: st.newName.trim(), w: st.newW || '0', d: today() }]), newName: '', newW: '' }); },
+      // shared list: the hosted app supplies window.CessnaSync; on the design canvas the buttons only simulate it
+      sync: { on: !!(st.sync && st.sync.on), off: !(st.sync && st.sync.on), status: (st.sync && st.sync.status) || '', msg: (st.sync && st.sync.msg) || '', hasMsg: !!(st.sync && st.sync.msg) },
+      syncUrl: st.syncUrl, onSyncUrl: set('syncUrl'), syncPass: st.syncPass, onSyncPass: set('syncPass'),
+      syncConnect: function () { if (window.CessnaSync) window.CessnaSync.connect(st.syncUrl.trim(), st.syncPass); else self.setState({ sync: { on: true, status: 'Synced just now. Changes here are saved to the sheet; edits made in the sheet appear when the app opens.', msg: '' }, syncPass: '' }); },
+      syncNow: function () { if (window.CessnaSync) window.CessnaSync.syncNow(); else self.setState({ sync: Object.assign({}, st.sync, { status: 'Synced just now. Changes here are saved to the sheet; edits made in the sheet appear when the app opens.' }) }); },
+      syncDisconnect: function () { if (window.CessnaSync) window.CessnaSync.disconnect(); else self.setState({ sync: { on: false, status: '', msg: '' } }); },
+      cr: cr, crOk: cr.available, crNo: !cr.available, cr182: !cr.is172, cr172: !!cr.is172, crMsg: cr.message, hasCrMsg: !!cr.message,
+      pa: st.pa, oat: st.oat, onPa: altSet('pa'), onOat: set('oat'), unitLabel: st.unit === 'F' ? '°F' : '°C', unitC: st.unit === 'C', unitF: st.unit === 'F', setC: function () { if (st.unit === 'C') return; var v = parseFloat(st.oat); self.setState({ unit: 'C', oat: isFinite(v) ? String(Math.round((v - 32) * 5 / 9)) : st.oat }); },
+      setF: function () { if (st.unit === 'F') return; var v = parseFloat(st.oat); self.setState({ unit: 'F', oat: isFinite(v) ? String(Math.round(v * 9 / 5 + 32)) : st.oat }); },
+      powers: powers, isCustomPower: st.power === 'custom', customPower: st.customPower, onCustomPower: set('customPower'),
+      biasRpm: st.bias === 'rpm', biasMp: st.bias === 'mp', setBiasRpm: function () { self.setState({ bias: 'rpm' }); }, setBiasMp: function () { self.setState({ bias: 'mp' }); },
+      toWeightShort: fmtW(R.mid.to.w), wText: R.wText, wDetail: R.wDetail, bText: R.bText, bDetail: R.bDetail, seatShort: R.seatShort, hasBDetail: !!R.bDetail,
+      utilText: R.util ? R.util.text : '', utilDetail: R.util ? R.util.detail : '', rows: R.rows,
+      ldgFuel: f1(R.ldgFuel), toFuel: f1(R.toFuel),
+      others: cr.available ? cr.rows.filter(function (r) { return !r.top; }) : []
+    };
+  }
+}
+
+
+return Component;
+})()
+};
