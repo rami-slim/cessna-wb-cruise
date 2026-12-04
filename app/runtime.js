@@ -2,7 +2,7 @@
 // Template syntax: {{path}} lookups, <sc-if value>, <sc-for list as>, and onX event attributes.
 (function () {
   'use strict';
-  var h = preact.h, render = preact.render;
+  var h = preact.h, render = preact.render, Fragment = preact.Fragment;
   var STORE_KEY = 'cessna-wb-cruise.state.v2';
   var WIDE_MIN = 1024, WIDE_DESIGN = 1180, PHONE_MAX = 480;
   var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g, WHOLE = /^\{\{\s*([^}]+?)\s*\}\}$/;
@@ -29,16 +29,25 @@
   function build(node, scope, out) {
     if (typeof node === 'string') { out.push(textOf(node, scope)); return; }
     var tag = node[0], attrs = node[1], kids = node[2], i;
+    // Conditional and repeated blocks always occupy one slot (a fragment, or null when hidden),
+    // so showing or hiding a block never shifts its neighbours. Without this, a field could be
+    // rebuilt while you type in it, which closes the keyboard on iPhone and iPad.
     if (tag === 'sc-if') {
-      if (lookup(WHOLE.exec(attrs.value)[1], scope)) for (i = 0; i < kids.length; i++) build(kids[i], scope, out);
+      if (!lookup(WHOLE.exec(attrs.value)[1], scope)) { out.push(null); return; }
+      var shown = [];
+      for (i = 0; i < kids.length; i++) build(kids[i], scope, shown);
+      out.push(h.apply(null, [Fragment, null].concat(shown)));
       return;
     }
     if (tag === 'sc-for') {
-      var list = lookup(WHOLE.exec(attrs.list)[1], scope) || [], as = attrs.as;
+      var list = lookup(WHOLE.exec(attrs.list)[1], scope) || [], as = attrs.as, items = [];
       for (var j = 0; j < list.length; j++) {
-        var s = Object.create(scope); s[as] = list[j];
-        for (i = 0; i < kids.length; i++) build(kids[i], s, out);
+        var s = Object.create(scope), one = [];
+        s[as] = list[j];
+        for (i = 0; i < kids.length; i++) build(kids[i], s, one);
+        items.push(h.apply(null, [Fragment, { key: j }].concat(one)));
       }
+      out.push(h.apply(null, [Fragment, null].concat(items)));
       return;
     }
     var props = {}, isText = tag === 'input' || tag === 'textarea';
