@@ -236,6 +236,14 @@ function refresh_(tail, force) {
   return '';
 }
 
+// One airplane's flights since cut, newest first. A landing no later than the takeoff means none is known.
+function flightRows_(tail, cut) {
+  var rows = rows_(sheet_(FLIGHTS, FLIGHT_HEAD), FLIGHT_HEAD.length).filter(function (r) { return r[0] === tail && r[6] instanceof Date && r[6].getTime() >= cut; });
+  rows.forEach(function (r) { if (r[7] instanceof Date && r[7].getTime() - r[6].getTime() < 60000) r[7] = ''; });
+  rows.sort(function (a, b) { return b[6] - a[6]; });
+  return rows;
+}
+
 // Airport position [lon, lat] from the Airports tab, remembered for 6 hours.
 function coord_(code) {
   if (!code) return null;
@@ -257,8 +265,7 @@ function flights_(tail, have, force) {
   var msg = refresh_(tail, force);
   var props = PropertiesService.getScriptProperties();
   var sh = sheet_(FLIGHTS, FLIGHT_HEAD), cut = Date.now() - KEEP_DAYS * 864e5;
-  var rows = rows_(sh, FLIGHT_HEAD.length).filter(function (r) { return r[0] === tail && r[6] instanceof Date && r[6].getTime() >= cut; });
-  rows.sort(function (a, b) { return b[6] - a[6]; });
+  var rows = flightRows_(tail, cut);
   var paths = pathsFor_(tail, rows);
   var known = {}; (have || []).forEach(function (id) { known[id] = 1; });
   var flights = rows.map(function (r) {
@@ -420,8 +427,7 @@ function dailyFlights() {
   Object.keys(TAILS).forEach(function (tail) {
     var last = Number(PropertiesService.getScriptProperties().getProperty('FA_LAST_' + tail) || 0);
     try { if (Date.now() - last > 24 * 3600e3) refresh_(tail, true); } catch (e) { console.warn(tail + ': ' + e); }
-    var sh = sheet_(FLIGHTS, FLIGHT_HEAD), cut = Date.now() - 20 * 864e5;
-    var rows = rows_(sh, FLIGHT_HEAD.length).filter(function (r) { return r[0] === tail && r[6] instanceof Date && r[6].getTime() >= cut; });
+    var rows = flightRows_(tail, Date.now() - 20 * 864e5);
     for (var i = 0; i < 5; i++) { try { pathsFor_(tail, rows); } catch (e) { console.warn(tail + ' paths: ' + e); break; } }
   });
 }
