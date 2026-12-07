@@ -358,7 +358,10 @@ button:active,button.is-pressed{transform:scale(.97);filter:brightness(.88);back
 <button onClick="{{goTail}}" style="display:flex;align-items:center;gap:4px;height:44px;padding:0 10px 0 6px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--accent)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Airplanes</button>
 <div style="display:flex;flex-direction:column"><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:16px">{{tail}}</span><span style="font-size:11px;color:var(--text3)">{{model}}</span></div>
 </div>
-<div style="font-size:12px;color:var(--text3);font-family:'IBM Plex Mono',monospace;text-align:right">{{fl.updated}}</div>
+<div style="height:44px;display:flex;align-items:center;justify-content:flex-end;min-width:112px">
+<sc-if value="{{fl.anyOpen}}" hint-placeholder-val="{{false}}"><button onClick="{{flCollapse}}" style="height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--accent);font-size:14px;white-space:nowrap">Collapse all</button></sc-if>
+<sc-if value="{{fl.noneOpen}}" hint-placeholder-val="{{true}}"><div style="font-size:12px;color:var(--text3);font-family:'IBM Plex Mono',monospace;text-align:right">{{fl.updated}}</div></sc-if>
+</div>
 </div>
 <div style="flex:1;overflow-y:auto;padding:20px 40px;display:flex;flex-direction:column;gap:14px;max-width:640px;margin:0 auto;width:100%;box-sizing:border-box">
 <sc-if value="{{fl.locked}}" hint-placeholder-val="{{false}}">
@@ -379,21 +382,27 @@ button:active,button.is-pressed{transform:scale(.97);filter:brightness(.88);back
 <sc-if value="{{fl.open}}" hint-placeholder-val="{{true}}">
 <sc-if value="{{fl.loading}}" hint-placeholder-val="{{false}}"><div style="font-size:13px;color:var(--text3)">Checking FlightAware…</div></sc-if>
 <sc-if value="{{fl.hasMsg}}" hint-placeholder-val="{{false}}"><div style="padding:12px 14px;border-radius:12px;border:1px solid var(--amber-border);background:var(--amber-bg);color:var(--amber-ink);font-size:13px;line-height:1.45">{{fl.msg}}</div></sc-if>
-<sc-if value="{{fl.anyOpen}}" hint-placeholder-val="{{false}}">
-<div style="display:flex;justify-content:flex-end;margin-bottom:-8px"><button onClick="{{flCollapse}}" style="min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--accent);font-size:14px">Collapse all ▴</button></div>
-</sc-if>
 <sc-for list="{{fl.days}}" as="d" hint-placeholder-count="2">
 <div style="display:flex;flex-direction:column;gap:6px">
 <div style="font-size:12px;color:var(--text3);padding:6px 2px 0">{{d.label}}</div>
 <sc-for list="{{d.rows}}" as="r" hint-placeholder-count="2">
-<div style="padding:12px 14px;border-radius:12px;background:var(--surface);display:flex;flex-direction:column;gap:4px">
+<div style="border-radius:12px;background:var(--surface);display:flex;flex-direction:column">
+<sc-if value="{{r.canMap}}" hint-placeholder-val="{{true}}">
+<button onClick="{{r.toggle}}" aria-expanded="{{r.expanded}}" aria-label="{{r.toggleLabel}}" style="display:flex;flex-direction:column;gap:4px;width:100%;padding:12px 14px;border:0;border-radius:12px;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:'IBM Plex Mono',monospace"><span style="font-size:17px;white-space:nowrap">{{r.route}}</span><span style="font-size:14px;text-align:right;color:{{r.timesColor}}">{{r.times}}</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="font-size:12px;color:var(--text3);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{r.names}}</span><span style="display:flex;align-items:center;gap:6px;flex-shrink:0"><span style="font-size:12px;color:var(--text3);font-family:'IBM Plex Mono',monospace">{{r.dur}}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true" style="stroke:var(--accent);transform:rotate({{r.chevDeg}}deg)"><path d="M6 9l6 6 6-6"></path></svg></span></div>
+</button>
+</sc-if>
+<sc-if value="{{r.noMap}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:4px;padding:12px 14px">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:'IBM Plex Mono',monospace"><span style="font-size:17px;white-space:nowrap">{{r.route}}</span><span style="font-size:14px;text-align:right;color:{{r.timesColor}}">{{r.times}}</span></div>
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="font-size:12px;color:var(--text3);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{r.names}}</span><span style="font-size:12px;color:var(--text3);font-family:'IBM Plex Mono',monospace;flex-shrink:0">{{r.dur}}</span></div>
+</div>
+</sc-if>
 <sc-if value="{{r.canMap}}" hint-placeholder-val="{{true}}">
 <sc-if value="{{r.open}}" hint-placeholder-val="{{false}}">
-<div style="margin-top:6px"><div data-flmap="{{r.mapId}}" onClick="{{r.full}}" role="button" aria-label="Open the map full screen" style="position:relative;height:230px;border-radius:10px;overflow:hidden;background:#2b5885;cursor:zoom-in"><sc-if value="{{r.hasSample}}" hint-placeholder-val="{{false}}"><img src="{{r.sample}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div></div>
+<div style="padding:0 14px 12px"><div data-flmap="{{r.mapId}}" onClick="{{r.full}}" role="button" aria-label="Open the map full screen" style="position:relative;height:230px;border-radius:10px;overflow:hidden;background:#2b5885;cursor:zoom-in"><sc-if value="{{r.hasSample}}" hint-placeholder-val="{{false}}"><img src="{{r.sample}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div><sc-if value="{{r.hasNote}}" hint-placeholder-val="{{false}}"><div style="font-size:11px;color:var(--text3);margin-top:6px">{{r.mapNote}}</div></sc-if></div>
 </sc-if>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:-2px"><span style="font-size:11px;color:var(--text3)">{{r.mapNote}}</span><button onClick="{{r.toggle}}" style="min-height:32px;padding:0 2px;border:0;background:transparent;color:var(--accent);font-size:13px;white-space:nowrap">{{r.toggleLabel}}</button></div>
 </sc-if>
 </div>
 </sc-for>
@@ -865,8 +874,8 @@ function flView(data, ctx) {
   function mapBits(f) {
     var open = !!ctx.open[f.id], can = !!(f.hasPath || f.enroute);
     var note = !open ? '' : f.enroute ? (ctx.liveAge == null ? 'Live · connecting…' : 'Live · updated ' + ctx.liveAge + ' seconds ago') : 'Tap the map to enlarge';
-    return { canMap: can, open: open, mapId: f.id, toggle: function () { ctx.toggle(f.id); }, full: function () { ctx.full(f.id); },
-      toggleLabel: open ? 'Hide path ▴' : (f.enroute ? 'Show live map ▾' : 'Show flight path ▾'), mapNote: note, hasSample: !!pic(f), sample: pic(f) };
+    return { canMap: can, noMap: !can, open: open, mapId: f.id, toggle: function () { ctx.toggle(f.id); }, full: function () { ctx.full(f.id); },
+      toggleLabel: (open ? 'Hide the map for ' : (f.enroute ? 'Show the live map for ' : 'Show the flight path for ')) + ((f.from && f.from.name) || 'unknown') + ' to ' + ((f.to && f.to.name) || 'unknown'), expanded: open ? 'true' : 'false', chevDeg: open ? 180 : 0, mapNote: note, hasNote: !!note, hasSample: !!pic(f), sample: pic(f) };
   }
   if (!data) return v;
   var cut = Date.now() - 56 * 864e5;
@@ -908,7 +917,7 @@ function flView(data, ctx) {
       hasSample: !!pic(full, true), sample: pic(full, true) };
   }
   v.days = order.map(function (k) { return groups[k]; });
-  v.anyOpen = list.some(function (f) { return ctx.open[f.id]; });
+  v.anyOpen = list.some(function (f) { return ctx.open[f.id]; }); v.noneOpen = !v.anyOpen;
   return v;
 }
 
@@ -1010,7 +1019,7 @@ class Component extends DCLogic {
     var fl = { locked: !fx.unlocked, open: !!fx.unlocked, needsLink: !fx.unlocked && !fx.linked, canUnlock: !fx.unlocked && !!fx.linked,
       loading: !!fx.loading, hasMsg: !!fx.msg, msg: fx.msg || '', hasLatest: flv.hasLatest, latest: flv.latest, days: flv.days,
       empty: !!fx.unlocked && !!fx.data && flv.empty, updated: fx.unlocked ? (fx.loading && !flv.updated ? 'Checking…' : flv.updated) : '', usage: flv.usage,
-      hasFull: flv.hasFull && st.screen === 'flights', full: flv.full, anyOpen: !!flv.anyOpen };
+      hasFull: flv.hasFull && st.screen === 'flights', full: flv.full, anyOpen: !!flv.anyOpen, noneOpen: !flv.anyOpen };
     return {
       isFlights: st.screen === 'flights', fl: fl, flPass: st.flPass, onFlPass: set('flPass'),
       goFlights: function () { self.setState({ screen: 'flights' }); if (FX) FX.open(st.tail); },
