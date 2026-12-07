@@ -127,6 +127,8 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  // only the app's own files; map pieces and data from other sites go straight to the network
+  if (new URL(e.request.url).origin !== location.origin) return;
   // answer from the cache at once (works offline), and refresh the cache in the background
   e.respondWith(caches.open(CACHE).then(cache => cache.match(e.request, { ignoreSearch: true }).then(hit => {
     const fresh = fetch(e.request, { cache: 'no-cache' }).then(res => {
@@ -143,7 +145,7 @@ self.addEventListener('fetch', e => {
 def write_service_worker():
     import hashlib
     files = ["./", "index.html", "manifest.webmanifest", "app/app.css", "app/design.css", "app/dclogic.js", "app/generated.js",
-             "app/runtime.js", "vendor/preact.min.js"]
+             "app/runtime.js", "app/flights.js", "vendor/preact.min.js", "vendor/maplibre-gl.js", "vendor/maplibre-gl.css"]
     for folder in ("img", "fonts", "icons"):
         files += sorted("%s/%s" % (folder, p.name) for p in (ROOT / folder).iterdir()
                         if p.suffix in (".png", ".woff2"))

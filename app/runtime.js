@@ -78,7 +78,7 @@
   function save(state) {
     try {
       var copy = {};
-      for (var k in state) if (k !== 'screen' && k !== 'refFrom' && k !== 'peopleFrom' && k !== 'syncPass') copy[k] = state[k];
+      for (var k in state) if (k !== 'screen' && k !== 'refFrom' && k !== 'peopleFrom' && k !== 'syncPass' && k !== 'flPass' && k !== 'flFull') copy[k] = state[k];
       localStorage.setItem(STORE_KEY, JSON.stringify(copy));
     } catch (e) {}
   }
@@ -97,6 +97,8 @@
     build(L.template, comp.renderVals(), out);
     applyAppearance(comp.state.appearance || 'auto');
     render(out[0], mount);
+    // maps are drawn into the spots the templates mark, after the page itself is drawn
+    if (window.CessnaFlights) window.CessnaFlights.mount();
   }
   // ?layout=phone, ?layout=portrait or ?layout=wide forces a layout (handy for checking the phone layout on a desktop)
   var FORCED = (/[?&]layout=(phone|wide|portrait)/.exec(location.search) || [])[1];
@@ -158,6 +160,7 @@
   // ---- shared list in the owner's Google Sheet (see sheet/Code.gs) ----
   // The connection lives under its own storage key, which must never be renamed, so app
   // updates and layout changes never disconnect a device.
+  window.CessnaApp = { state: function () { return comp ? comp.state : null; }, redraw: function () { if (comp) schedule(); } };
   var SYNC_KEY = 'cessna-wb-cruise.sync';
   var sync = (function () {
     var conf = null, baseline = null, timer = null, busy = false;
@@ -242,6 +245,7 @@
         }).catch(function () { conf = null; busy = false; show(false, '', 'Could not reach that address. Check it and your connection.'); });
       },
       syncNow: function () { pull(); },
+      conf: function () { return conf ? { url: conf.url, key: conf.key } : null; },
       disconnect: function () { conf = null; baseline = null; keep(); show(false, '', ''); },
       changed: changed,
       start: function () {

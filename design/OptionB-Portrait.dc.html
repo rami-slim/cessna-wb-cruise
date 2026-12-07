@@ -352,16 +352,103 @@ button:active,button.is-pressed{transform:scale(.97);filter:brightness(.88);back
 </div>
 </sc-if>
 
+<sc-if value="{{isFlights}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid var(--divider)">
+<div style="display:flex;align-items:center;gap:10px">
+<button onClick="{{goTail}}" style="display:flex;align-items:center;gap:4px;height:44px;padding:0 10px 0 6px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--accent)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Airplanes</button>
+<div style="display:flex;flex-direction:column"><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:16px">{{tail}}</span><span style="font-size:11px;color:var(--text3)">{{model}}</span></div>
+</div>
+<div style="font-size:12px;color:var(--text3);font-family:'IBM Plex Mono',monospace;text-align:right">{{fl.updated}}</div>
+</div>
+<div style="flex:1;overflow-y:auto;padding:20px 40px;display:flex;flex-direction:column;gap:14px;max-width:640px;margin:0 auto;width:100%;box-sizing:border-box">
+<sc-if value="{{fl.locked}}" hint-placeholder-val="{{false}}">
+<div style="padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--border);display:flex;flex-direction:column;gap:12px">
+<div style="font-size:17px;font-weight:600">Turn on recent flights</div>
+<div style="font-size:14px;color:var(--text2);line-height:1.45">Flight history comes from FlightAware. Each lookup uses part of a monthly allowance, so it is protected by its own passphrase. Enter it once on this device.</div>
+<sc-if value="{{fl.needsLink}}" hint-placeholder-val="{{false}}">
+<div style="font-size:13px;color:var(--amber);line-height:1.45">This device is not linked to the shared list yet. Link it in People and Profiles first, then come back here.</div>
+<button onClick="{{goPeople}}" style="height:48px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--accent);font-size:15px">Open People and Profiles</button>
+</sc-if>
+<sc-if value="{{fl.canUnlock}}" hint-placeholder-val="{{true}}">
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3)">Flights passphrase<input type="password" autocomplete="off" value="{{flPass}}" onChange="{{onFlPass}}" style="font-size:16px"></label>
+<button onClick="{{flUnlock}}" style="height:48px;border-radius:10px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:15px">Unlock recent flights</button>
+</sc-if>
+<sc-if value="{{fl.hasMsg}}" hint-placeholder-val="{{false}}"><div style="font-size:13px;color:var(--amber);line-height:1.45">{{fl.msg}}</div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{fl.open}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{fl.loading}}" hint-placeholder-val="{{false}}"><div style="font-size:13px;color:var(--text3)">Checking FlightAware…</div></sc-if>
+<sc-if value="{{fl.hasMsg}}" hint-placeholder-val="{{false}}"><div style="padding:12px 14px;border-radius:12px;border:1px solid var(--amber-border);background:var(--amber-bg);color:var(--amber-ink);font-size:13px;line-height:1.45">{{fl.msg}}</div></sc-if>
+<sc-if value="{{fl.hasLatest}}" hint-placeholder-val="{{true}}">
+<div style="padding:16px;border-radius:14px;background:var(--rec-bg);border:1px solid var(--accent);display:flex;flex-direction:column;gap:10px">
+<div style="font-size:11px;letter-spacing:.12em;color:var(--accent);font-family:'IBM Plex Mono',monospace">{{fl.latest.kicker}}</div>
+<div style="display:flex;flex-direction:column;gap:2px"><div style="font-family:'IBM Plex Mono',monospace;font-size:30px;font-weight:600">{{fl.latest.route}}</div><div style="font-size:13px;color:var(--text2)">{{fl.latest.names}}</div></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:11px;color:var(--text3)">Takeoff</span><span style="font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600">{{fl.latest.off}}</span><span style="font-size:11px;color:var(--text3)">{{fl.latest.offNote}}</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:11px;color:var(--text3)">Landing</span><span style="font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600">{{fl.latest.on}}</span><span style="font-size:11px;color:var(--text3)">{{fl.latest.onNote}}</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:11px;color:var(--text3)">{{fl.latest.durLabel}}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600">{{fl.latest.dur}}</span><span style="font-size:11px;color:var(--text3)">hours:minutes</span></div>
+</div>
+<sc-if value="{{fl.latest.canMap}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{fl.latest.open}}" hint-placeholder-val="{{false}}">
+<div data-flmap="{{fl.latest.mapId}}" onClick="{{fl.latest.full}}" role="button" aria-label="Open the map full screen" style="position:relative;height:220px;border-radius:10px;overflow:hidden;background:#2b5885;cursor:zoom-in"><sc-if value="{{fl.latest.hasSample}}" hint-placeholder-val="{{false}}"><img src="{{fl.latest.sample}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+</sc-if>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-size:11px;color:var(--text3)">{{fl.latest.mapNote}}</span><button onClick="{{fl.latest.toggle}}" style="min-height:36px;padding:0 4px;border:0;background:transparent;color:var(--accent);font-size:14px;white-space:nowrap">{{fl.latest.toggleLabel}}</button></div>
+</sc-if>
+</div>
+</sc-if>
+<sc-for list="{{fl.days}}" as="d" hint-placeholder-count="2">
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="font-size:12px;color:var(--text3);padding:6px 2px 0">{{d.label}}</div>
+<sc-for list="{{d.rows}}" as="r" hint-placeholder-count="2">
+<div style="padding:12px 14px;border-radius:12px;background:var(--surface);display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:'IBM Plex Mono',monospace"><span style="font-size:17px;white-space:nowrap">{{r.route}}</span><span style="font-size:14px;text-align:right">{{r.times}}</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="font-size:12px;color:var(--text3);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{r.names}}</span><span style="font-size:12px;color:var(--text3);font-family:'IBM Plex Mono',monospace;flex-shrink:0">{{r.dur}}</span></div>
+<sc-if value="{{r.canMap}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{r.open}}" hint-placeholder-val="{{false}}">
+<div style="margin-top:6px"><div data-flmap="{{r.mapId}}" onClick="{{r.full}}" role="button" aria-label="Open the map full screen" style="position:relative;height:230px;border-radius:10px;overflow:hidden;background:#2b5885;cursor:zoom-in"><sc-if value="{{r.hasSample}}" hint-placeholder-val="{{false}}"><img src="{{r.sample}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div></div>
+</sc-if>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:-2px"><span style="font-size:11px;color:var(--text3)">{{r.mapNote}}</span><button onClick="{{r.toggle}}" style="min-height:32px;padding:0 2px;border:0;background:transparent;color:var(--accent);font-size:13px;white-space:nowrap">{{r.toggleLabel}}</button></div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-for>
+<sc-if value="{{fl.empty}}" hint-placeholder-val="{{false}}"><div style="padding:14px;border-radius:12px;border:1px solid var(--border);color:var(--text2);font-size:14px">No flights in the last 8 weeks.</div></sc-if>
+<div style="font-size:12px;color:var(--text3);line-height:1.5">Takeoff and landing times as FlightAware records them (wheels off and wheels down), in this device's time zone. "About" means FlightAware lost the signal near the airport and estimated the time. The list refreshes when you open this tab, at most every 3 minutes, and keeps the last 8 weeks. Flight paths from FlightAware, live positions from adsb.fi; dashed lines mark where the signal was lost. Maps from OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors; a picture of each new flight's map is saved on this device for viewing offline. {{fl.usage}}</div>
+<button onClick="{{flLock}}" style="min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:14px">Remove the flights passphrase from this device</button>
+</sc-if>
+</div>
+<sc-if value="{{fl.hasFull}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;padding-top:var(--safe-top)">
+<div style="display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--divider)">
+<button onClick="{{flCloseFull}}" aria-label="Back" style="display:flex;align-items:center;gap:4px;height:44px;padding:0 12px 0 6px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--accent);flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Back</button>
+<div style="display:flex;flex-direction:column;min-width:0"><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:16px">{{fl.full.route}}</span><span style="font-size:12px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{fl.full.when}}</span></div>
+</div>
+<div data-flmap="{{fl.full.mapId}}" data-full="1" style="position:relative;flex:1;min-height:0;background:#2b5885"><sc-if value="{{fl.full.hasSample}}" hint-placeholder-val="{{false}}"><img src="{{fl.full.sample}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
+<div style="padding:8px 16px calc(10px + var(--safe-bottom));font-size:12px;color:var(--text3)">{{fl.full.note}}</div>
+</div>
+</sc-if>
+</sc-if>
+
 <sc-if value="{{isWB}}" hint-placeholder-val="{{false}}">
-<nav style="display:grid;grid-template-columns:repeat(2,280px);justify-content:center;border-top:1px solid var(--divider);background:var(--bg);padding-bottom:var(--safe-bottom)">
-<button style="height:72px;border:0;background:transparent;color:var(--accent);font-weight:600">Weight and Balance</button>
-<button onClick="{{goCruise}}" style="height:72px;border:0;background:transparent;color:var(--text3)">Cruise Power</button>
+<nav style="display:grid;grid-template-columns:repeat(3,240px);justify-content:center;border-top:1px solid var(--divider);background:var(--bg);padding-bottom:var(--safe-bottom)">
+<button style="height:72px;border:0;background:transparent;line-height:1.2;padding:0 6px;color:var(--accent);font-weight:600">Weight and Balance</button>
+<button onClick="{{goCruise}}" style="height:72px;border:0;background:transparent;line-height:1.2;padding:0 6px;color:var(--text3)">Cruise Power</button>
+<button onClick="{{goFlights}}" style="height:72px;border:0;background:transparent;line-height:1.2;padding:0 6px;color:var(--text3)">Recent Flights</button>
 </nav>
 </sc-if>
 <sc-if value="{{isCruise}}" hint-placeholder-val="{{false}}">
-<nav style="display:grid;grid-template-columns:repeat(2,280px);justify-content:center;border-top:1px solid var(--divider);background:var(--bg);padding-bottom:var(--safe-bottom)">
-<button onClick="{{goWB}}" style="height:72px;border:0;background:transparent;color:var(--text3)">Weight and Balance</button>
-<button style="height:72px;border:0;background:transparent;color:var(--accent);font-weight:600">Cruise Power</button>
+<nav style="display:grid;grid-template-columns:repeat(3,240px);justify-content:center;border-top:1px solid var(--divider);background:var(--bg);padding-bottom:var(--safe-bottom)">
+<button onClick="{{goWB}}" style="height:72px;border:0;background:transparent;line-height:1.2;padding:0 6px;color:var(--text3)">Weight and Balance</button>
+<button style="height:72px;border:0;background:transparent;line-height:1.2;padding:0 6px;color:var(--accent);font-weight:600">Cruise Power</button>
+<button onClick="{{goFlights}}" style="height:72px;border:0;background:transparent;line-height:1.2;padding:0 6px;color:var(--text3)">Recent Flights</button>
+</nav>
+</sc-if>
+<sc-if value="{{isFlights}}" hint-placeholder-val="{{false}}">
+<nav style="display:grid;grid-template-columns:repeat(3,240px);justify-content:center;border-top:1px solid var(--divider);background:var(--bg);padding-bottom:var(--safe-bottom)">
+<button onClick="{{goWB}}" style="height:72px;border:0;background:transparent;line-height:1.2;padding:0 6px;color:var(--text3)">Weight and Balance</button>
+<button onClick="{{goCruise}}" style="height:72px;border:0;background:transparent;line-height:1.2;padding:0 6px;color:var(--text3)">Cruise Power</button>
+<button style="height:72px;border:0;background:transparent;line-height:1.2;padding:0 6px;color:var(--accent);font-weight:600">Recent Flights</button>
 </nav>
 </sc-if>
 </div>
@@ -739,6 +826,104 @@ function refData(t, tail) {
   return out;
 }
 
+// ---- Recent Flights ----
+// In the app, window.CessnaFlights (app/runtime.js) talks to the sheet script, which holds the
+// FlightAware key. On the design canvas it is absent and the sample below is shown instead.
+var FL_SAMPLE = {
+  N5996J: [
+    ['S36', 'Crest Airfield', 'KRNT', 'Renton Muni', '2026-12-05T14:34-08:00', '2026-12-05T14:46-08:00'],
+    ['KPLU', 'Pierce County', 'S36', 'Crest Airfield', '2026-12-05T14:17-08:00', '2026-12-05T14:30-08:00'],
+    ['2W3', 'Swanson Fld', 'KPLU', 'Pierce County', '2026-12-05T12:33-08:00', '2026-12-05T12:47-08:00'],
+    ['KRNT', 'Renton Muni', '2W3', 'Swanson Fld', '2026-12-05T11:53-08:00', '2026-12-05T12:27-08:00', 'onEst'],
+    ['S50', 'Auburn Muni', 'KRNT', 'Renton Muni', '2026-11-29T11:55-08:00', '2026-11-29T12:12-08:00'],
+    ['KRNT', 'Renton Muni', 'S50', 'Auburn Muni', '2026-11-29T11:23-08:00', '2026-11-29T11:44-08:00'],
+    ['4WA9', 'Port Orchard', 'KRNT', 'Renton Muni', '2026-11-03T13:25-08:00', '2026-11-03T13:42-08:00'],
+    ['', 'Near Hoquiam, WA', '4WA9', 'Port Orchard', '2026-11-03T12:28-08:00', '2026-11-03T13:09-08:00', 'offEst'],
+    ['S50', 'Auburn Muni', '14S', 'Westport', '2026-11-03T10:44-08:00', '2026-11-03T11:36-08:00', 'onEst'],
+    ['WA84', 'Auburn Academy', 'S50', 'Auburn Muni', '2026-11-03T10:23-08:00', '2026-11-03T10:27-08:00'],
+    ['S50', 'Auburn Muni', 'WA84', 'Auburn Academy', '2026-11-03T10:07-08:00', '2026-11-03T10:20-08:00'],
+    ['KRNT', 'Renton Muni', 'S50', 'Auburn Muni', '2026-11-03T09:35-08:00', '2026-11-03T09:45-08:00'],
+    ['KRNT', 'Renton Muni', 'KRNT', 'Renton Muni', '2026-10-31T15:05-07:00', '2026-10-31T15:11-07:00'],
+    ['KRNT', 'Renton Muni', 'KRNT', 'Renton Muni', '2026-10-31T14:09-07:00', '2026-10-31T15:05-07:00'],
+    ['KRNT', 'Renton Muni', 'KRNT', 'Renton Muni', '2026-10-29T14:16-07:00', '2026-10-29T16:17-07:00'],
+    ['KRNT', 'Renton Muni', 'KRNT', 'Renton Muni', '2026-10-25T11:40-07:00', '2026-10-25T12:27-07:00'],
+    ['KPWT', 'Bremerton Ntl', 'KRNT', 'Renton Muni', '2026-10-18T17:08-07:00', '2026-10-18T17:27-07:00'],
+    ['7W1', 'Port of Ilwaco', 'KPWT', 'Bremerton Ntl', '2026-10-18T15:57-07:00', '2026-10-18T16:44-07:00'],
+    ['7S3', "Stark's Twin Oaks Airpark", '7W1', 'Port of Ilwaco', '2026-10-18T15:05-07:00', '2026-10-18T15:42-07:00', 'onEst'],
+    ['KPWT', 'Bremerton Ntl', '7S3', "Stark's Twin Oaks Airpark", '2026-10-18T13:40-07:00', '2026-10-18T14:50-07:00'],
+    ['KRNT', 'Renton Muni', 'KPWT', 'Bremerton Ntl', '2026-10-18T13:12-07:00', '2026-10-18T13:40-07:00'],
+    ['KRNT', 'Renton Muni', 'KRNT', 'Renton Muni', '2026-10-13T07:28-07:00', '2026-10-13T07:56-07:00']
+  ]
+};
+// sample map pictures for the canvas (the app draws real maps instead)
+var FL_PICS = { s0: '/_blob/68e3b083fa10d6a34706721f3814621a', s3: '/_blob/b326b15fafebf5c43b950a849ed3d521', live: '/_blob/5f1d51e9fe2e4c68e7a46cf3211eba35', full: '/_blob/2fc591b531fdd6fac3721b0cc43581ad' };
+function flSample(tail, demo) {
+  var rows = (FL_SAMPLE[tail] || []).map(function (r, i) {
+    return { id: 's' + i, from: { code: r[0], name: r[1] }, to: { code: r[2], name: r[3] }, off: r[4], on: r[5], offEst: r[6] === 'offEst', onEst: r[6] === 'onEst', hasPath: true }; });
+  if (demo === 'inflight' && rows.length) rows.unshift({ id: 'live', from: { code: 'S50', name: 'Auburn Muni' }, to: { code: '', name: '' }, off: new Date(Date.now() - 10 * 60000).toISOString(), on: null, enroute: true, hasPath: true });
+  return { updated: new Date().toISOString(), spent: 0.62, cap: 4.5, flights: rows };
+}
+var FL_WORDS = [[/\bMuni\b/g, 'Municipal'], [/\bFld\b/g, 'Field'], [/\bNtl\b/g, 'National'], [/\bIntl\b/g, 'International'], [/\bRgnl\b/g, 'Regional'],
+  [/\bMeml\b/g, 'Memorial'], [/\bArpt\b/g, 'Airport'], [/\bCo\b/g, 'County'], [/\bExec\b/g, 'Executive'], [/\bFld\.?/g, 'Field']];
+function flName(n) { n = String(n || ''); FL_WORDS.forEach(function (w) { n = n.replace(w[0], w[1]); }); return n; }
+var FL_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+var FL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function flClock(d) { var h = d.getHours(), m = d.getMinutes(); return ((h + 11) % 12 + 1) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' am' : ' pm'); }
+function flDay(d) { var now = new Date(); return FL_DAYS[d.getDay()] + ', ' + FL_MONTHS[d.getMonth()] + ' ' + d.getDate() + (d.getFullYear() !== now.getFullYear() ? ', ' + d.getFullYear() : ''); }
+function flDur(ms) { var m = Math.max(0, Math.round(ms / 60000)); return Math.floor(m / 60) + ':' + ('0' + m % 60).slice(-2); }
+// data: { updated, used, limit, flights: [{ from:{code,name}, to:{code,name}, off, on, offEst, onEst, enroute }] } newest first
+function flView(data, ctx) {
+  ctx = ctx || { open: {}, toggle: function () {}, full: function () {}, demo: false, liveAge: null };
+  var v = { hasLatest: false, latest: {}, days: [], empty: false, updated: '', usage: '', hasFull: false, full: {} };
+  function pic(f, big) { if (!ctx.demo) return ''; if (big && f.id === 's3') return FL_PICS.full; return FL_PICS[f.id] || ''; }
+  function mapBits(f) {
+    var open = !!ctx.open[f.id], can = !!(f.hasPath || f.enroute);
+    var note = !open ? '' : f.enroute ? (ctx.liveAge == null ? 'Live · connecting…' : 'Live · updated ' + ctx.liveAge + ' seconds ago') : 'Tap the map to enlarge';
+    return { canMap: can, open: open, mapId: f.id, toggle: function () { ctx.toggle(f.id); }, full: function () { ctx.full(f.id); },
+      toggleLabel: open ? 'Hide path ▴' : (f.enroute ? 'Show live map ▾' : 'Show flight path ▾'), mapNote: note, hasSample: !!pic(f), sample: pic(f) };
+  }
+  if (!data) return v;
+  var cut = Date.now() - 56 * 864e5;
+  var list = (data.flights || []).filter(function (f) { return f.off && new Date(f.off).getTime() >= cut; });
+  if (data.updated) v.updated = 'Updated ' + flClock(new Date(data.updated));
+  if (data.cap) v.usage = 'FlightAware use this month: $' + (data.spent || 0).toFixed(2) + ' of $' + data.cap.toFixed(2) + '.';
+  v.empty = list.length === 0;
+  function code(x) { return x.code || '—'; }
+  function names(f) { return flName(f.from.name || 'Unknown') + (f.enroute && !f.to.code ? ' · no destination filed' : ' to ' + flName(f.to.name || 'Unknown')); }
+  function route(f) { return code(f.from) + ' → ' + (f.enroute && !f.to.code ? '' : code(f.to)); }
+  if (list.length) {
+    var f = list[0], off = new Date(f.off), on = f.on ? new Date(f.on) : null;
+    v.hasLatest = true;
+    v.latest = {
+      kicker: f.enroute ? 'IN THE AIR NOW' : 'LATEST FLIGHT · ' + flDay(off).toUpperCase(),
+      route: route(f), names: names(f),
+      off: flClock(off), offNote: f.offEst ? 'estimated' : f.enroute ? flDay(off).split(',')[0] : '',
+      on: f.enroute ? '—' : flClock(on), onNote: f.enroute ? 'still flying' : f.onEst ? 'estimated' : '',
+      durLabel: f.enroute ? 'Airborne so far' : 'Time airborne', dur: flDur((f.enroute ? Date.now() : on.getTime()) - off.getTime())
+    };
+    Object.assign(v.latest, mapBits(f));
+  }
+  var groups = {}, order = [];
+  list.slice(1).forEach(function (f) {
+    var off = new Date(f.off), on = f.on ? new Date(f.on) : null, key = off.toDateString();
+    if (!groups[key]) { groups[key] = { label: flDay(off), rows: [] }; order.push(key); }
+    groups[key].rows.push(Object.assign(mapBits(f), { route: route(f), names: names(f),
+      times: (f.offEst ? 'about ' : '') + flClock(off) + ' – ' + (on ? (f.onEst ? 'about ' : '') + flClock(on) : '—'),
+      dur: on ? flDur(on - off) + ' airborne' : '' }));
+  });
+  var full = ctx.fullId && list.filter(function (f) { return f.id === ctx.fullId; })[0];
+  if (full) {
+    var fo = new Date(full.off), fon = full.on ? new Date(full.on) : null;
+    v.hasFull = true;
+    v.full = { mapId: full.id, route: route(full),
+      when: flDay(fo) + ' · ' + flClock(fo) + (fon ? ' – ' + flClock(fon) : ' · in the air'),
+      note: (full.enroute ? 'Live position every 5 seconds · ' : '') + 'Pinch or scroll to zoom, drag to move · Path: FlightAware' + (full.enroute ? ', live position: adsb.fi' : ''),
+      hasSample: !!pic(full, true), sample: pic(full, true) };
+  }
+  v.days = order.map(function (k) { return groups[k]; });
+  return v;
+}
+
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -750,7 +935,11 @@ class Component extends DCLogic {
       bagA: '0', bagB: '0', fuel: '74', flight: '30', appearance: 'auto',
       altMode: 'pa', ind: '6500', altim: '29.92',
       pa: '6500', oat: '5', unit: 'C', power: '65', customPower: '70', bias: 'rpm', newName: '', newW: '',
-      sync: { on: false, status: '', msg: '' }, syncUrl: '', syncPass: '' };
+      sync: { on: false, status: '', msg: '' }, syncUrl: '', syncPass: '', flPass: '', flDemoOpen: false, flOpen: {}, flFull: '' };
+    // canvas boards can start on a given screen and flights sample (data-props)
+    if (props && props.startScreen) this.state.screen = props.startScreen;
+    if (props && props.flightsDemo && props.flightsDemo !== 'locked') this.state.flDemoOpen = true;
+    this.flDemo = (props && props.flightsDemo) || 'list';
   }
   renderVals() {
     var self = this, st = this.state, t = TAILS[st.tail];
@@ -824,7 +1013,22 @@ class Component extends DCLogic {
         o.oat = isaOat(p); }
       self.setState(o); }; }
     var powers = ['75', '65', '55', 'custom'].map(function (p) { return { key: p, label: p === 'custom' ? 'Custom' : p + '%', sel: st.power === p, unsel: st.power !== p, pick: function () { self.setState({ power: p }); } }; });
+    var FX = (typeof window !== 'undefined' && window.CessnaFlights) || null;
+    var fx = FX ? FX.view(st.tail) : { linked: true, unlocked: !!st.flDemoOpen, loading: false, msg: '', data: st.flDemoOpen ? flSample(st.tail, self.flDemo) : null };
+    var flOpen = st.flOpen || {};
+    var flv = flView(fx.unlocked ? fx.data : null, { open: flOpen, demo: !FX, liveAge: fx.liveAge, fullId: st.flFull || '',
+      toggle: function (id) { var o = Object.assign({}, flOpen); if (o[id]) delete o[id]; else o[id] = true; self.setState({ flOpen: o }); },
+      full: function (id) { self.setState({ flFull: id }); } });
+    var fl = { locked: !fx.unlocked, open: !!fx.unlocked, needsLink: !fx.unlocked && !fx.linked, canUnlock: !fx.unlocked && !!fx.linked,
+      loading: !!fx.loading, hasMsg: !!fx.msg, msg: fx.msg || '', hasLatest: flv.hasLatest, latest: flv.latest, days: flv.days,
+      empty: !!fx.unlocked && !!fx.data && flv.empty, updated: fx.unlocked ? (fx.loading && !flv.updated ? 'Checking…' : flv.updated) : '', usage: flv.usage,
+      hasFull: flv.hasFull && st.screen === 'flights', full: flv.full };
     return {
+      isFlights: st.screen === 'flights', fl: fl, flPass: st.flPass, onFlPass: set('flPass'),
+      goFlights: function () { self.setState({ screen: 'flights' }); if (FX) FX.open(st.tail); },
+      flUnlock: function () { if (FX) { FX.unlock(st.flPass, st.tail); self.setState({ flPass: '' }); } else if (st.flPass) self.setState({ flDemoOpen: true, flPass: '' }); },
+      flCloseFull: function () { self.setState({ flFull: '' }); },
+      flLock: function () { if (FX) FX.lock(); else self.setState({ flDemoOpen: false }); },
       isChart: st.screen === 'chart', chartWarn: !R.wOk || R.bState !== 'ok', openChart: go('chart'),
       openWeight: function () { self.setState({ screen: 'chart', chart: 'cg' }); }, openBalance: function () { self.setState({ screen: 'chart', chart: 'moment' }); },
       bigChart: chartFor(t, R, st.chart, BCW, BCH, win, null), zoomed: !!z, zoomLabel: z ? Math.round((fullX[1] - fullX[0]) / cur.sx * 10) / 10 + '×' : '1×',
