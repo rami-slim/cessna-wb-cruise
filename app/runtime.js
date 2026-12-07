@@ -78,7 +78,7 @@
   function save(state) {
     try {
       var copy = {};
-      for (var k in state) if (k !== 'screen' && k !== 'refFrom' && k !== 'peopleFrom' && k !== 'syncPass' && k !== 'flPass' && k !== 'flFull') copy[k] = state[k];
+      for (var k in state) if (k !== 'screen' && k !== 'refFrom' && k !== 'peopleFrom' && k !== 'syncPass' && k !== 'flPass' && k !== 'flFull' && k !== 'undo') copy[k] = state[k];
       localStorage.setItem(STORE_KEY, JSON.stringify(copy));
     } catch (e) {}
   }

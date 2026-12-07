@@ -159,9 +159,8 @@ button:active,button.is-pressed{transform:scale(.97);filter:brightness(.88);back
 <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid var(--divider)">
 <div style="display:flex;align-items:center;gap:10px">
 <button onClick="{{goTail}}" style="display:flex;align-items:center;gap:4px;height:44px;padding:0 10px 0 6px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--accent)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Airplanes</button>
-<div style="display:flex;flex-direction:column"><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:16px">{{tail}}</span><span style="font-size:11px;color:var(--text3)">{{model}}</span></div>
 </div>
-<button onClick="{{goPeople}}" style="height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--accent);font-size:14px;white-space:nowrap">People and Profiles</button>
+<div style="display:flex;gap:8px"><button onClick="{{resetWB}}" aria-label="Reset weights and fuel" style="display:flex;align-items:center;gap:5px;height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--accent);font-size:14px;white-space:nowrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6"></path><path d="M4 4v4h4"></path></svg>Reset</button></div>
 </div>
 <div style="flex:1;overflow-y:auto;padding:20px 28px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;max-width:760px;margin:0 auto;width:100%;box-sizing:border-box">
 <div style="display:flex;flex-direction:column;gap:14px">
@@ -202,6 +201,7 @@ button:active,button.is-pressed{transform:scale(.97);filter:brightness(.88);back
 </div>
 </div>
 
+<button onClick="{{goPeople}}" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--accent);font-size:15px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true" style="stroke:var(--accent)"><path d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"></path><path d="M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"></path><path d="M21 19v-1a4 4 0 0 0-3-3.9"></path><path d="M16 3.1a3.5 3.5 0 0 1 0 6.8"></path></svg>People and Profiles</button>
 <div style="display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--surface2)">
 <div style="font-size:12px;line-height:16px;color:var(--text3)">Load profile — fills seats and baggage; edit anything after</div>
 <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center">
@@ -214,6 +214,7 @@ button:active,button.is-pressed{transform:scale(.97);filter:brightness(.88);back
 
 </div>
 <div style="display:flex;flex-direction:column;gap:14px;order:-1">
+<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:-4px"><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:22px">{{tail}}</span><span style="font-size:14px;color:var(--text2)">{{model}}</span></div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
 <sc-if value="{{wOk}}" hint-placeholder-val="{{true}}"><button onClick="{{openWeight}}" style="display:block;width:100%;text-align:left;font:inherit;padding:12px;border-radius:12px;background:var(--green-bg);border:1px solid var(--green-border)"><div style="font-size:18px;font-weight:700;color:var(--green)">{{wText}}</div><div style="font-size:12px;color:var(--green-sub);margin-top:4px">{{wDetail}} ›</div></button></sc-if>
 <sc-if value="{{wBad}}" hint-placeholder-val="{{false}}"><button onClick="{{openWeight}}" style="display:block;width:100%;text-align:left;font:inherit;padding:12px;border-radius:12px;background:var(--red-bg);border:1px solid var(--red-border)"><div style="font-size:18px;font-weight:700;color:var(--red)">{{wText}}</div><div style="font-size:12px;color:var(--red-sub);margin-top:4px">Tap for details ›</div></button></sc-if>
@@ -424,6 +425,9 @@ button:active,button.is-pressed{transform:scale(.97);filter:brightness(.88);back
 </sc-if>
 </sc-if>
 
+<sc-if value="{{hasUndo}}" hint-placeholder-val="{{false}}">
+<div role="status" style="position:absolute;left:12px;right:12px;bottom:calc(80px + var(--safe-bottom));z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;background:var(--text);color:var(--bg);font-size:14px;max-width:420px;margin:0 auto;"><span>{{undoText}}</span><button onClick="{{undoReset}}" style="height:36px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--bg);font-size:14px;font-weight:600;text-decoration:underline">Undo</button></div>
+</sc-if>
 <sc-if value="{{isWB}}" hint-placeholder-val="{{false}}">
 <nav style="display:grid;grid-template-columns:repeat(3,240px);justify-content:center;border-top:1px solid var(--divider);background:var(--bg);padding-bottom:var(--safe-bottom)">
 <button style="height:72px;border:0;background:transparent;line-height:1.2;padding:0 6px;color:var(--accent);font-weight:600">Weight and Balance</button>
@@ -1073,7 +1077,16 @@ class Component extends DCLogic {
       goTail: go('tail'), goWB: go('wb'), goCruise: go('cruise'), goPeople: function () { self.setState({ screen: 'people', peopleFrom: st.screen }); }, peopleBack: go(st.peopleFrom || 'wb'),
       tails: tails, tail: st.tail, model: t.model, tailNote: t.note, is182: t.type === '182P', is172: t.type === '172M',
       seats: seats, bagA: st.bagA, bagB: st.bagB, onBagA: set('bagA'), onBagB: set('bagB'), bagALabel: t.bagA.label + ' (max ' + t.bagA.max + ')', bagBLabel: t.bagB.label + ' (max ' + t.bagB.max + ')',
-      fuel: st.fuel, onFuel: set('fuel'), fuelToMax: function () { self.setState({ fuel: String(t.fuelMax) }); }, fuelMax: t.fuelMax, flight: st.flight, onFlight: set('flight'), fuelLbs: fmtW(num(st.fuel) * 6), taxiNote: 'Less ' + t.taxi + ' gal start and taxi',
+      fuel: st.fuel, onFuel: set('fuel'), fuelToMax: function () { self.setState({ fuel: String(t.fuelMax) }); },
+      resetWB: function () {
+        var prev = { seats: st.seats, bagA: st.bagA, bagB: st.bagB, fuel: st.fuel, profile: st.profile }, seats = {};
+        Object.keys(st.seats).forEach(function (k) { seats[k] = { who: 'Custom', w: '' }; });
+        clearTimeout(self.undoTimer);
+        self.undoTimer = setTimeout(function () { self.setState({ undo: null }); }, 6000);
+        self.setState({ seats: seats, bagA: '0', bagB: '0', fuel: String(t.fuelMax), profile: '', undo: prev });
+      },
+      hasUndo: !!st.undo, undoText: 'Weights cleared, fuel set to ' + t.fuelMax + ' gal',
+      undoReset: function () { clearTimeout(self.undoTimer); if (st.undo) self.setState(Object.assign({}, st.undo, { undo: null })); }, fuelMax: t.fuelMax, flight: st.flight, onFlight: set('flight'), fuelLbs: fmtW(num(st.fuel) * 6), taxiNote: 'Less ' + t.taxi + ' gal start and taxi',
       R: R, wOk: R.wOk, wBad: !R.wOk, bIn: R.bState === 'ok', bSeat: R.bState === 'seat', bOut: R.bState === 'out', util: R.util, hasUtil: !!R.util, utilOk: R.util && R.util.ok, utilBad: R.util && !R.util.ok,
       toW: fmtW(R.mid.to.w), toCg: f1(R.mid.to.cg), toM: f1(R.mid.to.m / 1000), rampCg: f1(R.ramp.cg), zfW: fmtW(R.mid.zf.w), zfCg: f1(R.mid.zf.cg), rampW: fmtW(R.ramp.w),
       hasBurn: !!R.burn, burnText: R.burn ? R.burn.text : '', burnHm: R.burn ? R.burn.hm : '', burnGal: R.burn ? R.burn.gal : '', burnOver: R.burn ? R.burn.over : '',
