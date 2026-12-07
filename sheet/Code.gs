@@ -1,7 +1,7 @@
 /** @OnlyCurrentDoc */
 // Limits this script to this one spreadsheet: it cannot open any other file in the account.
-// It may also call three outside addresses, listed in appsscript.json: FlightAware (flight
-// times), adsb.fi and adsb.lol (flight paths and live positions), and the OurAirports list.
+// It may also call outside addresses, listed in appsscript.json: FlightAware (flight times
+// and tracks), adsb.fi and adsb.lol (live positions only), and the OurAirports list.
 /**
  * Shared people and profiles, and recent flights, for the Cessna Weight and Balance and Cruise Power app.
  *
@@ -13,9 +13,9 @@
  *
  * Recent flights need a second passphrase (FLIGHTS_HASH, chosen the same way the first time
  * someone unlocks the tab) and the FlightAware key in Script Properties as FLIGHTAWARE_KEY.
- * FlightAware is asked at most once every 3 minutes per airplane and never more than
- * FA_MONTH_LIMIT times a calendar month. A daily timer (dailyFlights) keeps the log going
- * when nobody opens the app.
+ * FlightAware is asked at most once every 3 minutes per airplane, each finished flight's track
+ * is bought once and kept, and spending stops at FA_MONTH_CAP dollars a calendar month.
+ * A daily timer (dailyFlights) keeps the log going when nobody opens the app.
  *
  * Keep the same deployment when updating this code (Deploy → Manage deployments →
  * Edit → New version) so the web app address in the app never changes.
@@ -31,7 +31,8 @@ var SEATS = ['pilot', 'pax', 'rear1', 'rear2'];
 // The three airplanes and their transponder (Mode S) addresses
 var TAILS = { N5996J: 'a7c209', N1538V: 'a0d8d8', N80847: 'ab0299' };
 var REUSE_MS = 3 * 60 * 1000;        // FlightAware answer reused for 3 minutes per airplane
-var FA_MONTH_LIMIT = 900;            // hard stop: 900 lookups × $0.005 = $4.50
+var FA_MONTH_CAP = 4.50;             // hard stop, dollars a month: lookups $0.005, tracks $0.012
+var FA_LOOKUP = 0.005, FA_TRACK = 0.012;
 var FA_PER_MINUTE = 6;               // FlightAware's personal tier allows 10 a minute
 var KEEP_DAYS = 56;                  // the app shows 8 weeks
 var LIVE_CACHE_S = 5;                // one adsb.fi request per airplane per 5 seconds, however many devices watch
@@ -61,7 +62,7 @@ function doPost(e) {
   if (!TAILS[tail]) return out_({ ok: false, error: 'Unknown airplane.' });
   try {
     if (a === 'flights') return out_({ ok: true, data: flights_(tail, req.have || [], !!req.refresh) });
-    if (a === 'live') return out_({ ok: true, data: live_(tail, Number(req.since) || 0) });
+    if (a === 'live') return out_({ ok: true, data: live_(tail, Number(req.since) || 0, String(req.id || '')) });
   } catch (err) {
     return out_({ ok: false, error: 'Flights are not available right now. ' + String(err && err.message || err).slice(0, 160) });
   }
@@ -159,15 +160,18 @@ function replace_(sh, rows, width) {
 // ---------------- Recent flights ----------------
 
 // Monthly FlightAware allowance, kept in Script Properties as "yyyy-MM:count".
+// Spending this calendar month, kept in Script Properties as "yyyy-MM:tenths of a cent".
 function usage_() {
   var props = PropertiesService.getScriptProperties(), month = Utilities.formatDate(new Date(), 'UTC', 'yyyy-MM');
-  var v = String(props.getProperty('FA_USAGE') || ''), parts = v.split(':');
-  return { month: month, used: parts[0] === month ? Number(parts[1]) || 0 : 0 };
+  var v = String(props.getProperty('FA_SPEND') || ''), parts = v.split(':');
+  var tenths = parts[0] === month ? Number(parts[1]) || 0 : 0;
+  if (!v) { var old = String(props.getProperty('FA_USAGE') || '').split(':'); if (old[0] === month) tenths = (Number(old[1]) || 0) * 5; } // earlier count of lookups
+  return { month: month, spent: tenths / 1000 };
 }
-function count_() {
+function canSpend_(dollars) { return usage_().spent + dollars <= FA_MONTH_CAP + 1e-9; }
+function spend_(dollars) {
   var u = usage_();
-  PropertiesService.getScriptProperties().setProperty('FA_USAGE', u.month + ':' + (u.used + 1));
-  return u.used + 1;
+  PropertiesService.getScriptProperties().setProperty('FA_SPEND', u.month + ':' + Math.round((u.spent + dollars) * 1000));
 }
 // Per-minute guard so no device can hammer FlightAware.
 function minuteOk_() {
@@ -202,13 +206,13 @@ function refresh_(tail, force) {
   var props = PropertiesService.getScriptProperties(), lastKey = 'FA_LAST_' + tail;
   var last = Number(props.getProperty(lastKey) || 0);
   if (!force && Date.now() - last < REUSE_MS) return '';
-  if (usage_().used >= FA_MONTH_LIMIT) return 'This month\'s FlightAware allowance is used up. Showing saved flights; it resets on the 1st.';
+  if (!canSpend_(FA_LOOKUP)) return 'This month\'s FlightAware allowance is used up. Showing saved flights; it resets on the 1st.';
   if (!minuteOk_()) return '';
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     // another request may have refreshed while this one waited
     if (!force && Date.now() - Number(props.getProperty(lastKey) || 0) < REUSE_MS) return '';
-    count_();
+    spend_(FA_LOOKUP);
     props.setProperty(lastKey, String(Date.now()));
     var list = askFlightAware_(tail);
     var sh = sheet_(FLIGHTS, FLIGHT_HEAD), rows = rows_(sh, FLIGHT_HEAD.length), at = {};
@@ -280,92 +284,53 @@ function flights_(tail, have, force) {
   });
   var u = usage_();
   return { flights: flights, updated: new Date(Number(props.getProperty('FA_LAST_' + tail) || 0) || Date.now()).toISOString(),
-    used: u.used, limit: FA_MONTH_LIMIT, msg: msg };
+    spent: u.spent, cap: FA_MONTH_CAP, msg: msg };
 }
 
-// ---------------- Flight paths (adsb.fi, adsb.lol as a fallback) ----------------
+// ---------------- Flight paths (FlightAware tracks, bought once per flight) ----------------
 
-var TRACE_HOSTS = ['https://globe.adsb.fi', 'https://adsb.lol'];
-
-// Past days come from the daily history files; the last 24 hours or so from the rolling file.
-function traceUrls_(host, hex, days, recent) {
-  var xx = hex.slice(-2), today = Utilities.formatDate(new Date(), 'UTC', 'yyyy-MM-dd');
-  var urls = days.filter(function (d) { return d !== today; }).map(function (d) { return host + '/globe_history/' + d.replace(/-/g, '/') + '/traces/' + xx + '/trace_full_' + hex + '.json'; });
-  if (recent) urls.push(host + '/data/traces/' + xx + '/trace_full_' + hex + '.json');
-  return urls;
-}
-function parseTrace_(res) {
+// Positions FlightAware recorded for one flight: [[t, lon, lat, alt], ...]
+function askTrack_(id) {
+  var key = PropertiesService.getScriptProperties().getProperty('FLIGHTAWARE_KEY');
+  if (!key) throw new Error('The FlightAware key is missing from Script Properties.');
+  if (!canSpend_(FA_TRACK) || !minuteOk_()) return null;
+  spend_(FA_TRACK);
+  var res = UrlFetchApp.fetch('https://aeroapi.flightaware.com/aeroapi/flights/' + encodeURIComponent(id) + '/track',
+    { headers: { 'x-apikey': key }, muteHttpExceptions: true });
   if (res.getResponseCode() !== 200) return null;
-  try { return JSON.parse(res.getContentText()); } catch (e) {}
-  try { return JSON.parse(Utilities.ungzip(res.getBlob().setContentType('application/x-gzip')).getDataAsString()); } catch (e) { return null; }
+  return (JSON.parse(res.getContentText()).positions || []).map(function (p) {
+    return [new Date(p.timestamp).getTime() / 1000, p.longitude, p.latitude, p.altitude];
+  }).sort(function (a, b) { return a[0] - b[0]; });
 }
-// All trace points for these UTC days, merged and sorted: [[t, lon, lat], ...]
-function tracePoints_(hex, days, recent) {
-  var pts = [], seen = {};
-  for (var h = 0; h < TRACE_HOSTS.length; h++) {
-    var urls = traceUrls_(TRACE_HOSTS[h], hex, days, recent);
-    var reqs = urls.map(function (u) { return { url: u, muteHttpExceptions: true, headers: { 'User-Agent': 'Cessna-WB-Cruise personal app' } }; });
-    var got = 0;
-    UrlFetchApp.fetchAll(reqs).forEach(function (res) {
-      var tr = parseTrace_(res); if (!tr || !tr.trace) return; got++;
-      tr.trace.forEach(function (p) { var t = tr.timestamp + p[0], k = Math.round(t); if (seen[k]) return; seen[k] = 1; pts.push([t, p[2], p[1], p[3]]); });
-    });
-    if (got) break;
-  }
-  pts.sort(function (a, b) { return a[0] - b[0]; });
-  return pts;
-}
-// Compact path: a point every 10 seconds, whole numbers of 1/10,000 degree as differences.
+// Compact path: whole numbers of 1/10,000 degree as differences; gaps over 2 minutes are drawn dashed.
 function encodePath_(pts) {
   var out = [], gaps = [], px = 0, py = 0, lastT = -1e12, n = 0;
   pts.forEach(function (p) {
-    if (p[0] - lastT < 10) return;
-    if (n && p[0] - lastT > 60) gaps.push(n - 1);
+    if (p[0] - lastT < 5) return;
+    if (n && p[0] - lastT > 120) gaps.push(n - 1);
     var x = Math.round(p[1] * 1e4), y = Math.round(p[2] * 1e4);
     out.push(x - px, y - py); px = x; py = y; lastT = p[0]; n++;
   });
   return { p: out.join(','), g: gaps.join(',') };
 }
-function days_(a, b) {
-  var out = [], d = new Date(Date.UTC(a.getUTCFullYear(), a.getUTCMonth(), a.getUTCDate()));
-  while (d.getTime() <= b.getTime()) { out.push(Utilities.formatDate(d, 'UTC', 'yyyy-MM-dd')); d = new Date(d.getTime() + 864e5); }
-  return out;
-}
-// Saved paths for these flights; fetches up to 3 missing ones for flights that landed at least 10 minutes ago.
+// Saved paths for these flights; buys up to 3 missing tracks for flights that ended at least 10 minutes ago.
+// A flight FlightAware lost before landing gets its landing time from the last position in its track.
 function pathsFor_(tail, rows) {
   var sh = sheet_(PATHS, PATH_HEAD), saved = {};
   rows_(sh, 4).forEach(function (r) { saved[r[0]] = { p: String(r[1]), g: String(r[2]) }; });
-  // flights FlightAware lost: take the landing from the track (first time on the ground, or the signal lost for good)
-  rows.filter(function (r) { return !(r[7] instanceof Date) && !/en route|no track/i.test(String(r[10])) && Date.now() - r[6].getTime() > 30 * 60000 && Date.now() - r[6].getTime() < 20 * 864e5; })
-    .slice(0, 2).forEach(function (r) {
-      // it landed before its next takeoff, if FlightAware knows of one
-      var off = r[6], next = rows.filter(function (q) { return q[6] > off; }).map(function (q) { return q[6].getTime(); }).sort()[0];
-      var end = new Date(Math.min(Date.now(), off.getTime() + 6 * 3600e3, next ? next - 60000 : Infinity)), recent = Date.now() - end.getTime() < 26 * 3600e3;
-      var pts = tracePoints_(TAILS[tail], days_(new Date(off.getTime() - 120000), end), recent)
-        .filter(function (p) { return p[0] >= off.getTime() / 1000 - 90 && p[0] <= end.getTime() / 1000; });
-      var last = -1;
-      for (var i = 0; i < pts.length; i++) {
-        if (i && pts[i][0] - pts[i - 1][0] > 15 * 60) break;          // gone for a quarter of an hour: landed somewhere unseen
-        last = i;
-        if (pts[i][3] === 'ground' && pts[i][0] - off.getTime() / 1000 > 120) break;
-      }
-      if (last < 2) { noTrack_(r[1]); r[10] = String(r[10]) + ' (no track)'; return; }
-      pts = pts.slice(0, last + 1);
-      landedAt_(r[1], new Date(pts[last][0] * 1000));
-      r[7] = new Date(pts[last][0] * 1000); r[9] = 'yes';
-      var e = encodePath_(pts);
-      dropPath_(sh, r[1]);
-      sh.appendRow([r[1], e.p, e.g, 'adsb.fi, landing from the track', new Date()]);
-      saved[r[1]] = e;
-    });
-  var todo = rows.filter(function (r) { return !saved[r[1]] && r[7] instanceof Date && Date.now() - r[7].getTime() > 10 * 60000 && Date.now() - r[7].getTime() < 20 * 864e5; }).slice(0, 3);
+  // a path saved before the landing was known is incomplete: replace it
+  rows.forEach(function (r) { if (saved[r[1]] && !(r[7] instanceof Date) && !/en route/i.test(String(r[10]))) { dropPath_(sh, r[1]); delete saved[r[1]]; } });
+  var todo = rows.filter(function (r) {
+    if (saved[r[1]] || /en route|no track/i.test(String(r[10]))) return false;
+    var ended = r[7] instanceof Date ? r[7].getTime() : r[6].getTime() + 30 * 60000;
+    return Date.now() - ended > 10 * 60000;
+  }).slice(0, 3);
   todo.forEach(function (r) {
-    var off = r[6], on = r[7], recent = Date.now() - on.getTime() < 26 * 3600e3;
-    var pts = tracePoints_(TAILS[tail], days_(new Date(off.getTime() - 120000), new Date(on.getTime() + 120000)), recent);
-    pts = pts.filter(function (p) { return p[0] >= off.getTime() / 1000 - 90 && p[0] <= on.getTime() / 1000 + 90; });
-    if (pts.length < 3) return;
+    var pts = askTrack_(r[1]);
+    if (!pts || pts.length < 3) { if (pts) noTrack_(r[1]); return; }
+    if (!(r[7] instanceof Date)) { var last = new Date(pts[pts.length - 1][0] * 1000); landedAt_(r[1], last); r[7] = last; r[9] = 'yes'; }
     var e = encodePath_(pts);
-    sh.appendRow([r[1], e.p, e.g, 'adsb.fi', new Date()]);
+    sh.appendRow([r[1], e.p, e.g, 'FlightAware', new Date()]);
     saved[r[1]] = e;
   });
   return saved;
@@ -389,8 +354,8 @@ function dropPath_(sh, id) {
 // ---------------- Live position ----------------
 
 // Current position from adsb.fi's live service (adsb.lol as a fallback), shared by every device for 5 seconds.
-// since = 0 also returns today's path so far.
-function live_(tail, since) {
+// since = 0 also returns the path so far, from FlightAware's track (bought at most once every 3 minutes per flight).
+function live_(tail, since, id) {
   var hex = TAILS[tail], cache = CacheService.getScriptCache(), k = 'live_' + hex, hit = cache.get(k), pos;
   if (hit) pos = JSON.parse(hit);
   else {
@@ -410,16 +375,14 @@ function live_(tail, since) {
     cache.put(k, JSON.stringify(pos), LIVE_CACHE_S);
   }
   var out = { pos: pos };
-  if (!since) {
-    var pk = 'livepath_' + hex, ph = cache.get(pk);
+  if (!since && id) {
+    var pk = 'livepath_' + id, ph = cache.get(pk);
     if (ph) out.path = JSON.parse(ph);
     else {
-      var pts = tracePoints_(hex, [], true).filter(function (p) { return p[0] > Date.now() / 1000 - 6 * 3600; });
-      // only the current flight: back to the last time it was on the ground
-      var startAt = 0;
-      for (var n = pts.length - 1; n >= 0; n--) { if (pts[n][3] === 'ground') { startAt = n; break; } }
-      out.path = encodePath_(pts.slice(startAt));
-      try { cache.put(pk, JSON.stringify(out.path), 20); } catch (e) {}
+      var pts = null;
+      try { pts = askTrack_(id); } catch (e) {}
+      out.path = pts ? encodePath_(pts) : { p: '', g: '' };
+      try { cache.put(pk, JSON.stringify(out.path), REUSE_MS / 1000); } catch (e) {}
     }
   }
   return out;
@@ -433,9 +396,9 @@ function dailyFlights() {
   Object.keys(TAILS).forEach(function (tail) {
     var last = Number(PropertiesService.getScriptProperties().getProperty('FA_LAST_' + tail) || 0);
     try { if (Date.now() - last > 24 * 3600e3) refresh_(tail, true); } catch (e) { console.warn(tail + ': ' + e); }
-    var rows = flightRows_(tail, Date.now() - 20 * 864e5);
-    // a few rounds of up to 3 paths each, stopping once nothing new is found
-    for (var i = 0, before = -1, n = 0; i < 5 && n !== before; i++) {
+    var rows = flightRows_(tail, Date.now() - 10 * 864e5);
+    // a few rounds of up to 3 tracks each, stopping once nothing new is found
+    for (var i = 0, before = -1, n = 0; i < 4 && n !== before; i++) {
       before = n;
       try { n = Object.keys(pathsFor_(tail, rows)).length; } catch (e) { console.warn(tail + ' paths: ' + e); break; }
     }

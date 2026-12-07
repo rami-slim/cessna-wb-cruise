@@ -9,9 +9,7 @@
   ],
   "urlFetchWhitelist": [
     "https://aeroapi.flightaware.com/",
-    "https://globe.adsb.fi/",
     "https://opendata.adsb.fi/",
-    "https://adsb.lol/",
     "https://api.adsb.lol/",
     "https://raw.githubusercontent.com/davidmegginson/"
   ],
