@@ -6,6 +6,7 @@
   'use strict';
   var KEY = 'cessna-wb-cruise.flights';   // { fkey, data: { tail: {...} }, paths: { id: {p, g} }, snaps: { id: 1 } }
   var SNAP_CACHE = 'cessna-flight-maps';
+  var SNAP_V = 2;   // raise to redraw every saved map picture (2: curved paths). Old pictures stay until replaced.
   var KEEP_MS = 56 * 864e5;
   var LIVE_MS = 5000;
   var store = { fkey: null, data: {}, paths: {}, snaps: {} };
@@ -257,7 +258,7 @@
     draw(h, f, pg, { interactive: rec.full }).then(function (m) {
       if (rec.dead) return m.remove();
       rec.map = m; attribution(h);
-      if (!store.snaps[f.id]) snapshots([f]);
+      if (store.snaps[f.id] !== SNAP_V) snapshots([f]);
     }).catch(function () { showSnap(rec, f, h, 'The map could not load.'); });
   }
   function showSnap(rec, f, h, why) {
@@ -339,13 +340,13 @@
   var snapQueue = [], snapping = false;
   function snapshots(list) {
     if (!window.caches || navigator.onLine === false) return;
-    (list || []).forEach(function (f) { if (!f.enroute && store.paths[f.id] && !store.snaps[f.id] && snapQueue.indexOf(f.id) < 0) snapQueue.push(f.id); });
+    (list || []).forEach(function (f) { if (!f.enroute && store.paths[f.id] && store.snaps[f.id] !== SNAP_V && snapQueue.indexOf(f.id) < 0) snapQueue.push(f.id); });
     if (!snapping) nextSnap();
   }
   function nextSnap() {
     var id = snapQueue.shift(); if (!id) { snapping = false; return; }
     snapping = true;
-    var hit = find(id); if (!hit || store.snaps[id]) return nextSnap();
+    var hit = find(id); if (!hit || store.snaps[id] === SNAP_V) return nextSnap();
     var box = document.createElement('div');
     box.style.cssText = 'position:fixed;left:-2000px;top:0;width:360px;height:240px;pointer-events:none';
     document.body.appendChild(box);
@@ -362,7 +363,7 @@
     }).then(function (blob) {
       if (!blob) return;
       return caches.open(SNAP_CACHE).then(function (c) { return c.put('snap/' + id, new Response(blob, { headers: { 'Content-Type': 'image/jpeg' } })); })
-        .then(function () { store.snaps[id] = 1; keep(); });
+        .then(function () { store.snaps[id] = SNAP_V; keep(); });
     }).catch(function () {}).then(function () { box.remove(); setTimeout(nextSnap, 400); });
   }
 
@@ -396,6 +397,10 @@
     var st = app.state(); if (!st || st.screen !== 'flights') return;
     if (flightsOf(st.tail).some(function (f) { return f.enroute; })) redraw();
   }, 30000);
+  setTimeout(function () {
+    if (!store.fkey) return;
+    Object.keys(store.data).forEach(function (t) { snapshots(flightsOf(t)); });
+  }, 4000);
   document.addEventListener('visibilitychange', function () {
     var app = window.CessnaApp; if (document.visibilityState !== 'visible' || !app || !app.state()) return;
     if (app.state().screen === 'flights') open(app.state().tail);
