@@ -73,6 +73,34 @@
   }
   function far(a, b) { return Math.abs(a[0] - b[0]) * Math.cos(a[1] * Math.PI / 180) + Math.abs(a[1] - b[1]) > 0.004; }
   // solid segments where the airplane was seen; dashed across gaps and to airports it was not seen at
+  // Bend the line smoothly through every reported position (a centripetal Catmull-Rom curve), the way
+  // FlightAware draws tracks, instead of a sharp corner at each report. Every reported point stays on the line.
+  function smooth(line) {
+    line = line.filter(function (p, i) { return !i || p[0] !== line[i - 1][0] || p[1] !== line[i - 1][1]; });
+    if (line.length < 3) return line;
+    var k = Math.cos(line[0][1] * Math.PI / 180), out = [line[0]], STEPS = 8;
+    function P(i) { var p = line[Math.max(0, Math.min(line.length - 1, i))]; return [p[0] * k, p[1]]; }
+    function tj(t, a, b) { return t + Math.max(Math.sqrt(Math.hypot(b[0] - a[0], b[1] - a[1])), 1e-9); }
+    for (var i = 0; i < line.length - 1; i++) {
+      var p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2);
+      if (i === 0) p0 = [2 * p1[0] - p2[0], 2 * p1[1] - p2[1]];
+      if (i === line.length - 2) p3 = [2 * p2[0] - p1[0], 2 * p2[1] - p1[1]];
+      var t0 = 0, t1 = tj(t0, p0, p1), t2 = tj(t1, p1, p2), t3 = tj(t2, p2, p3);
+      for (var s = 1; s <= STEPS; s++) {
+        var t = t1 + (t2 - t1) * s / STEPS, q = [];
+        for (var c = 0; c < 2; c++) {
+          var a1 = (t1 - t) / (t1 - t0) * p0[c] + (t - t0) / (t1 - t0) * p1[c];
+          var a2 = (t2 - t) / (t2 - t1) * p1[c] + (t - t1) / (t2 - t1) * p2[c];
+          var a3 = (t3 - t) / (t3 - t2) * p2[c] + (t - t2) / (t3 - t2) * p3[c];
+          var b1 = (t2 - t) / (t2 - t0) * a1 + (t - t0) / (t2 - t0) * a2;
+          var b2 = (t3 - t) / (t3 - t1) * a2 + (t - t1) / (t3 - t1) * a3;
+          q.push((t2 - t) / (t2 - t1) * b1 + (t - t1) / (t2 - t1) * b2);
+        }
+        out.push(s === STEPS ? line[i + 1] : [q[0] / k, q[1]]);
+      }
+    }
+    return out;
+  }
   function shapes(f, pts, gaps, liveMode) {
     var solid = [], dashed = [], cur = [];
     for (var i = 0; i < pts.length; i++) {
@@ -80,6 +108,7 @@
       if (gaps[i] && i + 1 < pts.length) { solid.push(cur); cur = []; dashed.push([pts[i], pts[i + 1]]); }
     }
     if (cur.length > 1) solid.push(cur);
+    solid = solid.map(smooth);
     var dep = f.from && f.from.ll, arr = f.to && f.to.ll;
     if (dep && pts.length && far(dep, pts[0])) dashed.push([dep, pts[0]]);
     if (!liveMode && arr && pts.length && far(arr, pts[pts.length - 1])) dashed.push([pts[pts.length - 1], arr]);
