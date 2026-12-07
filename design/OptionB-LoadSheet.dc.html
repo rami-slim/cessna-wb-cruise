@@ -379,29 +379,15 @@ button:active,button.is-pressed{transform:scale(.97);filter:brightness(.88);back
 <sc-if value="{{fl.open}}" hint-placeholder-val="{{true}}">
 <sc-if value="{{fl.loading}}" hint-placeholder-val="{{false}}"><div style="font-size:13px;color:var(--text3)">Checking FlightAware…</div></sc-if>
 <sc-if value="{{fl.hasMsg}}" hint-placeholder-val="{{false}}"><div style="padding:12px 14px;border-radius:12px;border:1px solid var(--amber-border);background:var(--amber-bg);color:var(--amber-ink);font-size:13px;line-height:1.45">{{fl.msg}}</div></sc-if>
-<sc-if value="{{fl.hasLatest}}" hint-placeholder-val="{{true}}">
-<div style="padding:16px;border-radius:14px;background:var(--rec-bg);border:1px solid var(--accent);display:flex;flex-direction:column;gap:10px">
-<div style="font-size:11px;letter-spacing:.12em;color:var(--accent);font-family:'IBM Plex Mono',monospace">{{fl.latest.kicker}}</div>
-<div style="display:flex;flex-direction:column;gap:2px"><div style="font-family:'IBM Plex Mono',monospace;font-size:30px;font-weight:600">{{fl.latest.route}}</div><div style="font-size:13px;color:var(--text2)">{{fl.latest.names}}</div></div>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
-<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:11px;color:var(--text3)">Takeoff</span><span style="font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600">{{fl.latest.off}}</span><span style="font-size:11px;color:var(--text3)">{{fl.latest.offNote}}</span></div>
-<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:11px;color:var(--text3)">Landing</span><span style="font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600">{{fl.latest.on}}</span><span style="font-size:11px;color:var(--text3)">{{fl.latest.onNote}}</span></div>
-<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:11px;color:var(--text3)">{{fl.latest.durLabel}}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600">{{fl.latest.dur}}</span><span style="font-size:11px;color:var(--text3)">hours:minutes</span></div>
-</div>
-<sc-if value="{{fl.latest.canMap}}" hint-placeholder-val="{{true}}">
-<sc-if value="{{fl.latest.open}}" hint-placeholder-val="{{false}}">
-<div data-flmap="{{fl.latest.mapId}}" onClick="{{fl.latest.full}}" role="button" aria-label="Open the map full screen" style="position:relative;height:220px;border-radius:10px;overflow:hidden;background:#2b5885;cursor:zoom-in"><sc-if value="{{fl.latest.hasSample}}" hint-placeholder-val="{{false}}"><img src="{{fl.latest.sample}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></div>
-</sc-if>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-size:11px;color:var(--text3)">{{fl.latest.mapNote}}</span><button onClick="{{fl.latest.toggle}}" style="min-height:36px;padding:0 4px;border:0;background:transparent;color:var(--accent);font-size:14px;white-space:nowrap">{{fl.latest.toggleLabel}}</button></div>
-</sc-if>
-</div>
+<sc-if value="{{fl.anyOpen}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;justify-content:flex-end;margin-bottom:-8px"><button onClick="{{flCollapse}}" style="min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--accent);font-size:14px">Collapse all ▴</button></div>
 </sc-if>
 <sc-for list="{{fl.days}}" as="d" hint-placeholder-count="2">
 <div style="display:flex;flex-direction:column;gap:6px">
 <div style="font-size:12px;color:var(--text3);padding:6px 2px 0">{{d.label}}</div>
 <sc-for list="{{d.rows}}" as="r" hint-placeholder-count="2">
 <div style="padding:12px 14px;border-radius:12px;background:var(--surface);display:flex;flex-direction:column;gap:4px">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:'IBM Plex Mono',monospace"><span style="font-size:17px;white-space:nowrap">{{r.route}}</span><span style="font-size:14px;text-align:right">{{r.times}}</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:'IBM Plex Mono',monospace"><span style="font-size:17px;white-space:nowrap">{{r.route}}</span><span style="font-size:14px;text-align:right;color:{{r.timesColor}}">{{r.times}}</span></div>
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="font-size:12px;color:var(--text3);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{r.names}}</span><span style="font-size:12px;color:var(--text3);font-family:'IBM Plex Mono',monospace;flex-shrink:0">{{r.dur}}</span></div>
 <sc-if value="{{r.canMap}}" hint-placeholder-val="{{true}}">
 <sc-if value="{{r.open}}" hint-placeholder-val="{{false}}">
@@ -891,7 +877,7 @@ function flView(data, ctx) {
   function code(x) { return x.code || '—'; }
   function names(f) { return flName(f.from.name || 'Unknown') + (f.enroute && !f.to.code ? ' · no destination filed' : ' to ' + flName(f.to.name || 'Unknown')); }
   function route(f) { return code(f.from) + ' → ' + (f.enroute && !f.to.code ? '' : code(f.to)); }
-  if (list.length) {
+  if (false) {
     var f = list[0], off = new Date(f.off), on = f.on ? new Date(f.on) : null;
     v.hasLatest = true;
     v.latest = {
@@ -904,12 +890,13 @@ function flView(data, ctx) {
     Object.assign(v.latest, mapBits(f));
   }
   var groups = {}, order = [];
-  list.slice(1).forEach(function (f) {
+  list.forEach(function (f) {
     var off = new Date(f.off), on = f.on ? new Date(f.on) : null, key = off.toDateString();
     if (!groups[key]) { groups[key] = { label: flDay(off), rows: [] }; order.push(key); }
     groups[key].rows.push(Object.assign(mapBits(f), { route: route(f), names: names(f),
-      times: (f.offEst ? 'about ' : '') + flClock(off) + ' – ' + (on ? (f.onEst ? 'about ' : '') + flClock(on) : '—'),
-      dur: on ? flDur(on - off) + ' airborne' : '' }));
+      times: (f.offEst ? 'about ' : '') + flClock(off) + ' – ' + (on ? (f.onEst ? 'about ' : '') + flClock(on) : f.enroute ? 'in the air' : '—'),
+      timesColor: f.enroute ? 'var(--accent)' : 'inherit',
+      dur: on ? flDur(on - off) + ' airborne' : f.enroute ? flDur(Date.now() - off) + ' so far' : '' }));
   });
   var full = ctx.fullId && list.filter(function (f) { return f.id === ctx.fullId; })[0];
   if (full) {
@@ -921,6 +908,7 @@ function flView(data, ctx) {
       hasSample: !!pic(full, true), sample: pic(full, true) };
   }
   v.days = order.map(function (k) { return groups[k]; });
+  v.anyOpen = list.some(function (f) { return ctx.open[f.id]; });
   return v;
 }
 
@@ -1022,12 +1010,13 @@ class Component extends DCLogic {
     var fl = { locked: !fx.unlocked, open: !!fx.unlocked, needsLink: !fx.unlocked && !fx.linked, canUnlock: !fx.unlocked && !!fx.linked,
       loading: !!fx.loading, hasMsg: !!fx.msg, msg: fx.msg || '', hasLatest: flv.hasLatest, latest: flv.latest, days: flv.days,
       empty: !!fx.unlocked && !!fx.data && flv.empty, updated: fx.unlocked ? (fx.loading && !flv.updated ? 'Checking…' : flv.updated) : '', usage: flv.usage,
-      hasFull: flv.hasFull && st.screen === 'flights', full: flv.full };
+      hasFull: flv.hasFull && st.screen === 'flights', full: flv.full, anyOpen: !!flv.anyOpen };
     return {
       isFlights: st.screen === 'flights', fl: fl, flPass: st.flPass, onFlPass: set('flPass'),
       goFlights: function () { self.setState({ screen: 'flights' }); if (FX) FX.open(st.tail); },
       flUnlock: function () { if (FX) { FX.unlock(st.flPass, st.tail); self.setState({ flPass: '' }); } else if (st.flPass) self.setState({ flDemoOpen: true, flPass: '' }); },
       flCloseFull: function () { self.setState({ flFull: '' }); },
+      flCollapse: function () { self.setState({ flOpen: {} }); },
       flLock: function () { if (FX) FX.lock(); else self.setState({ flDemoOpen: false }); },
       isChart: st.screen === 'chart', chartWarn: !R.wOk || R.bState !== 'ok', openChart: go('chart'),
       openWeight: function () { self.setState({ screen: 'chart', chart: 'cg' }); }, openBalance: function () { self.setState({ screen: 'chart', chart: 'moment' }); },
