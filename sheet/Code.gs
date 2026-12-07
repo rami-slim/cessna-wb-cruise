@@ -218,7 +218,13 @@ function refresh_(tail, force) {
       if (f.cancelled || (!f.actual_off && !f.actual_on)) return; // cancelled, or scheduled and not flown
       var from = place_(f.origin), to = place_(f.destination);
       var off = f.actual_off || f.estimated_off, on = f.actual_on || null, onEst = false;
-      if (!on && f.estimated_on && new Date(f.estimated_on).getTime() < Date.now() - 5 * 60000 && !/en route/i.test(f.status || '')) { on = f.estimated_on; onEst = true; }
+      // FlightAware sometimes gives a lost flight ("result unknown") a landing equal to its takeoff
+      if (on && off && new Date(on).getTime() - new Date(off).getTime() < 60000) on = null;
+      if (!on && f.estimated_on && new Date(f.estimated_on).getTime() - new Date(off).getTime() > 60000 &&
+          new Date(f.estimated_on).getTime() < Date.now() - 5 * 60000 && !/en route/i.test(f.status || '')) { on = f.estimated_on; onEst = true; }
+      // keep a landing already worked out from the track
+      var prev = f.fa_flight_id in at ? rows[at[f.fa_flight_id]] : null;
+      if (!on && prev && prev[7] instanceof Date && prev[7].getTime() - new Date(off).getTime() > 60000) { on = prev[7]; onEst = true; }
       var row = [tail, f.fa_flight_id, from.code, from.name, to.code, to.name, off ? new Date(off) : '', on ? new Date(on) : '',
         f.actual_off ? '' : 'yes', onEst ? 'yes' : '', String(f.status || ''), now];
       if (f.fa_flight_id in at) rows[at[f.fa_flight_id]] = row; else { at[f.fa_flight_id] = rows.length; rows.push(row); }
@@ -257,7 +263,7 @@ function flights_(tail, have, force) {
   var known = {}; (have || []).forEach(function (id) { known[id] = 1; });
   var flights = rows.map(function (r) {
     var on = r[7] instanceof Date ? r[7] : null;
-    var enroute = !on && Date.now() - r[6].getTime() < 12 * 3600e3;
+    var enroute = !on && /en route/i.test(String(r[10])) && Date.now() - r[6].getTime() < 12 * 3600e3;
     var f = { id: String(r[1]), from: { code: String(r[2]), name: String(r[3]), ll: coord_(String(r[2])) },
       to: { code: String(r[4]), name: String(r[5]), ll: coord_(String(r[4])) },
       off: r[6].toISOString(), on: on ? on.toISOString() : null, offEst: r[8] === 'yes', onEst: r[9] === 'yes', enroute: enroute,
@@ -321,7 +327,28 @@ function days_(a, b) {
 // Saved paths for these flights; fetches up to 3 missing ones for flights that landed at least 10 minutes ago.
 function pathsFor_(tail, rows) {
   var sh = sheet_(PATHS, PATH_HEAD), saved = {};
-  rows_(sh, 3).forEach(function (r) { saved[r[0]] = { p: String(r[1]), g: String(r[2]) }; });
+  rows_(sh, 4).forEach(function (r) { saved[r[0]] = { p: String(r[1]), g: String(r[2]) }; });
+  // flights FlightAware lost: take the landing from the track (first time on the ground, or the signal lost for good)
+  rows.filter(function (r) { return !(r[7] instanceof Date) && !/en route/i.test(String(r[10])) && Date.now() - r[6].getTime() > 30 * 60000 && Date.now() - r[6].getTime() < 20 * 864e5; })
+    .slice(0, 2).forEach(function (r) {
+      var off = r[6], end = new Date(Math.min(Date.now(), off.getTime() + 6 * 3600e3)), recent = Date.now() - end.getTime() < 26 * 3600e3;
+      var pts = tracePoints_(TAILS[tail], days_(new Date(off.getTime() - 120000), end), recent)
+        .filter(function (p) { return p[0] >= off.getTime() / 1000 - 90 && p[0] <= end.getTime() / 1000; });
+      var last = -1;
+      for (var i = 0; i < pts.length; i++) {
+        if (i && pts[i][0] - pts[i - 1][0] > 15 * 60) break;          // gone for a quarter of an hour: landed somewhere unseen
+        last = i;
+        if (pts[i][3] === 'ground' && pts[i][0] - off.getTime() / 1000 > 120) break;
+      }
+      if (last < 2) return;
+      pts = pts.slice(0, last + 1);
+      landedAt_(r[1], new Date(pts[last][0] * 1000));
+      r[7] = new Date(pts[last][0] * 1000); r[9] = 'yes';
+      var e = encodePath_(pts);
+      dropPath_(sh, r[1]);
+      sh.appendRow([r[1], e.p, e.g, 'adsb.fi, landing from the track', new Date()]);
+      saved[r[1]] = e;
+    });
   var todo = rows.filter(function (r) { return !saved[r[1]] && r[7] instanceof Date && Date.now() - r[7].getTime() > 10 * 60000 && Date.now() - r[7].getTime() < 20 * 864e5; }).slice(0, 3);
   todo.forEach(function (r) {
     var off = r[6], on = r[7], recent = Date.now() - on.getTime() < 26 * 3600e3;
@@ -333,6 +360,17 @@ function pathsFor_(tail, rows) {
     saved[r[1]] = e;
   });
   return saved;
+}
+
+function landedAt_(id, when) {
+  var sh = sheet_(FLIGHTS, FLIGHT_HEAD), cell = sh.getRange('B:B').createTextFinder(String(id)).matchEntireCell(true).findNext();
+  if (!cell) return;
+  sh.getRange(cell.getRow(), 8).setValue(when).setNumberFormat('ddd mmm d, h:mm am/pm');
+  sh.getRange(cell.getRow(), 10).setValue('yes');
+}
+function dropPath_(sh, id) {
+  var cell = sh.getRange('A:A').createTextFinder(String(id)).matchEntireCell(true).findNext();
+  if (cell) sh.deleteRow(cell.getRow());
 }
 
 // ---------------- Live position ----------------
