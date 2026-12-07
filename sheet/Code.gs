@@ -336,9 +336,11 @@ function pathsFor_(tail, rows) {
   var sh = sheet_(PATHS, PATH_HEAD), saved = {};
   rows_(sh, 4).forEach(function (r) { saved[r[0]] = { p: String(r[1]), g: String(r[2]) }; });
   // flights FlightAware lost: take the landing from the track (first time on the ground, or the signal lost for good)
-  rows.filter(function (r) { return !(r[7] instanceof Date) && !/en route/i.test(String(r[10])) && Date.now() - r[6].getTime() > 30 * 60000 && Date.now() - r[6].getTime() < 20 * 864e5; })
+  rows.filter(function (r) { return !(r[7] instanceof Date) && !/en route|no track/i.test(String(r[10])) && Date.now() - r[6].getTime() > 30 * 60000 && Date.now() - r[6].getTime() < 20 * 864e5; })
     .slice(0, 2).forEach(function (r) {
-      var off = r[6], end = new Date(Math.min(Date.now(), off.getTime() + 6 * 3600e3)), recent = Date.now() - end.getTime() < 26 * 3600e3;
+      // it landed before its next takeoff, if FlightAware knows of one
+      var off = r[6], next = rows.filter(function (q) { return q[6] > off; }).map(function (q) { return q[6].getTime(); }).sort()[0];
+      var end = new Date(Math.min(Date.now(), off.getTime() + 6 * 3600e3, next ? next - 60000 : Infinity)), recent = Date.now() - end.getTime() < 26 * 3600e3;
       var pts = tracePoints_(TAILS[tail], days_(new Date(off.getTime() - 120000), end), recent)
         .filter(function (p) { return p[0] >= off.getTime() / 1000 - 90 && p[0] <= end.getTime() / 1000; });
       var last = -1;
@@ -347,7 +349,7 @@ function pathsFor_(tail, rows) {
         last = i;
         if (pts[i][3] === 'ground' && pts[i][0] - off.getTime() / 1000 > 120) break;
       }
-      if (last < 2) return;
+      if (last < 2) { noTrack_(r[1]); r[10] = String(r[10]) + ' (no track)'; return; }
       pts = pts.slice(0, last + 1);
       landedAt_(r[1], new Date(pts[last][0] * 1000));
       r[7] = new Date(pts[last][0] * 1000); r[9] = 'yes';
@@ -374,6 +376,10 @@ function landedAt_(id, when) {
   if (!cell) return;
   sh.getRange(cell.getRow(), 8).setValue(when).setNumberFormat('ddd mmm d, h:mm am/pm');
   sh.getRange(cell.getRow(), 10).setValue('yes');
+}
+function noTrack_(id) {
+  var sh = sheet_(FLIGHTS, FLIGHT_HEAD), cell = sh.getRange('B:B').createTextFinder(String(id)).matchEntireCell(true).findNext();
+  if (cell) { var c = sh.getRange(cell.getRow(), 11); c.setValue(String(c.getValue()) + ' (no track)'); }
 }
 function dropPath_(sh, id) {
   var cell = sh.getRange('A:A').createTextFinder(String(id)).matchEntireCell(true).findNext();
@@ -428,7 +434,11 @@ function dailyFlights() {
     var last = Number(PropertiesService.getScriptProperties().getProperty('FA_LAST_' + tail) || 0);
     try { if (Date.now() - last > 24 * 3600e3) refresh_(tail, true); } catch (e) { console.warn(tail + ': ' + e); }
     var rows = flightRows_(tail, Date.now() - 20 * 864e5);
-    for (var i = 0; i < 5; i++) { try { pathsFor_(tail, rows); } catch (e) { console.warn(tail + ' paths: ' + e); break; } }
+    // a few rounds of up to 3 paths each, stopping once nothing new is found
+    for (var i = 0, before = -1, n = 0; i < 5 && n !== before; i++) {
+      before = n;
+      try { n = Object.keys(pathsFor_(tail, rows)).length; } catch (e) { console.warn(tail + ' paths: ' + e); break; }
+    }
   });
 }
 
